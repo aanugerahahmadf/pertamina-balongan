@@ -1,0 +1,41 @@
+<?php
+
+namespace App\Filament\Resources\Cctvs\Schemas;
+
+use Filament\Infolists\Components\TextEntry;
+use Filament\Schemas\Schema;
+
+class CctvInfolist
+{
+    public static function configure(Schema $schema): Schema
+    {
+        return $schema
+            ->components([
+                TextEntry::make('building.name')
+                    ->label('Building'),
+                TextEntry::make('room.name')
+                    ->label('Room')
+                    ->placeholder('-'),
+                TextEntry::make('name'),
+                TextEntry::make('ip_rtsp'),
+                TextEntry::make('status'),
+                TextEntry::make('latitude')
+                    ->numeric()
+                    ->placeholder('-'),
+                TextEntry::make('longitude')
+                    ->numeric()
+                    ->placeholder('-'),
+                TextEntry::make('hls_path')
+                    ->placeholder('-'),
+                TextEntry::make('last_seen_at')
+                    ->dateTime()
+                    ->placeholder('-'),
+                TextEntry::make('created_at')
+                    ->dateTime()
+                    ->placeholder('-'),
+                TextEntry::make('updated_at')
+                    ->dateTime()
+                    ->placeholder('-'),
+            ]);
+    }
+}

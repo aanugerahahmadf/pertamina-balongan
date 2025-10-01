@@ -1,0 +1,672 @@
+<!DOCTYPE html>
+<html lang="{{ str_replace('_', '-', app()->getLocale()) }}">
+    <head>
+        <meta charset="utf-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+
+        <title>KILANG PERTAMINA INTERNASIONAL REFINERY UNIT VI BALONGAN</title>
+
+        <link rel="icon" href="/favicon.ico" sizes="any">
+        <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+        <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+
+        <link rel="preconnect" href="https://fonts.bunny.net">
+        <link href="https://fonts.bunny.net/css?family=instrument-sans:400,500,600,700" rel="stylesheet" />
+
+        <!-- Boxicons for modern icons -->
+        <link href="https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css" rel="stylesheet">
+
+        <style>
+            :root {
+                --bg: #FDFDFC;
+                --fg: #1b1b18;
+                --muted: #706f6c;
+                --card: #ffffff;
+                --ring: rgba(0,0,0,.08);
+                --accent: #111114;
+                --accent-2: #FF4433;
+                --border: rgba(25,20,0,.21);
+            }
+            @media (prefers-color-scheme: dark) {
+                :root {
+                    --bg: #0a0a0a;
+                    --fg: #EDEDEC;
+                    --muted: #A1A09A;
+                    --card: #161615;
+                    --ring: rgba(255,255,255,.12);
+                    --accent: #ffffff;
+                    --accent-2: #FF750F;
+                    --border: #3E3E3A;
+                }
+            }
+            * { box-sizing: border-box; }
+            html { scroll-behavior: smooth; }
+            html, body { margin: 0; padding: 0; }
+            body {
+                font-family: 'Instrument Sans', ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, 'Helvetica Neue', Arial, 'Apple Color Emoji', 'Segoe UI Emoji';
+                color: var(--fg);
+                background: var(--bg);
+            }
+            .container { max-width: 1200px; margin: 0 auto; padding: 0 24px; }
+            .btn {
+                appearance:none;
+                border:0;
+                cursor:pointer;
+                font-weight:700;
+                border-radius:8px;
+                padding:12px 24px;
+                font-size:14px;
+                text-decoration:none;
+                display:inline-flex;
+                align-items:center;
+                justify-content:center;
+                transition: all 0.3s ease;
+                text-transform:uppercase;
+                letter-spacing:0.5px;
+                min-width:100px;
+                height:44px;
+            }
+            .btn-primary {
+                background: linear-gradient(135deg, #FF4433, #FF750F);
+                color:#fff;
+                box-shadow: 0 2px 8px rgba(255, 68, 51, 0.3);
+                border: none;
+                position: relative;
+                overflow: hidden;
+            }
+            .btn-primary:hover {
+                transform: translateY(-1px);
+                box-shadow: 0 4px 12px rgba(255, 68, 51, 0.5);
+                background: linear-gradient(135deg, #FF750F, #FF4433);
+            }
+            .btn-outline {
+                background: rgba(255,255,255,0.1);
+                color:#fff;
+                border: 2px solid rgba(255,255,255,0.9);
+                box-shadow: 0 2px 8px rgba(255,255,255,0.1);
+                position: relative;
+                backdrop-filter: blur(10px);
+            }
+            .btn-outline:hover {
+                background: rgba(255,255,255,0.2);
+                border-color: #fff;
+                transform: translateY(-1px);
+                box-shadow: 0 4px 12px rgba(255,255,255,0.3);
+            }
+
+            /* 3D Icon Styles */
+            .icon-3d {
+                text-shadow: 0 1px 2px rgba(0,0,0,0.2);
+                filter: drop-shadow(0 2px 3px rgba(0,0,0,0.1));
+                transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            }
+            .btn:hover .icon-3d {
+                transform: scale(1.1) rotate(5deg);
+                filter: drop-shadow(0 3px 5px rgba(0,0,0,0.2));
+            }
+
+            /* Advanced 3D Effects */
+            .card-3d {
+                transform-style: preserve-3d;
+                transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+                perspective: 1000px;
+            }
+            .card-3d:hover {
+                transform: translateY(-8px) rotateX(5deg) rotateY(5deg);
+                box-shadow: 
+                    0 20px 40px rgba(0,0,0,0.15),
+                    0 0 0 1px rgba(255,255,255,0.1),
+                    inset 0 1px 0 rgba(255,255,255,0.2);
+            }
+
+            /* Floating Animation */
+            @keyframes float {
+                0%, 100% { transform: translateY(0px); }
+                50% { transform: translateY(-10px); }
+            }
+            .floating {
+                animation: float 3s ease-in-out infinite;
+            }
+
+            /* Glow Effect */
+            .glow {
+                position: relative;
+                overflow: hidden;
+            }
+            .glow::before {
+                content: '';
+                position: absolute;
+                top: 0;
+                left: -100%;
+                width: 100%;
+                height: 100%;
+                background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent);
+                transition: left 0.5s;
+            }
+            .glow:hover::before {
+                left: 100%;
+            }
+
+            /* Pulse Animation */
+            @keyframes pulse {
+                0%, 100% { transform: scale(1); }
+                50% { transform: scale(1.05); }
+            }
+            .pulse {
+                animation: pulse 2s ease-in-out infinite;
+            }
+
+            /* Gradient Text */
+            .gradient-text {
+                background: linear-gradient(135deg, #FF4433, #FF750F, #FFD700);
+                -webkit-background-clip: text;
+                -webkit-text-fill-color: transparent;
+                background-clip: text;
+                animation: gradient-shift 3s ease-in-out infinite;
+            }
+            @keyframes gradient-shift {
+                0%, 100% { background-position: 0% 50%; }
+                50% { background-position: 100% 50%; }
+            }
+
+            /* Header */
+            .header { position:absolute; inset:0 auto auto 0; top:0; width:100%; z-index:20; }
+            .nav { display:flex; align-items:center; justify-content:space-between; padding:18px 0; }
+            .nav-center { position:absolute; left:50%; transform:translateX(-50%); display:none; gap:28px; color:#fff; font-size:14px; opacity:.95; }
+            .nav-center a { color:inherit; text-decoration:none; }
+            @media (min-width: 960px) { .nav-center { display:flex; } }
+
+            /* Auth buttons */
+            .nav-auth {
+                display:flex;
+                gap:12px;
+                align-items:center;
+                z-index:25;
+                position:relative;
+            }
+            .nav-auth .btn {
+                font-weight: 700;
+                text-transform: uppercase;
+                letter-spacing: 0.5px;
+                border-radius: 8px;
+                transition: all 0.3s ease;
+                text-decoration: none;
+                display: inline-flex;
+                align-items: center;
+                justify-content: center;
+                min-width: 100px;
+                height: 44px;
+                padding: 12px 24px;
+                font-size: 14px;
+            }
+            @media (max-width: 959px) {
+                .nav-auth { gap:10px; }
+                .nav-auth .btn { padding:10px 18px; font-size:13px; min-width:90px; height:40px; }
+            }
+            @media (max-width: 480px) {
+                .nav-auth { gap:8px; }
+                .nav-auth .btn { padding:8px 16px; font-size:12px; min-width:80px; height:36px; }
+            }
+
+            /* Hero */
+            .hero { position:relative; height:82vh; min-height:560px; background:url('/images/kilang.png') center/cover no-repeat; }
+            .hero::after { content:''; position:absolute; inset:0; background: linear-gradient(180deg, rgba(0,0,0,.55), rgba(0,0,0,.62)); }
+            .hero-inner { position:relative; z-index:10; display:flex; align-items:center; justify-content:center; height:100%; text-align:center; color:#fff; padding:0 16px; }
+            .kicker { letter-spacing:.35em; font-size:12px; opacity:.85; }
+            .headline { margin-top:16px; font-weight:700; letter-spacing:.18em; font-size:44px; }
+            @media (min-width: 960px) { .headline { font-size:64px; } }
+            .sub { margin-top:12px; font-size:14px; opacity:.85; }
+            .cta { margin-top:24px; display:flex; justify-content:center; gap:12px; }
+
+            /* Cards */
+            .section { padding:56px 0; }
+            .grid { display:grid; gap:20px; }
+            @media (min-width: 960px) { .grid-3 { grid-template-columns: repeat(3, minmax(0,1fr)); } }
+            .card { background: var(--card); border-radius:16px; padding:24px; box-shadow:0 0 0 1px var(--ring); transition: all .2s ease; text-decoration:none; color:inherit; display:block; }
+            .card:hover { box-shadow:0 0 0 1px var(--ring), 0 8px 26px rgba(0,0,0,.08); transform: translateY(-2px); }
+            .card h4 { margin:8px 0 6px; font-weight:600; }
+            .muted { color: var(--muted); font-size:14px; }
+
+            /* Stats */
+            .stats { display:grid; gap:20px; grid-template-columns: repeat(2, minmax(0,1fr)); }
+            @media (min-width: 960px) { .stats { grid-template-columns: repeat(4, minmax(0,1fr)); } }
+            .stat { background: var(--card); border-radius:14px; padding:22px; box-shadow:0 0 0 1px var(--ring); text-align:center; }
+            .stat .num { font-size:28px; font-weight:700; }
+
+            /* About */
+            .about { display:grid; gap:24px; }
+            @media (min-width: 960px) { .about { grid-template-columns: 1.1fr .9fr; align-items:center; } }
+            .img-box { border-radius:16px; overflow:hidden; box-shadow:0 0 0 1px var(--ring); }
+            .img-box img { width:100%; height:100%; object-fit:cover; }
+
+            /* Footer CTA */
+            .cta-band { background: var(--card); box-shadow: 0 0 0 1px var(--ring); border-radius:16px; padding:24px; display:flex; gap:16px; align-items:center; justify-content:space-between; flex-wrap:wrap; }
+
+            /* Footer */
+            body { padding-bottom: 56px; }
+            .site-footer { position: fixed; left: 0; right: 0; bottom: 0; z-index: 40; background: var(--card); color: var(--muted); text-align: center; padding: 12px 0; box-shadow: 0 -1px 0 var(--ring); }
+        </style>
+        <style>
+            .overlay-3d { position: fixed; inset: 0; display: none; align-items: center; justify-content: center; z-index: 100; }
+            .overlay-3d.active { display: flex; }
+            .overlay-3d::before { content: ''; position: absolute; inset: 0; backdrop-filter: blur(4px); background: radial-gradient(1200px 600px at 50% -10%, rgba(255,255,255,.08), transparent 60%), rgba(0,0,0,.45); }
+            .overlay-card { position: relative; width: min(900px, 92vw); background: var(--card); color: var(--fg); border-radius: 16px; padding: 24px; box-shadow:
+                0 1px 0 var(--ring),
+                0 6px 18px rgba(0,0,0,.18),
+                inset 0 1px 0 rgba(255,255,255,.06);
+                transform: perspective(1000px) rotateX(4deg) translateY(-4px);
+                transition: transform .3s ease, box-shadow .3s ease;
+            }
+            .overlay-card:hover { transform: perspective(1000px) rotateX(0deg) translateY(0); box-shadow:
+                0 1px 0 var(--ring),
+                0 12px 32px rgba(0,0,0,.22),
+                inset 0 1px 0 rgba(255,255,255,.06); }
+            .overlay-close { position: absolute; right: 14px; top: 12px; border: 0; background: transparent; color: var(--muted); font-weight: 700; cursor: pointer; }
+            .overlay-actions { display: flex; gap: 10px; margin-top: 18px; }
+            .btn-3d {
+                border: 0;
+                padding: 12px 24px;
+                border-radius: 8px;
+                background: linear-gradient(135deg, #FF4433, #FF750F);
+                color: #fff;
+                box-shadow: 0 2px 8px rgba(255, 68, 51, 0.3);
+                cursor: pointer;
+                font-weight: 700;
+                text-decoration: none;
+                display: inline-flex;
+                align-items: center;
+                justify-content: center;
+                transition: all 0.3s ease;
+                text-transform: uppercase;
+                letter-spacing: 0.5px;
+                font-size: 14px;
+                min-width: 100px;
+                height: 44px;
+            }
+            .btn-3d:hover {
+                transform: translateY(-1px);
+                box-shadow: 0 4px 12px rgba(255, 68, 51, 0.5);
+                background: linear-gradient(135deg, #FF750F, #FF4433);
+            }
+            .btn-ghost { border: 0; padding: 10px 16px; border-radius: 12px; background: rgba(255,255,255,.06); color: var(--fg); box-shadow: 0 0 0 1px var(--ring) inset; cursor: pointer; font-weight: 700; }
+
+            /* Features Responsive */
+            .kilang-image {
+                transition: all 0.3s ease;
+                cursor: pointer;
+            }
+            .kilang-image:hover {
+                transform: scale(1.02);
+                box-shadow: 0 12px 40px rgba(0,0,0,0.4) !important;
+            }
+            .feature-item {
+                transition: all 0.2s ease;
+                padding: 4px 0;
+            }
+            .feature-item:hover {
+                transform: translateX(8px);
+            }
+            .tech-section {
+                transition: all 0.3s ease;
+            }
+            .tech-section:hover {
+                transform: translateY(-2px);
+                box-shadow: 0 8px 25px rgba(255,68,51,0.2);
+            }
+            /* About Us Styling */
+            .about-image {
+                transition: all 0.3s ease;
+                cursor: pointer;
+            }
+            .about-image:hover {
+                transform: scale(1.02);
+                box-shadow: 0 12px 40px rgba(0,0,0,0.4) !important;
+            }
+            .timeline-item {
+                transition: all 0.2s ease;
+            }
+            .timeline-item:hover {
+                transform: translateX(8px);
+            }
+            .timeline-item:hover .timeline-dot {
+                transform: scale(1.2);
+                box-shadow: 0 0 0 4px rgba(255,68,51,0.2);
+            }
+            .download-section {
+                transition: all 0.3s ease;
+            }
+            .download-section:hover {
+                transform: translateY(-2px);
+                box-shadow: 0 8px 25px rgba(255,68,51,0.2);
+            }
+            .history-section {
+                transition: all 0.3s ease;
+            }
+            .history-section:hover {
+                transform: translateY(-2px);
+                box-shadow: 0 8px 25px rgba(0,0,0,0.1);
+            }
+
+            @media (max-width: 768px) {
+                .features-grid { grid-template-columns: 1fr !important; gap: 20px !important; }
+                .kilang-image { height: 250px !important; }
+                .features-list { gap: 8px !important; }
+                .feature-item { gap: 8px !important; }
+                .feature-item span { font-size: 14px; }
+
+                .about-grid { grid-template-columns: 1fr !important; gap: 15px !important; }
+                .about-image { height: 220px !important; }
+                .timeline-item { padding-left: 16px !important; margin-bottom: 8px !important; }
+                .timeline-dot { width: 6px !important; height: 6px !important; }
+
+                .nav img { height: 100px !important; }
+            }
+        </style>
+    </head>
+    <body>
+        <header class="header">
+            <div class="container nav">
+                <a href="/" style="display:inline-flex;align-items:center;gap:12px;" class="floating">
+                    <img src="/images/pertamina-font-putih.png" alt="Pertamina" style="height:25px;filter: drop-shadow(0 1px 0 rgba(0,0,0,.25));" class="icon-3d">
+                </a>
+                <nav class="nav-center">
+                    <a href="#" id="open-home" data-overlay="home" class="glow">Home</a>
+                    <a href="#" id="open-features" data-overlay="features" class="glow">Features</a>
+                    <a href="#" id="open-about" data-overlay="about" class="glow">About Us</a>
+                </nav>
+                <nav class="nav-auth">
+                    <a href="/login" class="btn btn-outline glow">
+                        <i class="bx bx-log-in mr-2 icon-3d"></i> Login
+                    </a>
+                    <a href="/register" class="btn btn-primary glow">
+                        <i class="bx bx-user-plus mr-2 icon-3d"></i> Register
+                    </a>
+                </nav>
+            </div>
+        </header>
+
+         <section id="home" class="hero">
+            <div class="hero-inner container">
+                <div>
+                    <div class="kicker">SELAMAT DATANG</div>
+                    <h1 class="headline gradient-text floating" style="color:inherit; text-decoration:none;">CCTV MONITORING SYSTEM</h1>
+                    <div class="sub">PT KILANG PERTAMINA INTERNASIONAL REFINERY UNIT VI BALONGAN</div>
+                    <div class="cta">
+                        <a href="/app/dashboard" class="btn btn-primary glow pulse">
+                            <i class="bx bx-grid-alt mr-2 icon-3d"></i> Access Dashboard
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="features" class="section" style="background:var(--card)">
+            <div class="container">
+                <div class="grid grid-3">
+                    <a href="/app/dashboard" class="card card-3d glow">
+                        <div style="display: flex; align-items: center; justify-content: center; width: 48px; height: 48px; background: rgba(255, 68, 51, 0.1); border-radius: 12px; margin-bottom: 16px;" class="pulse">
+                            <i class="bx bx-home-alt" style="color:var(--accent-2); font-size: 24px;"></i>
+                        </div>
+                        <h4>RTSP → HLS Otomatis</h4>
+                        <p class="muted">FFmpeg mengonversi RTSP ke HLS, diputar langsung di browser.</p>
+                    </a>
+                    <a href="/app/maps" class="card card-3d glow">
+                        <div style="display: flex; align-items: center; justify-content: center; width: 48px; height: 48px; background: rgba(255, 68, 51, 0.1); border-radius: 12px; margin-bottom: 16px;" class="pulse">
+                            <i class="bx bx-map" style="color:var(--accent-2); font-size: 24px;"></i>
+                        </div>
+                        <h4>Peta Interaktif</h4>
+                        <p class="muted">Leaflet + OSM/Satellite, filter status, cari gedung, buka live dari marker.</p>
+                    </a>
+                    <a href="/app/notifications" class="card card-3d glow">
+                        <div style="display: flex; align-items: center; justify-content: center; width: 48px; height: 48px; background: rgba(255, 68, 51, 0.1); border-radius: 12px; margin-bottom: 16px;" class="pulse">
+                            <i class="bx bx-bell" style="color:var(--accent-2); font-size: 24px;"></i>
+                        </div>
+                        <h4>Notifikasi & Pesan</h4>
+                        <p class="muted">Login & pesan realtime sederhana Admin ↔ User untuk koordinasi cepat.</p>
+                    </a>
+                </div>
+
+                <div class="section" style="padding-top:28px;">
+                    @php($buildings = \App\Models\Building::count())
+                    @php($rooms = \App\Models\Room::count())
+                    @php($cctvs = \App\Models\Cctv::count())
+                    @php($contacts = \App\Models\Contact::count())
+                    <div class="stats">
+                        <div class="stat card-3d">
+                            <div style="display: flex; align-items: center; justify-content: center; width: 48px; height: 48px; background: rgba(59, 130, 246, 0.1); border-radius: 12px; margin: 0 auto 12px;" class="pulse">
+                                <i class="bx bx-building" style="color: #3B82F6; font-size: 24px;"></i>
+                            </div>
+                            <div class="muted">BUILDINGS</div>
+                            <div class="num" data-count="{{ $buildings }}">0</div>
+                        </div>
+                        <div class="stat card-3d">
+                            <div style="display: flex; align-items: center; justify-content: center; width: 48px; height: 48px; background: rgba(16, 185, 129, 0.1); border-radius: 12px; margin: 0 auto 12px;" class="pulse">
+                                <i class="bx bx-door-open" style="color: #10B981; font-size: 24px;"></i>
+                            </div>
+                            <div class="muted">ROOMS</div>
+                            <div class="num" data-count="{{ $rooms }}">0</div>
+                        </div>
+                        <div class="stat card-3d">
+                            <div style="display: flex; align-items: center; justify-content: center; width: 48px; height: 48px; background: rgba(239, 68, 68, 0.1); border-radius: 12px; margin: 0 auto 12px;" class="pulse">
+                                <i class="bx bx-video" style="color: #EF4444; font-size: 24px;"></i>
+                            </div>
+                            <div class="muted">CCTVS</div>
+                            <div class="num" data-count="{{ $cctvs }}">0</div>
+                        </div>
+                        <div class="stat card-3d">
+                            <div style="display: flex; align-items: center; justify-content: center; width: 48px; height: 48px; background: rgba(245, 158, 11, 0.1); border-radius: 12px; margin: 0 auto 12px;" class="pulse">
+                                <i class="bx bx-user-circle" style="color: #F59E0B; font-size: 24px;"></i>
+                            </div>
+                            <div class="muted">CONTACTS</div>
+                            <div class="num" data-count="{{ $contacts }}">0</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="about" class="section" style="background:var(--bg)">
+            <div class="container about">
+                <div>
+                    <h3 style="margin:0 0 10px; font-weight:700;">Tentang Sistem</h3>
+                    <p class="muted">Platform pemantauan CCTV untuk KILANG PERTAMINA INTERNASIONAL REFINERY UNIT VI BALONGAN dengan branding korporat, kontrol akses berbasis peran, ekspor data, dan UI modern.</p>
+                    <ul style="margin:16px 0 0; padding-left:18px; line-height:1.8;">
+                        <li>Streaming HLS otomatis (FFmpeg)</li>
+                        <li>Peta Leaflet (OSM + Satellite)</li>
+                        <li>Notifikasi & pesan realtime</li>
+                        <li>Ekspor data ke XLSX</li>
+                    </ul>
+                </div>
+                <a href="/user/login" class="img-box" style="display:block;">
+                    <img src="/images/kilang1.jpg" alt="Refinery Unit VI Balongan">
+                </a>
+        </div>
+        </section>
+
+        <footer class="site-footer">
+            &copy; 2025 Kilang Pertamina Internasional Refinery Unit VI Balongan
+        </footer>
+
+        <div id="overlay-features" class="overlay-3d" aria-hidden="true">
+            <div class="overlay-card">
+                <button class="overlay-close" data-close>&times;</button>
+                <h3 style="margin:0 0 20px; font-weight:800; letter-spacing:.02em; text-align:center;">CCTV Monitoring System</h3>
+
+                <div class="features-grid" style="display:grid; grid-template-columns: 1fr 1fr; gap:30px; align-items:center; margin-bottom:30px;">
+                    <div>
+                        <div class="kilang-image" style="background:url('/images/kilang1.jpg') center/cover; height:350px; border-radius:16px; box-shadow:0 8px 32px rgba(0,0,0,0.3);"></div>
+                    </div>
+                    <div>
+                        <h4 style="margin:0 0 15px; font-weight:700; color:var(--accent);">Fitur Utama</h4>
+                        <div class="features-list" style="display:grid; gap:12px;">
+                            <div class="feature-item" style="display:flex; align-items:center; gap:12px;">
+                                <div style="width:8px; height:8px; background:var(--accent); border-radius:50%;"></div>
+                                <span class="muted">Live Streaming CCTV Real-time</span>
+                            </div>
+                            <div class="feature-item" style="display:flex; align-items:center; gap:12px;">
+                                <div style="width:8px; height:8px; background:var(--accent); border-radius:50%;"></div>
+                                <span class="muted">Interactive Maps dengan Leaflet</span>
+                            </div>
+                            <div class="feature-item" style="display:flex; align-items:center; gap:12px;">
+                                <div style="width:8px; height:8px; background:var(--accent); border-radius:50%;"></div>
+                                <span class="muted">Status Monitoring Online/Offline</span>
+                            </div>
+                            <div class="feature-item" style="display:flex; align-items:center; gap:12px;">
+                                <div style="width:8px; height:8px; background:var(--accent); border-radius:50%;"></div>
+                                <span class="muted">Export Data Excel (.xlsx)</span>
+                            </div>
+                            <div class="feature-item" style="display:flex; align-items:center; gap:12px;">
+                                <div style="width:8px; height:8px; background:var(--accent); border-radius:50%;"></div>
+                                <span class="muted">Notifikasi Real-time</span>
+                    </div>
+                            <div class="feature-item" style="display:flex; align-items:center; gap:12px;">
+                                <div style="width:8px; height:8px; background:var(--accent); border-radius:50%;"></div>
+                                <span class="muted">Responsive Mobile Design</span>
+                    </div>
+                    </div>
+                    </div>
+                </div>
+
+                <div class="tech-section" style="background:linear-gradient(135deg, rgba(255,68,51,0.1), rgba(255,117,15,0.1)); padding:20px; border-radius:12px; margin-bottom:20px; border:1px solid rgba(255,68,51,0.2);">
+                    <h4 style="margin:0 0 10px; font-weight:700; color:var(--accent);">Teknologi Modern</h4>
+                    <p class="muted" style="margin:0; line-height:1.6;">
+                        Sistem CCTV Monitoring untuk <strong>KILANG PERTAMINA INTERNASIONAL REFINERY UNIT VI BALONGAN</strong>
+                        menggunakan teknologi terdepan dengan <strong>FFmpeg</strong> untuk streaming real-time. Dilengkapi dengan <strong>Leaflet.js</strong> untuk pemetaan interaktif
+                        dan <strong>Redis</strong> untuk notifikasi real-time.
+                    </p>
+                </div>
+
+                <div class="overlay-actions">
+                    <a class="btn-3d" href="/user/login">Buka Maps</a>
+                    <a class="btn-ghost" href="#" data-close>Tutup</a>
+                </div>
+            </div>
+        </div>
+
+        <div id="overlay-about" class="overlay-3d" aria-hidden="true">
+            <div class="overlay-card">
+                <button class="overlay-close" data-close>&times;</button>
+                <h3 style="margin:0 0 20px; font-weight:800; letter-spacing:.02em; text-align:center;">About Us: PT Kilang Pertamina Internasional</h3>
+
+                <div class="about-grid" style="display:grid; grid-template-columns: 1fr 1fr; gap:25px; align-items:center; margin-bottom:20px;">
+                    <div>
+                        <div class="about-image" style="background:url('/images/about-us.png') center/cover; height:280px; border-radius:16px; box-shadow:0 8px 32px rgba(0,0,0,0.3);"></div>
+                    </div>
+                    <div>
+                        <h4 style="margin:0 0 8px; font-weight:700; color:var(--accent);">Company Profile</h4>
+                        <p class="muted" style="margin:0 0 10px; line-height:1.3; font-size:13px;">
+                            PT Kilang Pertamina Internasional (PT KPI) is a Refining & Petrochemical Subholding of PT Pertamina (Persero)
+                            which is a strategic holding company. PT KPI develops investments and runs Pertamina's business related to
+                            processing petroleum and other materials into high-value fuel, lubricant, petrochemical and pharmaceutical
+                            products as well as developing processing and petrochemical businesses.
+                        </p>
+
+                        <div class="download-section" style="background:linear-gradient(135deg, rgba(255,68,51,0.1), rgba(255,117,15,0.1)); padding:8px; border-radius:12px; border:1px solid rgba(255,68,51,0.2);">
+                            <h5 style="margin:0 0 4px; font-weight:700; color:var(--accent); font-size:12px;">E-Book Download</h5>
+                            <p class="muted" style="margin:0; font-size:11px; line-height:1.2;">
+                                The crude oil processing process can be seen in more detail in the E-Book which can be downloaded here.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="history-section" style="background:var(--card); padding:12px; border-radius:12px; margin-bottom:20px; border:1px solid var(--ring);">
+                    <h4 style="margin:0 0 8px; font-weight:700; color:var(--accent);">Brief History</h4>
+
+                    <div class="timeline" style="position:relative;">
+                        <div class="timeline-item" style="margin-bottom:10px; padding-left:20px; position:relative;">
+                            <div class="timeline-dot" style="position:absolute; left:0; top:2px; width:8px; height:8px; background:var(--accent); border-radius:50%; transition: all 0.3s ease;"></div>
+                            <div class="timeline-content">
+                                <h5 style="margin:0 0 1px; font-weight:700; color:var(--fg); font-size:12px;">November 13, 2017</h5>
+                                <p class="muted" style="margin:0; line-height:1.2; font-size:11px;">
+                                    PT Kilang Pertamina Internasional (PT KPI) was established as a strategic holding company of PT Pertamina (Persero)
+                                    to run, control and manage investment and business activities related to processing and petrochemical megaprojects.
+                                </p>
+                            </div>
+                        </div>
+
+                        <div class="timeline-item" style="margin-bottom:10px; padding-left:20px; position:relative;">
+                            <div class="timeline-dot" style="position:absolute; left:0; top:2px; width:8px; height:8px; background:var(--accent); border-radius:50%; transition: all 0.3s ease;"></div>
+                            <div class="timeline-content">
+                                <h5 style="margin:0 0 1px; font-weight:700; color:var(--fg); font-size:12px;">November 28, 2017</h5>
+                                <p class="muted" style="margin:0; line-height:1.2; font-size:11px;">
+                                    PT Pertamina Rosneft Processing and Petrokimia (PT PRPP) was established as a subsidiary of PT KPI to manage
+                                    the construction of the Tuban New Grass Root Refinery (NGRR) project.
+                                </p>
+                            </div>
+                        </div>
+
+                        <div class="timeline-item" style="margin-bottom:10px; padding-left:20px; position:relative;">
+                            <div class="timeline-dot" style="position:absolute; left:0; top:2px; width:8px; height:8px; background:var(--accent); border-radius:50%; transition: all 0.3s ease;"></div>
+                            <div class="timeline-content">
+                                <h5 style="margin:0 0 1px; font-weight:700; color:var(--fg); font-size:12px;">May 7, 2019</h5>
+                                <p class="muted" style="margin:0; line-height:1.2; font-size:11px;">
+                                    PT KPI re-established a subsidiary namely PT Kilang Pertamina Balikpapan (PT KPB), which aims to manage
+                                    the construction of the RU V Balikpapan Refinery Development Master Plan (RDMP) Project.
+                                </p>
+                            </div>
+                        </div>
+
+                        <div class="timeline-item" style="margin-bottom:10px; padding-left:20px; position:relative;">
+                            <div class="timeline-dot" style="position:absolute; left:0; top:2px; width:8px; height:8px; background:var(--accent); border-radius:50%; transition: all 0.3s ease;"></div>
+                            <div class="timeline-content">
+                                <h5 style="margin:0 0 1px; font-weight:700; color:var(--fg); font-size:12px;">June 2020</h5>
+                                <p class="muted" style="margin:0; line-height:1.2; font-size:11px;">
+                                    PT KPI expanded its role to manage processing & petrochemical refineries including Refinery Unit VI Balongan,
+                                    marking the inauguration as a Refining & Petrochemical Subholding.
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="overlay-actions">
+                    <a class="btn-3d" href="{{ url('/user') }}">Buka Dashboard</a>
+                    <a class="btn-ghost" href="#" data-close>Tutup</a>
+                </div>
+            </div>
+        </div>
+
+        <script>
+            // simple counter animation
+            document.querySelectorAll('.num[data-count]').forEach(el => {
+                const target = parseInt(el.getAttribute('data-count') || '0', 10);
+                const duration = 900;
+                const start = performance.now();
+                function tick(ts){
+                    const p = Math.min(1, (ts - start)/duration);
+                    el.textContent = Math.floor(target * (0.2 + 0.8*p)).toLocaleString();
+                    if (p < 1) requestAnimationFrame(tick);
+                }
+                requestAnimationFrame(tick);
+            });
+
+            // overlay open/close handlers
+            const openers = document.querySelectorAll('[data-overlay]');
+            const overlays = {
+                features: document.getElementById('overlay-features'),
+                about: document.getElementById('overlay-about'),
+            };
+            openers.forEach(el => {
+                el.addEventListener('click', (e) => {
+                    e.preventDefault();
+                    const key = el.getAttribute('data-overlay');
+                    const overlay = overlays[key];
+                    if (overlay) overlay.classList.add('active');
+                });
+            });
+            document.querySelectorAll('[data-close]').forEach(btn => {
+                btn.addEventListener('click', (e) => {
+                    e.preventDefault();
+                    btn.closest('.overlay-3d')?.classList.remove('active');
+                });
+            });
+            document.querySelectorAll('.overlay-3d').forEach(layer => {
+                layer.addEventListener('click', (e) => {
+                    if (e.target === layer) layer.classList.remove('active');
+                });
+            });
+        </script>
+    </body>
+
+</html>
