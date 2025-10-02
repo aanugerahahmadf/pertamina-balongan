@@ -4,6 +4,7 @@ namespace App\Filament\Resources\Messages\Schemas;
 
 use Filament\Forms\Components\DateTimePicker;
 use Filament\Forms\Components\Select;
+use Filament\Forms\Components\TextInput;
 use Filament\Forms\Components\Textarea;
 use Filament\Schemas\Schema;
 
@@ -23,6 +24,14 @@ class MessageForm
                     ->required()
                     ->columnSpanFull(),
                 DateTimePicker::make('read_at'),
+                TextInput::make('subject'),
+                TextInput::make('type')
+                    ->required()
+                    ->default('message'),
+                TextInput::make('priority')
+                    ->required()
+                    ->default('medium'),
+                DateTimePicker::make('archived_at'),
             ]);
     }
 }

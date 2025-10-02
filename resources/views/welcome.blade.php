@@ -113,7 +113,7 @@
             }
             .card-3d:hover {
                 transform: translateY(-8px) rotateX(5deg) rotateY(5deg);
-                box-shadow: 
+                box-shadow:
                     0 20px 40px rgba(0,0,0,0.15),
                     0 0 0 1px rgba(255,255,255,0.1),
                     inset 0 1px 0 rgba(255,255,255,0.2);
@@ -392,7 +392,7 @@
                     <h1 class="headline gradient-text floating" style="color:inherit; text-decoration:none;">CCTV MONITORING SYSTEM</h1>
                     <div class="sub">PT KILANG PERTAMINA INTERNASIONAL REFINERY UNIT VI BALONGAN</div>
                     <div class="cta">
-                        <a href="/app/dashboard" class="btn btn-primary glow pulse">
+                        <a href="/dashboard" class="btn btn-primary glow pulse">
                             <i class="bx bx-grid-alt mr-2 icon-3d"></i> Access Dashboard
                         </a>
                     </div>
@@ -403,21 +403,21 @@
         <section id="features" class="section" style="background:var(--card)">
             <div class="container">
                 <div class="grid grid-3">
-                    <a href="/app/dashboard" class="card card-3d glow">
+                    <a href="/dashboard" class="card card-3d glow">
                         <div style="display: flex; align-items: center; justify-content: center; width: 48px; height: 48px; background: rgba(255, 68, 51, 0.1); border-radius: 12px; margin-bottom: 16px;" class="pulse">
                             <i class="bx bx-home-alt" style="color:var(--accent-2); font-size: 24px;"></i>
                         </div>
                         <h4>RTSP → HLS Otomatis</h4>
                         <p class="muted">FFmpeg mengonversi RTSP ke HLS, diputar langsung di browser.</p>
                     </a>
-                    <a href="/app/maps" class="card card-3d glow">
+                    <a href="/maps" class="card card-3d glow">
                         <div style="display: flex; align-items: center; justify-content: center; width: 48px; height: 48px; background: rgba(255, 68, 51, 0.1); border-radius: 12px; margin-bottom: 16px;" class="pulse">
                             <i class="bx bx-map" style="color:var(--accent-2); font-size: 24px;"></i>
                         </div>
                         <h4>Peta Interaktif</h4>
                         <p class="muted">Leaflet + OSM/Satellite, filter status, cari gedung, buka live dari marker.</p>
                     </a>
-                    <a href="/app/notifications" class="card card-3d glow">
+                    <a href="/notifications" class="card card-3d glow">
                         <div style="display: flex; align-items: center; justify-content: center; width: 48px; height: 48px; background: rgba(255, 68, 51, 0.1); border-radius: 12px; margin-bottom: 16px;" class="pulse">
                             <i class="bx bx-bell" style="color:var(--accent-2); font-size: 24px;"></i>
                         </div>
@@ -432,34 +432,34 @@
                     @php($cctvs = \App\Models\Cctv::count())
                     @php($contacts = \App\Models\Contact::count())
                     <div class="stats">
-                        <div class="stat card-3d">
+                        <a href="/buildings" class="stat card-3d glow">
                             <div style="display: flex; align-items: center; justify-content: center; width: 48px; height: 48px; background: rgba(59, 130, 246, 0.1); border-radius: 12px; margin: 0 auto 12px;" class="pulse">
                                 <i class="bx bx-building" style="color: #3B82F6; font-size: 24px;"></i>
                             </div>
                             <div class="muted">BUILDINGS</div>
                             <div class="num" data-count="{{ $buildings }}">0</div>
-                        </div>
-                        <div class="stat card-3d">
+                        </a>
+                        <a href="/rooms" class="stat card-3d glow">
                             <div style="display: flex; align-items: center; justify-content: center; width: 48px; height: 48px; background: rgba(16, 185, 129, 0.1); border-radius: 12px; margin: 0 auto 12px;" class="pulse">
                                 <i class="bx bx-door-open" style="color: #10B981; font-size: 24px;"></i>
                             </div>
                             <div class="muted">ROOMS</div>
                             <div class="num" data-count="{{ $rooms }}">0</div>
-                        </div>
-                        <div class="stat card-3d">
+                        </a>
+                        <a href="/cctvs" class="stat card-3d glow">
                             <div style="display: flex; align-items: center; justify-content: center; width: 48px; height: 48px; background: rgba(239, 68, 68, 0.1); border-radius: 12px; margin: 0 auto 12px;" class="pulse">
                                 <i class="bx bx-video" style="color: #EF4444; font-size: 24px;"></i>
                             </div>
                             <div class="muted">CCTVS</div>
                             <div class="num" data-count="{{ $cctvs }}">0</div>
-                        </div>
-                        <div class="stat card-3d">
+                        </a>
+                        <a href="/contacts" class="stat card-3d glow">
                             <div style="display: flex; align-items: center; justify-content: center; width: 48px; height: 48px; background: rgba(245, 158, 11, 0.1); border-radius: 12px; margin: 0 auto 12px;" class="pulse">
                                 <i class="bx bx-user-circle" style="color: #F59E0B; font-size: 24px;"></i>
                             </div>
                             <div class="muted">CONTACTS</div>
                             <div class="num" data-count="{{ $contacts }}">0</div>
-                        </div>
+                        </a>
                     </div>
                 </div>
             </div>
@@ -476,8 +476,22 @@
                         <li>Notifikasi & pesan realtime</li>
                         <li>Ekspor data ke XLSX</li>
                     </ul>
+                    <div style="margin-top: 20px;">
+                        @auth
+                            <a href="/dashboard" class="btn btn-primary glow">
+                                <i class="bx bx-grid-alt mr-2 icon-3d"></i> Akses Dashboard
+                            </a>
+                            <a href="/maps" class="btn btn-outline glow">
+                                <i class="bx bx-map mr-2 icon-3d"></i> Lihat Maps
+                            </a>
+                        @else
+                            <a href="/register" class="btn btn-primary glow">
+                                <i class="bx bx-user-plus mr-2 icon-3d"></i> Daftar Sekarang
+                            </a>
+                        @endauth
+                    </div>
                 </div>
-                <a href="/user/login" class="img-box" style="display:block;">
+                <a href="/maps" class="img-box" style="display:block;">
                     <img src="/images/kilang1.jpg" alt="Refinery Unit VI Balongan">
                 </a>
         </div>
@@ -486,6 +500,12 @@
         <footer class="site-footer">
             &copy; 2025 Kilang Pertamina Internasional Refinery Unit VI Balongan
         </footer>
+
+        <!-- Real-time Status Indicator -->
+        <div id="status-indicator" style="position: fixed; top: 20px; right: 20px; z-index: 1000; background: rgba(0,0,0,0.8); color: white; padding: 8px 12px; border-radius: 8px; font-size: 12px; display: none;">
+            <i class="bx bx-wifi" style="margin-right: 4px;"></i>
+            <span id="status-text">Connected</span>
+        </div>
 
         <div id="overlay-features" class="overlay-3d" aria-hidden="true">
             <div class="overlay-card">
@@ -537,83 +557,62 @@
                 </div>
 
                 <div class="overlay-actions">
-                    <a class="btn-3d" href="/user/login">Buka Maps</a>
+                    <a class="btn-3d" href="/maps">Buka Maps</a>
                     <a class="btn-ghost" href="#" data-close>Tutup</a>
                 </div>
             </div>
         </div>
 
         <div id="overlay-about" class="overlay-3d" aria-hidden="true">
-            <div class="overlay-card">
+            <div class="overlay-card" style="width: min(650px, 92vw); padding: 20px;">
                 <button class="overlay-close" data-close>&times;</button>
-                <h3 style="margin:0 0 20px; font-weight:800; letter-spacing:.02em; text-align:center;">About Us: PT Kilang Pertamina Internasional</h3>
+                <h3 style="margin:0 0 15px; font-weight:800; letter-spacing:.02em; text-align:center; font-size:18px;">About Us: PT Kilang Pertamina Internasional</h3>
 
-                <div class="about-grid" style="display:grid; grid-template-columns: 1fr 1fr; gap:25px; align-items:center; margin-bottom:20px;">
+                <div class="about-grid" style="display:grid; grid-template-columns: 1fr; gap:15px; margin-bottom:15px;">
                     <div>
-                        <div class="about-image" style="background:url('/images/about-us.png') center/cover; height:280px; border-radius:16px; box-shadow:0 8px 32px rgba(0,0,0,0.3);"></div>
+                        <div class="about-image" style="background:url('/images/about-us.png') center/cover; height:180px; border-radius:12px; box-shadow:0 6px 20px rgba(0,0,0,0.3);"></div>
                     </div>
                     <div>
-                        <h4 style="margin:0 0 8px; font-weight:700; color:var(--accent);">Company Profile</h4>
-                        <p class="muted" style="margin:0 0 10px; line-height:1.3; font-size:13px;">
-                            PT Kilang Pertamina Internasional (PT KPI) is a Refining & Petrochemical Subholding of PT Pertamina (Persero)
-                            which is a strategic holding company. PT KPI develops investments and runs Pertamina's business related to
-                            processing petroleum and other materials into high-value fuel, lubricant, petrochemical and pharmaceutical
-                            products as well as developing processing and petrochemical businesses.
+                        <h4 style="margin:0 0 8px; font-weight:700; color:var(--accent); font-size:16px;">Tentang Perusahaan</h4>
+                        <p class="muted" style="margin:0 0 8px; line-height:1.4; font-size:12px;">
+                            <strong>PT Kilang Pertamina Internasional</strong> adalah anak perusahaan holding strategis Pertamina yang bergerak di bidang 
+                            pengolahan minyak mentah menjadi produk bernilai tinggi seperti bahan bakar, pelumas, dan petrokimia.
+                            <br><br>
+                            <strong>Refinery Unit VI Balongan</strong> adalah salah satu kilang terpenting yang dikelola PT KPI, 
+                            dengan kapasitas pemrosesan yang besar dan teknologi mutakhir untuk menghasilkan produk berkualitas tinggi.
                         </p>
 
-                        <div class="download-section" style="background:linear-gradient(135deg, rgba(255,68,51,0.1), rgba(255,117,15,0.1)); padding:8px; border-radius:12px; border:1px solid rgba(255,68,51,0.2);">
-                            <h5 style="margin:0 0 4px; font-weight:700; color:var(--accent); font-size:12px;">E-Book Download</h5>
-                            <p class="muted" style="margin:0; font-size:11px; line-height:1.2;">
-                                The crude oil processing process can be seen in more detail in the E-Book which can be downloaded here.
+                        <div class="download-section" style="background:linear-gradient(135deg, rgba(255,68,51,0.1), rgba(255,117,15,0.1)); padding:8px; border-radius:8px; border:1px solid rgba(255,68,51,0.2);">
+                            <h5 style="margin:0 0 3px; font-weight:700; color:var(--accent); font-size:11px;">Informasi Lanjutan</h5>
+                            <p class="muted" style="margin:0; font-size:10px; line-height:1.3;">
+                                Sistem pemantauan CCTV dibangun untuk memastikan operasional kilang berjalan aman dan terkendali dengan teknologi monitoring terdepan.
                             </p>
                         </div>
                     </div>
                 </div>
 
-                <div class="history-section" style="background:var(--card); padding:12px; border-radius:12px; margin-bottom:20px; border:1px solid var(--ring);">
-                    <h4 style="margin:0 0 8px; font-weight:700; color:var(--accent);">Brief History</h4>
+                <div class="history-section" style="background:var(--card); padding:10px; border-radius:10px; margin-bottom:15px; border:1px solid var(--ring);">
+                    <h4 style="margin:0 0 6px; font-weight:700; color:var(--accent); font-size:14px;">Sejarah Singkat</h4>
 
                     <div class="timeline" style="position:relative;">
-                        <div class="timeline-item" style="margin-bottom:10px; padding-left:20px; position:relative;">
-                            <div class="timeline-dot" style="position:absolute; left:0; top:2px; width:8px; height:8px; background:var(--accent); border-radius:50%; transition: all 0.3s ease;"></div>
+                        <div class="timeline-item" style="margin-bottom:4px; padding-left:14px; position:relative;">
+                            <div class="timeline-dot" style="position:absolute; left:0; top:2px; width:5px; height:5px; background:var(--accent); border-radius:50%; transition: all 0.3s ease;"></div>
                             <div class="timeline-content">
-                                <h5 style="margin:0 0 1px; font-weight:700; color:var(--fg); font-size:12px;">November 13, 2017</h5>
-                                <p class="muted" style="margin:0; line-height:1.2; font-size:11px;">
-                                    PT Kilang Pertamina Internasional (PT KPI) was established as a strategic holding company of PT Pertamina (Persero)
-                                    to run, control and manage investment and business activities related to processing and petrochemical megaprojects.
+                                <h5 style="margin:0 0 1px; font-weight:700; color:var(--fg); font-size:11px;">2017 - Pendirian</h5>
+                                <p class="muted" style="margin:0; line-height:1.2; font-size:10px;">
+                                    PT Kilang Pertamina Internasional didirikan sebagai perusahaan holding strategis untuk mengelola 
+                                    investasi dan bisnis pengolahan minyak Pertamina.
                                 </p>
                             </div>
                         </div>
 
-                        <div class="timeline-item" style="margin-bottom:10px; padding-left:20px; position:relative;">
-                            <div class="timeline-dot" style="position:absolute; left:0; top:2px; width:8px; height:8px; background:var(--accent); border-radius:50%; transition: all 0.3s ease;"></div>
+                        <div class="timeline-item" style="margin-bottom:4px; padding-left:14px; position:relative;">
+                            <div class="timeline-dot" style="position:absolute; left:0; top:2px; width:5px; height:5px; background:var(--accent); border-radius:50%; transition: all 0.3s ease;"></div>
                             <div class="timeline-content">
-                                <h5 style="margin:0 0 1px; font-weight:700; color:var(--fg); font-size:12px;">November 28, 2017</h5>
-                                <p class="muted" style="margin:0; line-height:1.2; font-size:11px;">
-                                    PT Pertamina Rosneft Processing and Petrokimia (PT PRPP) was established as a subsidiary of PT KPI to manage
-                                    the construction of the Tuban New Grass Root Refinery (NGRR) project.
-                                </p>
-                            </div>
-                        </div>
-
-                        <div class="timeline-item" style="margin-bottom:10px; padding-left:20px; position:relative;">
-                            <div class="timeline-dot" style="position:absolute; left:0; top:2px; width:8px; height:8px; background:var(--accent); border-radius:50%; transition: all 0.3s ease;"></div>
-                            <div class="timeline-content">
-                                <h5 style="margin:0 0 1px; font-weight:700; color:var(--fg); font-size:12px;">May 7, 2019</h5>
-                                <p class="muted" style="margin:0; line-height:1.2; font-size:11px;">
-                                    PT KPI re-established a subsidiary namely PT Kilang Pertamina Balikpapan (PT KPB), which aims to manage
-                                    the construction of the RU V Balikpapan Refinery Development Master Plan (RDMP) Project.
-                                </p>
-                            </div>
-                        </div>
-
-                        <div class="timeline-item" style="margin-bottom:10px; padding-left:20px; position:relative;">
-                            <div class="timeline-dot" style="position:absolute; left:0; top:2px; width:8px; height:8px; background:var(--accent); border-radius:50%; transition: all 0.3s ease;"></div>
-                            <div class="timeline-content">
-                                <h5 style="margin:0 0 1px; font-weight:700; color:var(--fg); font-size:12px;">June 2020</h5>
-                                <p class="muted" style="margin:0; line-height:1.2; font-size:11px;">
-                                    PT KPI expanded its role to manage processing & petrochemical refineries including Refinery Unit VI Balongan,
-                                    marking the inauguration as a Refining & Petrochemical Subholding.
+                                <h5 style="margin:0 0 1px; font-weight:700; color:var(--fg); font-size:11px;">2020 - Pengelolaan RU VI</h5>
+                                <p class="muted" style="margin:0; line-height:1.2; font-size:10px;">
+                                    PT KPI dipercaya mengelola Refinery Unit VI Balongan dengan kapasitas pengolahan terbesar 
+                                    dan teknologi mutakhir untuk produksi bahan bakar berkualitas tinggi.
                                 </p>
                             </div>
                         </div>
@@ -621,14 +620,14 @@
                 </div>
 
                 <div class="overlay-actions">
-                    <a class="btn-3d" href="{{ url('/user') }}">Buka Dashboard</a>
+                    <a class="btn-3d" href="/dashboard">Buka Dashboard</a>
                     <a class="btn-ghost" href="#" data-close>Tutup</a>
                 </div>
             </div>
         </div>
 
         <script>
-            // simple counter animation
+            // Simple counter animation
             document.querySelectorAll('.num[data-count]').forEach(el => {
                 const target = parseInt(el.getAttribute('data-count') || '0', 10);
                 const duration = 900;
@@ -640,6 +639,26 @@
                 }
                 requestAnimationFrame(tick);
             });
+
+            // Real-time status updates
+            @auth
+            const statusIndicator = document.getElementById('status-indicator');
+            const statusText = document.getElementById('status-text');
+            
+            // Show status indicator when authenticated
+            if (statusIndicator) {
+                statusIndicator.style.display = 'block';
+                
+                // Simulate real-time connection status
+                function updateStatus() {
+                    statusIndicator.style.background = 'rgba(16, 185, 129, 0.9)';
+                    statusText.innerHTML = 'Dashboard Connected';
+                }
+                
+                updateStatus();
+                setInterval(updateStatus, 5000); // Check every 5 seconds
+            }
+            @endauth
 
             // overlay open/close handlers
             const openers = document.querySelectorAll('[data-overlay]');

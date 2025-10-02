@@ -18,6 +18,7 @@ class DatabaseSeeder extends Seeder
         $this->call([
             BuildingSeeder::class,
             RoleSeeder::class,
+            CctvSeeder::class,
         ]);
     }
 }

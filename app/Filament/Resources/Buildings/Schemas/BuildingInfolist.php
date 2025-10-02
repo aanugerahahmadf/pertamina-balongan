@@ -26,6 +26,18 @@ class BuildingInfolist
                 TextEntry::make('updated_at')
                     ->dateTime()
                     ->placeholder('-'),
+                TextEntry::make('description')
+                    ->placeholder('-')
+                    ->columnSpanFull(),
+                TextEntry::make('address')
+                    ->placeholder('-'),
+                TextEntry::make('contact_person')
+                    ->placeholder('-'),
+                TextEntry::make('phone')
+                    ->placeholder('-'),
+                TextEntry::make('email')
+                    ->label('Email address')
+                    ->placeholder('-'),
             ]);
     }
 }

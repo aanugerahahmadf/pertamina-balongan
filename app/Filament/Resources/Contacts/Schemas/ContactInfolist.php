@@ -27,6 +27,19 @@ class ContactInfolist
                 TextEntry::make('updated_at')
                     ->dateTime()
                     ->placeholder('-'),
+                TextEntry::make('facebook')
+                    ->placeholder('-'),
+                TextEntry::make('linkedin')
+                    ->placeholder('-'),
+                TextEntry::make('position')
+                    ->placeholder('-'),
+                TextEntry::make('department')
+                    ->placeholder('-'),
+                TextEntry::make('phone')
+                    ->placeholder('-'),
+                TextEntry::make('notes')
+                    ->placeholder('-')
+                    ->columnSpanFull(),
             ]);
     }
 }

@@ -12,8 +12,8 @@ use Filament\PanelProvider;
 use Filament\Support\Colors\Color;
 use Filament\Widgets\AccountWidget;
 use Filament\Widgets\FilamentInfoWidget;
-use Filament\Widgets\DashboardStats;
-use Filament\Widgets\CctvStatusChart;
+use App\Filament\Widgets\DashboardStats;
+use App\Filament\Widgets\CctvStatusChart;
 use App\Filament\Widgets\CctvOperationalTable;
 use App\Filament\Widgets\OfflineAlerts;
 use Illuminate\Cookie\Middleware\AddQueuedCookiesToResponse;
@@ -38,6 +38,7 @@ class AdminPanelProvider extends PanelProvider
             ->emailVerification()
             ->emailChangeVerification()
             ->profile()
+            ->brandName('Kilang Pertamina Internasional')
             ->colors([
                 'danger' => Color::Rose,
                 'gray' => Color::Gray,
@@ -57,6 +58,11 @@ class AdminPanelProvider extends PanelProvider
                 CctvStatusChart::class,
                 CctvOperationalTable::class,
                 OfflineAlerts::class,
+            ])
+            ->navigationGroups([
+                'Infrastructure',
+                'Communication',
+                'Administration',
             ])
             ->databaseNotifications()
             ->databaseNotificationsPolling('30s')

@@ -28,6 +28,15 @@ class RoomInfolist
                 TextEntry::make('updated_at')
                     ->dateTime()
                     ->placeholder('-'),
+                TextEntry::make('description')
+                    ->placeholder('-')
+                    ->columnSpanFull(),
+                TextEntry::make('floor')
+                    ->numeric()
+                    ->placeholder('-'),
+                TextEntry::make('capacity')
+                    ->numeric()
+                    ->placeholder('-'),
             ]);
     }
 }

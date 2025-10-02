@@ -1,6 +1,259 @@
 ---
 alwaysApply: true
 ---
+🧠 BUATKAN FULLSTACK WEB APLIKASI UNTUK:
+
+📛 SISTEM:
+PEMANTAUAN CCTV AREA  
+PT KILANG PERTAMINA INTERNASIONAL – REFINERY UNIT VI BALONGAN
+
+🎯 TUJUAN:
+Aplikasi web ini digunakan oleh **Admin & User Interface** di lingkungan PT KILANG PERTAMINA INTERNASIONAL – REFINERY UNIT VI BALONGAN:
+- Memantau semua IP CCTV secara real-time
+- Melihat peta lokasi CCTV
+- Menjalankan live streaming CCTV seperti DSS System Dan Seperti ATCS DISHUB Di Wilayah Indramayu, jakarta, Sumedang dan lain lain(Dinas Perhubungan)
+- Melakukan manajemen gedung, ruangan, user, dan IP kamera
+- Menyimpan konfigurasi dinamis
+- Mendeteksi status kamera (online/offline/maintenance)
+
+---
+
+🧱 TECH STACK WAJIB:
+
+✅ **Laravel 12** — Backend utama  
+✅ **Laravel Livewire Flux Volt Starter Kit** — Untuk frontend user interface (Livewire-based, modern)  
+✅ **Filament v4 Starter Kit** — Untuk Admin Panel (Super Admin)  
+✅ **TailwindCSS v4** — Desain UI modern 3D-style, responsive dan clean  
+✅ **FFmpeg** — Konversi RTSP → HLS (`.m3u8`) untuk streaming IP camera  
+✅ **Leaflet.js** — Untuk peta interaktif (maps)  
+✅ **Toggle Map** — OpenStreetMap ↔ Satellite  
+✅ **Laravel Echo + Broadcasting + Redis** — Untuk update status CCTV secara real-time  
+✅ **Laravel Excel** — Export data ke `.xlsx`  
+✅ **Gmail SMTP** — Verifikasi email, OTP, reset password  
+✅ **inerba/filament-db-config** — Untuk konfigurasi database dinamis  
+✅ Semua Fitur User interface harus 3 dimensi, transition overlay harus bagus banget dan struktur folder file codingannya harus ngikutin atau seperti laravel livewire flux volt starter kits 
+---
+
+🔐 AUTHENTICATION:
+
+Pisahkan antara:
+- 🛡️ **Super Admin Panel** (Filament) → khusus untuk Super Admin
+- 👤 **User Interface** (Livewire Flux Volt) → untuk User Interface
+
+Fitur Auth:
+- Register, Login, Email Verification
+- OTP via Gmail
+- Reset Password
+- Theme setting di profile (light/dark/system)
+
+---
+
+👥 ROLE & PERMISSION:
+
+Gunakan Laravel Permission:
+- Super Admin
+- User Interface
+
+Akses dikontrol per role:
+- Super Admin → akses penuh semua fitur dan CRUD data lokasi dan kamera
+- User Interface → hanya bisa lihat dashboard, maps, streaming, location
+
+---
+
+📡 IP CCTV (Real-time Streaming):
+
+Gunakan IP RTSP:
+- Format: `rtsp://admin:password.123@10.56.236.XX/streaming/channels/`
+- Total: 700 CCTV (range `.01` sampai `.700`)
+- Convert ke `.m3u8` menggunakan FFmpeg secara otomatis
+- Jalankan FFmpeg via Laravel Service Class (bukan file `.bat`)
+- Simpan hasil stream di `public/live/*.m3u8`
+- Tampilkan video live dengan HTML `<video>` player
+- Streaming harus real-time seperti DSS Application
+
+---
+
+🗺️ PETA (Leaflet):
+
+- Maps harus bisa toggle:
+  - OpenStreetMap
+  - Satellite View
+- Marker:
+  - 1 Gedung = 1 Marker utama
+  - Zoom → tampilkan marker per ruangan
+  - Marker room lalu ada kolom dan ada tulisan button live cctv di klick membuka halaman cctv dan ada button live cctv di klick membuka layar live cctv yang lagi realtime. tolong realtimenya seperti aplikasi sistem dss live cctv
+- Status marker CCTV (warna):
+  - 🟢 Hijau = Online
+  - 🔴 Merah = Offline
+  - 🟡 Kuning = Maintenance
+- Filter bulat:
+  - Klik tombol warna → tampilkan hanya marker sesuai status
+  - Bisa multi-filter (klik hijau + merah → tampilkan keduanya)
+- Klik marker → popup dengan tombol "Live Stream"
+- Search Box: Cari nama gedung
+- Lokasi peta harus akurat sesuai area:
+  **PT Kilang Pertamina Internasional – Refinery Unit VI Balongan**
+
+---
+
+
+📁 STRUKTUR DATA & CRUD (Filament v4 Resource):
+
+- **User Management**:
+  - Nama, email, password, role, status
+- **Role & Permission Management**
+- **Building**:
+  - Nama gedung
+  - Koordinat lokasi 
+  - Icon marker building
+- **Room**:
+  - Nama ruangan
+  - Relasi ke building
+  - Icon marker room
+- **CCTV**:
+  - IP RTSP
+  - Status (online/offline/maintenance)
+  - Lokasi (building + room + lat/lon)
+- **Contact**:
+  - Nama, Email, WhatsApp, Alamat, Instagram
+- **Message**:
+  - Chat antara User ↔ Admin
+- **Notification**:
+  - Login, Logout, CCTV offline alert, dsb.
+
+---
+
+📊 DASHBOARD (Filament + Livewire UI):
+
+- Total Gedung
+- Total Ruangan
+- Total CCTV: Online, Offline, Maintenance
+- Status Live (CCTV online sekarang)
+- Statistik Interaktif:
+  - Jumlah aktivitas / lokasi
+  - Error CCTV / lokasi
+- Export data dashboard ke Excel `.xlsx`
+
+---
+
+🎨 UI DESIGN REQUIREMENTS:
+
+- Gunakan **TailwindCSS v4** + efek 3D modern
+- Tidak boleh overlap antar komponen
+- Semua halaman harus 100% responsive (Mobile / Tablet / Desktop)
+- Gunakan:
+  - `logo-pertamina.png`
+  - Background: `kilang.jpg`
+- Sidebar:
+  - Dashboard
+  - Maps
+  - Location
+  - Contact
+  - Notification
+  - Message
+- Footer: `© Kilang Pertamina Internasional`
+
+ISINYA :
+⦁ DASHBOARD :  TOTAL GEDUNG, TOTAL RUANGAN, TOTAL CCTV ONLINE, OFFLINE DAN MAINTENANCE DAN LAIN LAIN HARUS KOMPLIT BANGET ISI DIDALAM DASHBOARDNYA
+
+⦁ MAPS : PAKE MAPS Open Street Maps DAN SATELIT, SEARCH BOX PENCARIAN NANTI HARUS BISA MUNCUL NAMA-GEDUNG DI SEARCH BOX PENCARIAN DI ATAS SAMPING KANAN, nah nanti di 1 gedung ada 1 marker alamat di klick nanti ngezoom banyak munculnya marker cctv di setiap room gedung lalu klick marker cctnya berwarna hijau, merah dan kuning(BERWARNA HIJAU CCTV ONLINE, BERWANA MERAH CCTV OFFLINE, BERWARNA KUNING CCTV LAGI MAINTENANCE) nanti bisa lihat live cctv di room gedung bisa klik live untuk melihat stream cctv di room tersebut. MARKERNYA HARUS PAS DI AREA KILANG PERTAMINA INTERNASIONAL REFINERY UNIT VI BALONGAN DAN HARUS BISA DI KLICK LIVE CCTVNYA, DI SAMPING MAPS OpenStreetMaps DAN SATELIT KASIH BULAT BERWANA : BERWARNA HIJAU CCTV ONLINE, BERWANA MERAH CCTV OFFLINE, BERWARNA KUNING CCTV LAGI MAINTENANCE. BULAT WARNANNYA HARUS BISA DI KLICK MISALNYA SAYA NGEKLICK WARNA HIJAU DI MAPSNYA MUNCULNYA MARKER CCTV WARNA HIJAU (CCTV ONLINE), MISALNYA SAYA NGEKLICK BULAT WARNA MERAH DI MAPSNYA MUNCULNYA MARKER CCTV WARNA MERAH (CCTV OFFLINE), MISALNYA SAYA NGEKLICK BULAT WARNA KUNING DI MAPSNYA MUNCULNYA MARKER CCTV WARNA WARNA KUNING (CCTV MAINTENANCE), MISALNYA SAYA NGEKLICK BULAT SEMUA WARNA HIJAU, MERAH DAN KUNING DI MAPSNYA MUNCULNYA MARKER CCTV SEMUA WARNA HIJAU, MERAH DAN KUNING. DI MAPS MUNCUL SEMUA ITU CCTV YANG LAGI ONLINE, OFFLINE DAN MAINTENANCE KALO DI KLICK SEMUA BULAT WARNA. icon marker building atau gedung di klick ngezoom dan banyak icon marker ruangan/room di klick BUTTON KOTAK CCTV UNTUK MEMBUKA HALAMAN CCTV, 1 CCTV 1 COLOM KOTAK DAN ADA BUTTON KOTAK LIVE CCTV UNTUK MELIHAT LIVE CCTV/STREAM CCTV. misalnya saya klick marker room lalu ada kolom dan ada tulisan button live cctv di klick membuka halaman cctv dan ada button live cctv di klick membuka layar live cctv yang lagi realtime. tolong realtimenya seperti aplikasi sistem dss live cctv
+
+⦁ LOCATION : ISINYA SEARCH BOX, NAMA-NAMA GEDUNG/BUILDING 1 GEDUNG 1 COLOM KOTAK DAN ADA BUTTON KOTAK ROOM UNTUK MEMBUKA HALAMAN ROOM, 1 ROOM 1 COLOM KOTAK ROOM LALU ADA BUTTON KOTAK CCTV UNTUK MEMBUKA HALAMAN CCTV, 1 CCTV 1 COLOM KOTAK DAN ADA BUTTON KOTAK LIVE CCTV UNTUK MELIHAT LIVE CCTV/STREAM CCTV. SEARCH BOX PENCARIAN NANTI HARUS BISA MUNCUL NAMA-GEDUNG DI SEARCH BOX PENCARIAN DIATAS SAMPING KANAN MEMBUKA HALAMAN GEDUNG-> NAMA-NAMA GEDUNG TERUS KLICK-> MEMBUKA HALAMAN RUANGAN YANG ADA CCTV -> LALU DI KLICK MEMBUKA LIVE CCTV DAN LIVE CCTV NYA DI KLICK UNTUK MELIHAT LIVE STREAM CCTV.tolong realtimenya seperti aplikasi sistem dss live cctv
+
+⦁ CONTACT : 1 COLOM KOTAK GMAIL, 1 COLOM KOTAK NO TELPON, 1 COLOM KOTAK ALAMAT, 1 COLOM KOTAK NO WHATSAPP, 1 COLOM KOTAK INSTAGRAM, SEMUA COLOM KOTAK 3 DIMENSI DAN DI KASIH TRANSITIONa HARUS BISA DIKLICK!!!
+
+NOTIFICATION
+⦁	NOTIFICATION : NOTIFICATION LOGIN DAN MESSAGE
+
+MESSAGE
+⦁	MESSAGE : MESSAGE USER INTERFACE DAN SUPER ADMIN PANEL PROVIDERS FILAMENT
+
+---
+
+🖥️ WELCOME PAGE:
+
+- File: `resources/views/welcome.blade.php`
+- Desain:
+  - Background `kilang.jpg` full screen
+  - Logo `logo-pertamina.png`
+  - Tombol Login & Register di kanan atas
+  - Text besar tengah:
+    - PEMANTAUAN CCTV AREA
+    - PT KILANG PERTAMINA INTERNASIONAL
+    - REFINERY UNIT VI BALONGAN
+
+---
+
+📧 GMAIL SMTP CONFIG (.env):
+
+MAIL_MAILER=smtp
+MAIL_HOST=smtp.gmail.com
+MAIL_PORT=587
+MAIL_USERNAME=aanugerahahmad27@gmail.com
+MAIL_PASSWORD=patrphcwoiaszier
+MAIL_ENCRYPTION=tls
+MAIL_FROM_ADDRESS=aanugerahahmad27@gmail.com
+MAIL_FROM_NAME="KILANG PERTAMINA INTERNASIONAL"
+
+---
+
+📤 EXPORT EXCEL (Laravel Excel):
+
+- Export semua data:
+  - CCTV
+  - Room
+  - Gedung 
+  - User
+  - Statistik
+- Format: `.xlsx`
+- Letakkan tombol `Export to Excel` di dashboard dan tiap Filament resource
+
+---
+
+🏢 18 GEDUNG (WAJIB ADA):
+
+1. Gedung Kolaboratif  
+2. Gerbang Utama  
+3. AWI  
+4. Shelter Maintenance Area 1  
+5. Shelter Maintenance Area 2  
+6. Shelter Maintenance Area 3  
+7. Shelter Maintenance Area 4  
+8. Shelter White OM  
+9. Pintu Masuk Area Kilang  
+10. Marine Region III  
+11. Main Control Room  
+12. Tank Farm Area 1  
+13. Gedung EXOR  
+14. Produksi CDU  
+15. HSSE Demo Room  
+16. Gedung Amanah  
+17. POC  
+18. JGC
+
+---
+
+🚀 DEPLOYMENT:
+
+- Harus bisa jalan di VPS/Production
+- Tidak ada dummy
+- Semua fitur harus berfungsi 100%
+- Streaming `.m3u8` harus real-time
+- Tanpa file `.bat`
+- Gunakan Redis untuk optimasi realtime
+- Folder dan struktur Laravel harus lengkap & standar produksi
+
+---
+
+🎯 OUTPUT YANG DIHARAPKAN:
+
+✅ Laravel 12 Fullstack Web App  
+✅ Admin Panel lengkap pakai Filament Resource  
+✅ Website UI pakai Laravel Livewire Flux Volt  
+✅ Maps interaktif + Streaming Real-time  
+✅ Export Excel + Redis + Email Gmail  
+✅ Siap digunakan di lingkungan produksi PT Kilang Pertamina Internasional
+---
 <laravel-boost-guidelines>
 === foundation rules ===
 
@@ -11,7 +264,7 @@ The Laravel Boost guidelines are specifically curated by Laravel maintainers for
 ## Foundational Context
 This application is a Laravel application and its main Laravel ecosystems package & versions are below. You are an expert with them all. Ensure you abide by these specific packages & versions.
 
-- php - 8.2.12
+- php - 8.4.0
 - filament/filament (FILAMENT) - v4
 - laravel/fortify (FORTIFY) - v1
 - laravel/framework (LARAVEL) - v12
@@ -24,6 +277,7 @@ This application is a Laravel application and its main Laravel ecosystems packag
 - laravel/sail (SAIL) - v1
 - pestphp/pest (PEST) - v3
 - phpunit/phpunit (PHPUNIT) - v11
+- laravel-echo (ECHO) - v2
 - tailwindcss (TAILWINDCSS) - v4
 
 
@@ -318,7 +572,7 @@ avatar, badge, brand, breadcrumbs, button, callout, checkbox, dropdown, field, h
 
 ## Livewire Core
 - Use the `search-docs` tool to find exact version specific documentation for how to write Livewire & Livewire tests.
-- Use the `php artisan make:livewire [Posts\\CreatePost]` artisan command to create new components
+- Use the `php artisan make:livewire [Posts\CreatePost]` artisan command to create new components
 - State should live on the server, with the UI reflecting it.
 - All Livewire requests hit the Laravel backend, they're like regular HTTP requests. Always validate form data, and run authorization checks in Livewire actions.
 

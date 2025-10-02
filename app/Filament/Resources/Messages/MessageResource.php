@@ -13,14 +13,16 @@ use App\Models\Message;
 use BackedEnum;
 use Filament\Resources\Resource;
 use Filament\Schemas\Schema;
-use Filament\Support\Icons\Heroicon;
 use Filament\Tables\Table;
+use UnitEnum;
 
 class MessageResource extends Resource
 {
     protected static ?string $model = Message::class;
 
-    protected static string|BackedEnum|null $navigationIcon = Heroicon::OutlinedRectangleStack;
+    protected static string|BackedEnum|null $navigationIcon = 'bxs-message-dots';
+
+    protected static string|UnitEnum|null $navigationGroup = 'Communication';
 
     public static function form(Schema $schema): Schema
     {

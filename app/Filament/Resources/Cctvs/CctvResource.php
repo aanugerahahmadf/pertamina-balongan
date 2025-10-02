@@ -13,14 +13,16 @@ use App\Models\Cctv;
 use BackedEnum;
 use Filament\Resources\Resource;
 use Filament\Schemas\Schema;
-use Filament\Support\Icons\Heroicon;
 use Filament\Tables\Table;
+use UnitEnum;
 
 class CctvResource extends Resource
 {
     protected static ?string $model = Cctv::class;
 
-    protected static string|BackedEnum|null $navigationIcon = Heroicon::OutlinedRectangleStack;
+    protected static string|BackedEnum|null $navigationIcon = 'bxs-video';
+
+    protected static string|UnitEnum|null $navigationGroup = 'Infrastructure';
 
     public static function form(Schema $schema): Schema
     {

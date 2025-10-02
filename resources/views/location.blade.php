@@ -10,7 +10,12 @@
         <div class="max-w-6xl mx-auto p-6">
             <div class="flex items-center justify-between gap-4">
                 <h1 class="text-2xl font-semibold">Location</h1>
-                <input id="q" class="px-3 py-2 rounded-lg bg-white/5 border border-white/10" placeholder="Cari gedung..." />
+                <div class="flex items-center gap-2">
+                    <div id="f-online" class="px-3 py-2 rounded-full text-xs bg-emerald-600/20 border border-emerald-500/40 cursor-pointer">Online</div>
+                    <div id="f-offline" class="px-3 py-2 rounded-full text-xs bg-rose-600/20 border border-rose-500/40 cursor-pointer">Offline</div>
+                    <div id="f-maint" class="px-3 py-2 rounded-full text-xs bg-amber-600/20 border border-amber-500/40 cursor-pointer">Maintenance</div>
+                    <input id="q" class="px-3 py-2 rounded-lg bg-white/5 border border-white/10" placeholder="Cari gedung..." />
+                </div>
             </div>
             <div id="buildings" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 mt-6"></div>
         </div>
@@ -66,12 +71,22 @@
                 box.classList.remove('hidden');
                 const cctvs = room.cctvs || [];
                 if (!cctvs.length){ box.innerHTML = `<div class='text-white/60 text-sm'>Tidak ada CCTV</div>`; return; }
-                box.innerHTML = cctvs.map(c => `
+                const active = getActiveStatuses();
+                box.innerHTML = cctvs.filter(c => active.has(c.status)).map(c => `
                     <div class="mt-2 flex items-center justify-between rounded border border-white/10 bg-white/5 p-2 card-3d fade-in">
                         <div class="text-sm">${c.name||'CCTV'}</div>
                         <button class="px-2 py-1 rounded btn-3d text-white text-xs" data-live="${c.id}">Live</button>
                     </div>
                 `).join('');
+            }
+
+            function getActiveStatuses(){
+                const set = new Set();
+                if (document.getElementById('f-online')?.classList.contains('active')) set.add('online');
+                if (document.getElementById('f-offline')?.classList.contains('active')) set.add('offline');
+                if (document.getElementById('f-maint')?.classList.contains('active')) set.add('maintenance');
+                if (set.size === 0) return new Set(['online','offline','maintenance']);
+                return set;
             }
 
             document.addEventListener('click', async (e) => {
@@ -105,8 +120,30 @@
                 renderBuildings(filtered);
             });
 
+            // Toggle status filters
+            function toggleStatus(el){ el.classList.toggle('active'); }
+            ['f-online','f-offline','f-maint'].forEach(id => {
+                const el = document.getElementById(id);
+                if (el){
+                    el.classList.add('active');
+                    el.addEventListener('click', ()=>{
+                        toggleStatus(el);
+                        // Rerender opened room boxes respecting filters
+                        document.querySelectorAll('[id^="cctvs-" ]').forEach(node => {
+                            const parts = node.id.split('-');
+                            const bid = parseInt(parts[1]);
+                            const rid = parseInt(parts[2]);
+                            renderCctvs(bid, rid);
+                        });
+                    });
+                }
+            });
+
             // realtime refresh
             window.addEventListener('cctv-status', async () => {
+                await fetchLocation();
+            });
+            window.addEventListener('maps-data-changed', async () => {
                 await fetchLocation();
             });
 

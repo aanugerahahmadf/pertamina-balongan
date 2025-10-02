@@ -3,6 +3,7 @@
 namespace App\Filament\Resources\Contacts\Schemas;
 
 use Filament\Forms\Components\TextInput;
+use Filament\Forms\Components\Textarea;
 use Filament\Schemas\Schema;
 
 class ContactForm
@@ -19,6 +20,14 @@ class ContactForm
                 TextInput::make('whatsapp'),
                 TextInput::make('address'),
                 TextInput::make('instagram'),
+                TextInput::make('facebook'),
+                TextInput::make('linkedin'),
+                TextInput::make('position'),
+                TextInput::make('department'),
+                TextInput::make('phone')
+                    ->tel(),
+                Textarea::make('notes')
+                    ->columnSpanFull(),
             ]);
     }
 }
