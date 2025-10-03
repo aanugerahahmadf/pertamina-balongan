@@ -1,16 +1,11 @@
-<!DOCTYPE html>
-<html lang="{{ str_replace('_', '-', app()->getLocale()) }}">
-    <head>
-        <meta charset="utf-8">
-        <meta name="viewport" content="width=device-width, initial-scale=1">
-        <title>CCTV Monitoring - Interactive Maps</title>
-        <style>@import "tailwindcss";</style>
+<x-layouts.app :title="__('Maps')">
         @vite('resources/js/app.js')
         <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin=""/>
         <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
         <link rel="preconnect" href="https://fonts.bunny.net">
         <link href="https://fonts.bunny.net/css?family=instrument-sans:400,500,600,700" rel="stylesheet" />
         <link href="https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css" rel="stylesheet">
+        @push('styles')
         <style>
             .map-controls{position:absolute;top:12px;right:12px;z-index:1000;display:flex;gap:8px;align-items:center}
             .chip{padding:6px 10px;border-radius:9999px;font-weight:700;cursor:pointer;box-shadow:0 0 0 1px rgba(255,255,255,.15) inset, 0 8px 20px rgba(0,0,0,.25);transform:translateZ(0);transition:transform .2s ease, box-shadow .2s ease, opacity .2s ease}
@@ -22,50 +17,32 @@
             .btn-live{padding:6px 10px;border-radius:10px;background:linear-gradient(135deg,#FF4433,#FF750F);color:#fff;font-weight:800;border:0;cursor:pointer;box-shadow:0 10px 22px rgba(255,68,51,.35);transition:transform .15s ease}
             .btn-live:hover{transform:translateY(-1px)}
         </style>
-    </head>
-    <body class="min-h-screen bg-gradient-to-br from-gray-900 via-gray-800 to-black text-white font-sans">
-        <!-- Enhanced Header -->
-        <div class="relative z-50 bg-black/80 backdrop-blur-md border-b border-white/10">
-            <div class="px-6 py-4">
-                <div class="flex items-center justify-between">
-                    <div class="flex items-center gap-4">
-                        <img src="/images/logo-pertamina.png" alt="Pertamina" class="h-8 w-auto filter drop-shadow-lg">
-                        <div>
-                            <h1 class="text-xl font-bold">CCTV Monitoring Maps</h1>
-                            <p class="text-sm text-gray-300">PT KILANG PERTAMINA INTERNASIONAL - REFINERY UNIT VI BALONGAN</p>
-                        </div>
-                    </div>
-                    <div class="flex items-center gap-3">
-                        <a href="/dashboard" class="px-4 py-2 bg-red-600 hover:bg-red-700 rounded-lg text-sm font-semibold transition-colors flex items-center gap-2">
-                            <i class="bx bx-tachometer"></i> Dashboard
-                        </a>
-                        <div class="flex items-center gap-2 px-3 py-1 bg-green-600/20 border border-green-500/30 rounded-full">
-                            <div class="w-2 h-2 bg-green-500 rounded-full animate-pulse"></div>
-                            <span class="text-xs font-medium">Live</span>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
+        @endpush
+    <div class="min-h-screen bg-gradient-to-br from-gray-900 via-gray-800 to-black text-white font-sans">
 
         <div class="h-dvh w-full relative">
+            <!-- Toast Notification -->
+            <div id="map-toast" class="hidden absolute top-4 right-4 z-[1001] px-4 py-2 rounded-lg bg-white/10 border border-white/20 text-sm shadow-xl backdrop-blur-md">
+                <i class="bx bx-sync animate-spin mr-2"></i>
+                <span>Data diperbarui</span>
+            </div>
             <!-- Enhanced Controls -->
             <div class="map-controls">
                 <div class="search-container relative">
                     <i class="bx bx-search absolute left-3 top-1/2 transform -translate-y-1/2 text-gray-400"></i>
                     <input id="search" class="search pl-10" placeholder="Cari gedung..." />
                 </div>
-                <div id="filter-online" class="chip active" style="background:linear-gradient(135deg, #065f46, #047857)">
-                    <i class="bx bx-circle mr-1"></i> Online
+                <div id="filter-online" class="chip active bg-gradient-to-r from-green-500 to-green-600 hover:from-green-600 hover:to-green-700 shadow-lg hover:shadow-green-500/25 transform hover:scale-105 transition-all duration-300" style="cursor: pointer;">
+                    <i class="bx bxs-video mr-1"></i> Online
                 </div>
-                <div id="filter-offline" class="chip active" style="background:linear-gradient(135deg, #7f1d1d, #991b1b)">
-                    <i class="bx bx-circle mr-1"></i> Offline
+                <div id="filter-offline" class="chip active bg-gradient-to-r from-red-500 to-red-600 hover:from-red-600 hover:to-red-700 shadow-lg hover:shadow-red-500/25 transform hover:scale-105 transition-all duration-300" style="cursor: pointer;">
+                    <i class="bx bxs-error-circle mr-1"></i> Offline
                 </div>
-                <div id="filter-maint" class="chip active" style="background:linear-gradient(135deg, #78350f, #a16207)">
-                    <i class="bx bx-circle mr-1"></i> Maintenance
+                <div id="filter-maint" class="chip active bg-gradient-to-r from-yellow-500 to-yellow-600 hover:from-yellow-600 hover:to-yellow-700 shadow-lg hover:shadow-yellow-500/25 transform hover:scale-105 transition-all duration-300" style="cursor: pointer;">
+                    <i class="bx bxs-wrench mr-1"></i> Maintenance
                 </div>
-                <div class="chip" style="background:linear-gradient(135deg, #374151, #4b5563)" onclick="toggleAllFilters()">
-                    <i class="bx bx-reset mr-1"></i> Reset
+                <div class="chip bg-gradient-to-r from-blue-500 to-blue-600 hover:from-blue-600 hover:to-blue-700 shadow-lg hover:shadow-blue-500/25 transform hover:scale-105 transition-all duration-300" onclick="toggleAllFilters()" style="cursor: pointer;">
+                    <i class="bx bxs-refresh mr-1"></i> Reset
                 </div>
             </div>
 
@@ -73,15 +50,24 @@
             <div class="absolute top-4 left-4 z-50 bg-black/80 backdrop-blur-md rounded-xl p-4 border border-white/10">
                 <div class="grid grid-cols-3 gap-4">
                     <div class="text-center">
-                        <div class="text-2xl font-bold text-green-400" id="online-count">0</div>
+                        <div class="flex items-center justify-center mb-1">
+                            <i class="bx bxs-video text-green-400 text-lg mr-1"></i>
+                            <div class="text-2xl font-bold text-green-400" id="online-count">0</div>
+                        </div>
                         <div class="text-xs text-gray-300">Online</div>
                     </div>
                     <div class="text-center">
-                        <div class="text-2xl font-bold text-red-400" id="offline-count">0</div>
+                        <div class="flex items-center justify-center mb-1">
+                            <i class="bx bxs-error-circle text-red-400 text-lg mr-1"></i>
+                            <div class="text-2xl font-bold text-red-400" id="offline-count">0</div>
+                        </div>
                         <div class="text-xs text-gray-300">Offline</div>
                     </div>
                     <div class="text-center">
-                        <div class="text-2xl font-bold text-yellow-400" id="maintenance-count">0</div>
+                        <div class="flex items-center justify-center mb-1">
+                            <i class="bx bxs-wrench text-yellow-400 text-lg mr-1"></i>
+                            <div class="text-2xl font-bold text-yellow-400" id="maintenance-count">0</div>
+                        </div>
                         <div class="text-xs text-gray-300">Maintenance</div>
                     </div>
                 </div>
@@ -89,6 +75,7 @@
 
             <div class="h-dvh w-full" id="map"></div>
         </div>
+        @push('scripts')
         <script>
             // Constrain map to RU VI Balongan bounding box
             const bounds = L.latLngBounds(
@@ -156,10 +143,12 @@
                     if (c.latitude == null || c.longitude == null) return;
                     const color = statusToColor[c.status] || 'gray';
                     const m = makeMarker(c.latitude, c.longitude, color, c.name).addTo(map);
+                    m.options._status = c.status;
                     const btn = `<button data-id="${c.id}" class="start-live btn-live" style="margin-top:6px;">Live Stream</button>`;
                     m.bindPopup(`<div style='min-width:180px'><b>${c.name||'CCTV'}</b><br>Status: ${c.status}${btn}</div>`);
                     cctvMarkers.push(m);
                 });
+                updateStatistics();
             }
 
             async function fetchData(){
@@ -222,6 +211,14 @@
                     (data.buildings||[]).forEach(b=> addCctvs(b.cctvs||[]));
                 });
             });
+            function showToast() {
+                const t = document.getElementById('map-toast');
+                if (!t) return;
+                t.classList.remove('hidden');
+                clearTimeout(window.__map_toast__);
+                window.__map_toast__ = setTimeout(()=> t.classList.add('hidden'), 2000);
+            }
+
             window.addEventListener('maps-data-changed', () => {
                 // Refetch all layers when admin CRUD happens
                 fetch('/map-data').then(r=>r.json()).then(data=>{
@@ -230,6 +227,7 @@
                     cctvMarkers.forEach(m => map.removeLayer(m));
                     buildingMarkers.length = 0; roomMarkers.length = 0; cctvMarkers.length = 0;
                     (data.buildings||[]).forEach(addBuilding);
+                    showToast();
                 });
             });
             // Enhanced statistics update
@@ -237,12 +235,18 @@
                 const onlineCount = document.getElementById('online-count');
                 const offlineCount = document.getElementById('offline-count');
                 const maintenanceCount = document.getElementById('maintenance-count');
-                
-                if (onlineCount && offlineCount && maintenanceCount) {
-                    onlineCount.textContent = roomMarkers.filter(m => m.cctvs?.some(c => c.status === 'online')).length;
-                    offlineCount.textContent = roomMarkers.filter(m => m.cctvs?.some(c => c.status === 'offline')).length;
-                    maintenanceCount.textContent = roomMarkers.filter(m => m.cctvs?.some(c => c.status === 'maintenance')).length;
-                }
+                if (!(onlineCount && offlineCount && maintenanceCount)) return;
+
+                let on = 0, off = 0, maint = 0;
+                cctvMarkers.forEach(m => {
+                    const st = m.options._status;
+                    if (st === 'online') on++;
+                    else if (st === 'offline') off++;
+                    else if (st === 'maintenance') maint++;
+                });
+                onlineCount.textContent = on;
+                offlineCount.textContent = off;
+                maintenanceCount.textContent = maint;
             }
 
             // Enhanced toggle filters function
@@ -262,6 +266,20 @@
                 updateActiveStatuses();
             }
 
+            function updateActiveStatuses(){
+                const next = new Set();
+                if (document.getElementById('filter-online').classList.contains('active')) next.add('online');
+                if (document.getElementById('filter-offline').classList.contains('active')) next.add('offline');
+                if (document.getElementById('filter-maint').classList.contains('active')) next.add('maintenance');
+                activeStatuses = next.size ? next : new Set(['online','offline','maintenance']);
+                // Refresh markers to reflect new statuses
+                fetch('/map-data').then(r=>r.json()).then(data=>{
+                    cctvMarkers.forEach(m => map.removeLayer(m));
+                    cctvMarkers.length = 0;
+                    (data.buildings||[]).forEach(b=> addCctvs(b.cctvs||[]));
+                });
+            }
+
             // Add search functionality
             document.getElementById('search').addEventListener('input', function(e) {
                 const searchTerm = e.target.value.toLowerCase();
@@ -276,12 +294,11 @@
             });
 
             // Real-time updates
-            setInterval(() => {
-                updateStatistics();
-            }, 5000);
+            setInterval(updateStatistics, 5000);
 
             // Initialize statistics
             updateStatistics();
         </script>
-    </body>
-</html>
+        @endpush
+    </div>
+</x-layouts.app>

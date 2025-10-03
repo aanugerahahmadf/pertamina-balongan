@@ -1,24 +1,23 @@
-<!DOCTYPE html>
-<html lang="{{ str_replace('_', '-', app()->getLocale()) }}">
-    <head>
-        <meta charset="utf-8">
-        <meta name="viewport" content="width=device-width, initial-scale=1">
-        <title>Location</title>
-        <style>@import "tailwindcss";</style>
-    </head>
-    <body class="min-h-screen bg-[#0a0a0a] text-white">
+<x-layouts.app :title="__('Location')">
         <div class="max-w-6xl mx-auto p-6">
             <div class="flex items-center justify-between gap-4">
-                <h1 class="text-2xl font-semibold">Location</h1>
+            <h1 class="text-2xl font-semibold">Location</h1>
                 <div class="flex items-center gap-2">
-                    <div id="f-online" class="px-3 py-2 rounded-full text-xs bg-emerald-600/20 border border-emerald-500/40 cursor-pointer">Online</div>
-                    <div id="f-offline" class="px-3 py-2 rounded-full text-xs bg-rose-600/20 border border-rose-500/40 cursor-pointer">Offline</div>
-                    <div id="f-maint" class="px-3 py-2 rounded-full text-xs bg-amber-600/20 border border-amber-500/40 cursor-pointer">Maintenance</div>
+                    <div id="f-online" class="px-4 py-2 rounded-full text-sm font-medium bg-gradient-to-r from-green-500 to-green-600 hover:from-green-600 hover:to-green-700 text-white shadow-lg hover:shadow-green-500/25 transform hover:scale-105 transition-all duration-300 cursor-pointer border border-green-400/50">
+                        <i class="bx bxs-video mr-1"></i>Online
+                    </div>
+                    <div id="f-offline" class="px-4 py-2 rounded-full text-sm font-medium bg-gradient-to-r from-red-500 to-red-600 hover:from-red-600 hover:to-red-700 text-white shadow-lg hover:shadow-red-500/25 transform hover:scale-105 transition-all duration-300 cursor-pointer border border-red-400/50">
+                        <i class="bx bxs-error-circle mr-1"></i>Offline
+                    </div>
+                    <div id="f-maint" class="px-4 py-2 rounded-full text-sm font-medium bg-gradient-to-r from-yellow-500 to-yellow-600 hover:from-yellow-600 hover:to-yellow-700 text-white shadow-lg hover:shadow-yellow-500/25 transform hover:scale-105 transition-all duration-300 cursor-pointer border border-yellow-400/50">
+                        <i class="bx bxs-wrench mr-1"></i>Maintenance
+                    </div>
                     <input id="q" class="px-3 py-2 rounded-lg bg-white/5 border border-white/10" placeholder="Cari gedung..." />
                 </div>
             </div>
             <div id="buildings" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 mt-6"></div>
         </div>
+        @push('scripts')
         <script>
             let DATA = { buildings: [] };
             function el(html){ const t=document.createElement('template'); t.innerHTML=html.trim(); return t.content.firstChild; }
@@ -37,8 +36,12 @@
                         <div class="font-semibold">${b.name}</div>
                         <div class="text-white/60 text-sm mt-1">Rooms: ${b.rooms_count||0} | CCTVs: ${b.cctvs_count||0}</div>
                         <div class="mt-3 flex gap-2">
-                            <button class="px-3 py-2 rounded-md btn-3d text-white text-sm" data-open-rooms="${b.id}">Rooms</button>
-                            <a href="/maps" class="px-3 py-2 rounded-md glass text-white text-sm">Lihat di Maps</a>
+                            <button class="px-4 py-2 rounded-lg bg-gradient-to-r from-blue-500 to-blue-600 hover:from-blue-600 hover:to-blue-700 text-white text-sm font-medium shadow-lg hover:shadow-blue-500/25 transform hover:scale-105 transition-all duration-300 cursor-pointer border border-blue-400/50" data-open-rooms="${b.id}">
+                                <i class="bx bxs-door-open mr-1"></i>Rooms
+                            </button>
+                            <a href="/maps" class="px-4 py-2 rounded-lg bg-gradient-to-r from-green-500 to-green-600 hover:from-green-600 hover:to-green-700 text-white text-sm font-medium shadow-lg hover:shadow-green-500/25 transform hover:scale-105 transition-all duration-300 cursor-pointer border border-green-400/50">
+                                <i class="bx bxs-map mr-1"></i>Lihat di Maps
+                            </a>
                         </div>
                         <div class="mt-3 hidden" id="rooms-${b.id}"></div>
                     </div>`);
@@ -56,7 +59,9 @@
                     <div class="mt-2 rounded-lg p-3 bg-black/30 border border-white/10 card-3d fade-in">
                         <div class="flex items-center justify-between">
                             <div class="font-medium">${r.name}</div>
-                            <button class="px-2 py-1 rounded btn-3d text-white text-xs" data-open-cctvs="${buildingId}:${r.id}">CCTV</button>
+                            <button class="px-3 py-1 rounded-lg bg-gradient-to-r from-purple-500 to-purple-600 hover:from-purple-600 hover:to-purple-700 text-white text-xs font-medium shadow-lg hover:shadow-purple-500/25 transform hover:scale-105 transition-all duration-300 cursor-pointer border border-purple-400/50" data-open-cctvs="${buildingId}:${r.id}">
+                                <i class="bx bxs-video mr-1"></i>CCTV
+                            </button>
                         </div>
                         <div class="mt-2 hidden" id="cctvs-${buildingId}-${r.id}"></div>
                     </div>
@@ -75,7 +80,9 @@
                 box.innerHTML = cctvs.filter(c => active.has(c.status)).map(c => `
                     <div class="mt-2 flex items-center justify-between rounded border border-white/10 bg-white/5 p-2 card-3d fade-in">
                         <div class="text-sm">${c.name||'CCTV'}</div>
-                        <button class="px-2 py-1 rounded btn-3d text-white text-xs" data-live="${c.id}">Live</button>
+                        <button class="px-3 py-1 rounded-lg bg-gradient-to-r from-red-500 to-red-600 hover:from-red-600 hover:to-red-700 text-white text-xs font-medium shadow-lg hover:shadow-red-500/25 transform hover:scale-105 transition-all duration-300 cursor-pointer border border-red-400/50" data-live="${c.id}">
+                            <i class="bx bxs-play mr-1"></i>Live
+                        </button>
                     </div>
                 `).join('');
             }
@@ -149,5 +156,6 @@
 
             fetchLocation();
         </script>
-    </body>
-</html>
+        @endpush
+    </div>
+</x-layouts.app>

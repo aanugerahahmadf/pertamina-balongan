@@ -45,10 +45,10 @@
                 <div class="bg-white dark:bg-gray-800 rounded-2xl p-6 card-3d fade-in hover:shadow-2xl transition-all duration-300 border border-gray-200 dark:border-gray-700">
                     <div class="flex items-center justify-between mb-4">
                         <div class="flex items-center justify-center w-14 h-14 bg-blue-100 dark:bg-blue-900/30 rounded-2xl">
-                            <i class="bx bx-building text-3xl text-blue-600 dark:text-blue-400"></i>
+                            <i class="bx bxs-building text-3xl text-blue-600 dark:text-blue-400"></i>
                         </div>
                         <div class="flex items-center gap-2 text-blue-600 dark:text-blue-400">
-                            <i class="bx bx-trending-up text-lg"></i>
+                            <i class="bx bxs-trending-up text-lg"></i>
                             <span class="text-sm font-medium">+2 this month</span>
                         </div>
                     </div>
@@ -64,10 +64,10 @@
                 <div class="bg-white dark:bg-gray-800 rounded-2xl p-6 card-3d fade-in hover:shadow-2xl transition-all duration-300 border border-gray-200 dark:border-gray-700">
                     <div class="flex items-center justify-between mb-4">
                         <div class="flex items-center justify-center w-14 h-14 bg-green-100 dark:bg-green-900/30 rounded-2xl">
-                            <i class="bx bx-door-open text-3xl text-green-600 dark:text-green-400"></i>
+                            <i class="bx bxs-door-open text-3xl text-green-600 dark:text-green-400"></i>
                         </div>
                         <div class="flex items-center gap-2 text-green-600 dark:text-green-400">
-                            <i class="bx bx-shield-check text-lg"></i>
+                            <i class="bx bxs-shield-check text-lg"></i>
                             <span class="text-sm font-medium">Secure</span>
                         </div>
                     </div>
@@ -83,7 +83,7 @@
                 <div class="bg-white dark:bg-gray-800 rounded-2xl p-6 card-3d fade-in hover:shadow-2xl transition-all duration-300 border border-gray-200 dark:border-gray-700">
                     <div class="flex items-center justify-between mb-4">
                         <div class="flex items-center justify-center w-14 h-14 bg-emerald-100 dark:bg-emerald-900/30 rounded-2xl">
-                            <i class="bx bx-video text-3xl text-emerald-600 dark:text-emerald-400"></i>
+                            <i class="bx bxs-video text-3xl text-emerald-600 dark:text-emerald-400"></i>
                         </div>
                         <div class="flex items-center gap-2 text-emerald-600 dark:text-emerald-400">
                             <div class="w-2 h-2 bg-emerald-500 rounded-full animate-pulse"></div>
@@ -102,10 +102,10 @@
                 <div class="bg-white dark:bg-gray-800 rounded-2xl p-6 card-3d fade-in hover:shadow-2xl transition-all duration-300 border border-gray-200 dark:border-gray-700">
                     <div class="flex items-center justify-between mb-4">
                         <div class="flex items-center justify-center w-14 h-14 bg-rose-100 dark:bg-rose-900/30 rounded-2xl">
-                            <i class="bx bx-error-circle text-3xl text-rose-600 dark:text-rose-400"></i>
+                            <i class="bx bxs-error-circle text-3xl text-rose-600 dark:text-rose-400"></i>
                         </div>
                         <div class="flex items-center gap-2 text-rose-600 dark:text-rose-400">
-                            <i class="bx bx-alarm text-lg"></i>
+                            <i class="bx bxs-alarm text-lg"></i>
                             <span class="text-sm font-medium">Alert</span>
                         </div>
                     </div>
@@ -136,7 +136,7 @@
                         <!-- Chart will be rendered here -->
                         <div class="flex items-center justify-center h-full text-gray-500 dark:text-gray-400">
                             <div class="text-center">
-                                <i class="bx bx-line-chart-down text-4xl mb-4"></i>
+                                <i class="bx bxs-line-chart text-4xl mb-4"></i>
                                 <p>Loading Chart...</p>
                             </div>
                         </div>
@@ -159,7 +159,7 @@
                         <!-- Chart will be rendered here -->
                         <div class="flex items-center justify-center h-full text-gray-500 dark:text-gray-400">
                             <div class="text-center">
-                                <i class="bx bx-pie-chart text-4xl mb-4"></i>
+                                <i class="bx bxs-pie-chart-alt-2 text-4xl mb-4"></i>
                                 <p>Loading Chart...</p>
                             </div>
                         </div>
@@ -172,7 +172,7 @@
                 <div class="grid gap-4 md:grid-cols-3 lg:grid-cols-6 mb-8">
                     <div class="flex items-center gap-4 p-5 bg-gradient-to-r from-green-500 to-green-600 rounded-2xl text-white card-3d fade-in hover:shadow-2xl transition-all duration-300 cursor-pointer group" onclick="exportStats()">
                         <div class="flex items-center justify-center w-12 h-12 bg-white/20 rounded-xl group-hover:scale-110 transition-transform">
-                            <i class="bx bx-download text-2xl"></i>
+                            <i class="bx bxs-download text-2xl"></i>
                         </div>
                         <div>
                             <div class="font-bold">Export Stats</div>
@@ -181,7 +181,7 @@
                     </div>
                     <div class="flex items-center gap-4 p-5 bg-gradient-to-r from-blue-500 to-blue-600 rounded-2xl text-white card-3d fade-in hover:shadow-2xl transition-all duration-300 cursor-pointer group" onclick="exportData('buildings')">
                         <div class="flex items-center justify-center w-12 h-12 bg-white/20 rounded-xl group-hover:scale-110 transition-transform">
-                            <i class="bx bx-building text-2xl"></i>
+                            <i class="bx bxs-building text-2xl"></i>
                         </div>
                         <div>
                             <div class="font-bold">Buildings</div>
@@ -190,7 +190,7 @@
                     </div>
                     <div class="flex items-center gap-4 p-5 bg-gradient-to-r from-purple-500 to-purple-600 rounded-2xl text-white card-3d fade-in hover:shadow-2xl transition-all duration-300 cursor-pointer group" onclick="exportData('rooms')">
                         <div class="flex items-center justify-center w-12 h-12 bg-white/20 rounded-xl group-hover:scale-110 transition-transform">
-                            <i class="bx bx-door-open text-2xl"></i>
+                            <i class="bx bxs-door-open text-2xl"></i>
                         </div>
                         <div>
                             <div class="font-bold">Rooms</div>
@@ -199,7 +199,7 @@
                     </div>
                     <div class="flex items-center gap-4 p-5 bg-gradient-to-r from-red-500 to-red-600 rounded-2xl text-white card-3d fade-in hover:shadow-2xl transition-all duration-300 cursor-pointer group" onclick="exportData('cctvs')">
                         <div class="flex items-center justify-center w-12 h-12 bg-white/20 rounded-xl group-hover:scale-110 transition-transform">
-                            <i class="bx bx-video text-2xl"></i>
+                            <i class="bx bxs-video text-2xl"></i>
                         </div>
                         <div>
                             <div class="font-bold">CCTVs</div>
@@ -208,7 +208,7 @@
                     </div>
                     <div class="flex items-center gap-4 p-5 bg-gradient-to-r from-yellow-500 to-yellow-600 rounded-2xl text-white card-3d fade-in hover:shadow-2xl transition-all duration-300 cursor-pointer group" onclick="exportData('users')">
                         <div class="flex items-center justify-center w-12 h-12 bg-white/20 rounded-xl group-hover:scale-110 transition-transform">
-                            <i class="bx bx-user text-2xl"></i>
+                            <i class="bx bxs-user text-2xl"></i>
                         </div>
                         <div>
                             <div class="font-bold">Users</div>
@@ -217,7 +217,7 @@
                     </div>
                     <div class="flex items-center gap-4 p-5 bg-gradient-to-r from-indigo-500 to-indigo-600 rounded-2xl text-white card-3d fade-in hover:shadow-2xl transition-all duration-300 cursor-pointer group" onclick="exportData('contacts')">
                         <div class="flex items-center justify-center w-12 h-12 bg-white/20 rounded-xl group-hover:scale-110 transition-transform">
-                            <i class="bx bx-phone text-2xl"></i>
+                            <i class="bx bxs-phone text-2xl"></i>
                         </div>
                         <div>
                             <div class="font-bold">Contacts</div>
@@ -232,25 +232,31 @@
                 <div class="bg-white dark:bg-gray-800 rounded-2xl p-6 card-3d fade-in border border-gray-200 dark:border-gray-700">
                     <div class="flex items-center gap-3 mb-6">
                         <div class="flex items-center justify-center w-12 h-12 bg-green-100 dark:bg-green-900/30 rounded-2xl">
-                            <i class="bx bx-bolt text-xl text-green-600 dark:text-green-400"></i>
+                            <i class="bx bxs-bolt text-xl text-green-600 dark:text-green-400"></i>
                         </div>
                         <h3 class="text-xl font-bold text-gray-900 dark:text-white">Quick Actions</h3>
                     </div>
                     <div class="space-y-3">
-                        <a href="/maps" class="flex items-center gap-4 p-4 rounded-xl hover:bg-gray-50 dark:hover:bg-gray-700 transition-colors group">
-                            <i class="bx bx-map text-blue-500 text-xl group-hover:scale-110 transition-transform"></i>
+                        <a href="/maps" class="flex items-center gap-4 p-4 rounded-xl bg-gradient-to-r from-blue-500/10 to-blue-600/20 hover:from-blue-500/20 hover:to-blue-600/30 border border-blue-500/30 hover:border-blue-500/50 transition-all duration-300 group">
+                            <div class="flex items-center justify-center w-10 h-10 bg-blue-500/20 rounded-lg group-hover:bg-blue-500/30 transition-colors">
+                                <i class="bx bxs-map text-blue-500 text-xl group-hover:scale-110 transition-transform"></i>
+                            </div>
                             <span class="font-medium text-gray-900 dark:text-white">View Maps</span>
-                            <i class="bx bx-right-arrow-alt ml-auto text-gray-400 group-hover:translate-x-1 transition-transform"></i>
+                            <i class="bx bxs-right-arrow-alt ml-auto text-blue-400 group-hover:translate-x-1 transition-transform"></i>
                         </a>
-                        <a href="/locations" class="flex items-center gap-4 p-4 rounded-xl hover:bg-gray-50 dark:hover:bg-gray-700 transition-colors group">
-                            <i class="bx bx-location-plus text-green-500 text-xl group-hover:scale-110 transition-transform"></i>
+                        <a href="/location" class="flex items-center gap-4 p-4 rounded-xl bg-gradient-to-r from-green-500/10 to-green-600/20 hover:from-green-500/20 hover:to-green-600/30 border border-green-500/30 hover:border-green-500/50 transition-all duration-300 group">
+                            <div class="flex items-center justify-center w-10 h-10 bg-green-500/20 rounded-lg group-hover:bg-green-500/30 transition-colors">
+                                <i class="bx bxs-location-plus text-green-500 text-xl group-hover:scale-110 transition-transform"></i>
+                            </div>
                             <span class="font-medium text-gray-900 dark:text-white">Manage Locations</span>
-                            <i class="bx bx-right-arrow-alt ml-auto text-gray-400 group-hover:translate-x-1 transition-transform"></i>
+                            <i class="bx bxs-right-arrow-alt ml-auto text-green-400 group-hover:translate-x-1 transition-transform"></i>
                         </a>
-                        <a href="/contact" class="flex items-center gap-4 p-4 rounded-xl hover:bg-gray-50 dark:hover:bg-gray-700 transition-colors group">
-                            <i class="bx bx-message-square text-purple-500 text-xl group-hover:scale-110 transition-transform"></i>
+                        <a href="/contact" class="flex items-center gap-4 p-4 rounded-xl bg-gradient-to-r from-purple-500/10 to-purple-600/20 hover:from-purple-500/20 hover:to-purple-600/30 border border-purple-500/30 hover:border-purple-500/50 transition-all duration-300 group">
+                            <div class="flex items-center justify-center w-10 h-10 bg-purple-500/20 rounded-lg group-hover:bg-purple-500/30 transition-colors">
+                                <i class="bx bxs-message-square text-purple-500 text-xl group-hover:scale-110 transition-transform"></i>
+                            </div>
                             <span class="font-medium text-gray-900 dark:text-white">Contact Support</span>
-                            <i class="bx bx-right-arrow-alt ml-auto text-gray-400 group-hover:translate-x-1 transition-transform"></i>
+                            <i class="bx bxs-right-arrow-alt ml-auto text-purple-400 group-hover:translate-x-1 transition-transform"></i>
                         </a>
                     </div>
                 </div>
@@ -259,7 +265,7 @@
                 <div class="bg-white dark:bg-gray-800 rounded-2xl p-6 card-3d fade-in border border-gray-200 dark:border-gray-700">
                     <div class="flex items-center gap-3 mb-6">
                         <div class="flex items-center justify-center w-12 h-12 bg-blue-100 dark:bg-blue-900/30 rounded-2xl">
-                            <i class="bx bx-bar-chart text-xl text-blue-600 dark:text-blue-400"></i>
+                            <i class="bx bxs-bar-chart-alt-2 text-xl text-blue-600 dark:text-blue-400"></i>
                         </div>
                         <h3 class="text-xl font-bold text-gray-900 dark:text-white">System Health</h3>
                     </div>
@@ -299,7 +305,7 @@
                 <div class="bg-white dark:bg-gray-800 rounded-2xl p-6 card-3d fade-in border border-gray-200 dark:border-gray-700">
                     <div class="flex items-center gap-3 mb-6">
                         <div class="flex items-center justify-center w-12 h-12 bg-yellow-100 dark:bg-yellow-900/30 rounded-2xl">
-                            <i class="bx bx-bell text-xl text-yellow-600 dark:text-yellow-400"></i>
+                            <i class="bx bxs-bell text-xl text-yellow-600 dark:text-yellow-400"></i>
                         </div>
                         <h3 class="text-xl font-bold text-gray-900 dark:text-white">Recent Alerts</h3>
                     </div>

@@ -1,21 +1,11 @@
-<!DOCTYPE html>
-<html lang="{{ str_replace('_', '-', app()->getLocale()) }}">
-    <head>
-        <meta charset="utf-8">
-        <meta name="viewport" content="width=device-width, initial-scale=1">
-
-        <title>KILANG PERTAMINA INTERNASIONAL REFINERY UNIT VI BALONGAN</title>
-
-        <link rel="icon" href="/favicon.ico" sizes="any">
-        <link rel="icon" href="/favicon.svg" type="image/svg+xml">
-        <link rel="apple-touch-icon" href="/apple-touch-icon.png">
-
+<x-layouts.app :title="__('Welcome')">
         <link rel="preconnect" href="https://fonts.bunny.net">
         <link href="https://fonts.bunny.net/css?family=instrument-sans:400,500,600,700" rel="stylesheet" />
 
         <!-- Boxicons for modern icons -->
         <link href="https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css" rel="stylesheet">
 
+        @push('styles')
         <style>
             :root {
                 --bg: #FDFDFC;
@@ -362,8 +352,8 @@
                 .nav img { height: 100px !important; }
             }
         </style>
-    </head>
-    <body>
+        @endpush
+    <div>
         <header class="header">
             <div class="container nav">
                 <a href="/" style="display:inline-flex;align-items:center;gap:12px;" class="floating">
@@ -376,10 +366,10 @@
                 </nav>
                 <nav class="nav-auth">
                     <a href="/login" class="btn btn-outline glow">
-                        <i class="bx bx-log-in mr-2 icon-3d"></i> Login
+                        <i class="bx bxs-log-in mr-2 icon-3d"></i> Login
                     </a>
                     <a href="/register" class="btn btn-primary glow">
-                        <i class="bx bx-user-plus mr-2 icon-3d"></i> Register
+                        <i class="bx bxs-user-plus mr-2 icon-3d"></i> Register
                     </a>
                 </nav>
             </div>
@@ -392,8 +382,8 @@
                     <h1 class="headline gradient-text floating" style="color:inherit; text-decoration:none;">CCTV MONITORING SYSTEM</h1>
                     <div class="sub">PT KILANG PERTAMINA INTERNASIONAL REFINERY UNIT VI BALONGAN</div>
                     <div class="cta">
-                        <a href="/dashboard" class="btn btn-primary glow pulse">
-                            <i class="bx bx-grid-alt mr-2 icon-3d"></i> Access Dashboard
+                        <a href="/dashboard" class="inline-flex items-center gap-3 px-8 py-4 rounded-xl bg-gradient-to-r from-blue-600 to-purple-600 hover:from-blue-700 hover:to-purple-700 text-white font-bold text-lg shadow-2xl hover:shadow-blue-500/25 transform hover:scale-105 transition-all duration-300 cursor-pointer border-2 border-blue-400/50 hover:border-blue-300 glow pulse">
+                            <i class="bx bxs-grid-alt text-xl"></i> Access Dashboard
                         </a>
                     </div>
                 </div>
@@ -403,26 +393,26 @@
         <section id="features" class="section" style="background:var(--card)">
             <div class="container">
                 <div class="grid grid-3">
-                    <a href="/dashboard" class="card card-3d glow">
-                        <div style="display: flex; align-items: center; justify-content: center; width: 48px; height: 48px; background: rgba(255, 68, 51, 0.1); border-radius: 12px; margin-bottom: 16px;" class="pulse">
-                            <i class="bx bx-home-alt" style="color:var(--accent-2); font-size: 24px;"></i>
+                    <a href="/dashboard" class="card card-3d glow bg-gradient-to-br from-blue-500/10 to-blue-600/20 hover:from-blue-500/20 hover:to-blue-600/30 border-2 border-blue-500/30 hover:border-blue-500/50 shadow-lg hover:shadow-blue-500/25 transform hover:scale-105 transition-all duration-300 cursor-pointer">
+                        <div style="display: flex; align-items: center; justify-content: center; width: 48px; height: 48px; background: rgba(59, 130, 246, 0.2); border-radius: 12px; margin-bottom: 16px;" class="pulse">
+                            <i class="bx bxs-home-alt" style="color: #3B82F6; font-size: 24px;"></i>
                         </div>
-                        <h4>RTSP → HLS Otomatis</h4>
-                        <p class="muted">FFmpeg mengonversi RTSP ke HLS, diputar langsung di browser.</p>
+                        <h4 class="text-blue-100">RTSP → HLS Otomatis</h4>
+                        <p class="muted text-blue-200">FFmpeg mengonversi RTSP ke HLS, diputar langsung di browser.</p>
                     </a>
-                    <a href="/maps" class="card card-3d glow">
-                        <div style="display: flex; align-items: center; justify-content: center; width: 48px; height: 48px; background: rgba(255, 68, 51, 0.1); border-radius: 12px; margin-bottom: 16px;" class="pulse">
-                            <i class="bx bx-map" style="color:var(--accent-2); font-size: 24px;"></i>
+                    <a href="/maps" class="card card-3d glow bg-gradient-to-br from-green-500/10 to-green-600/20 hover:from-green-500/20 hover:to-green-600/30 border-2 border-green-500/30 hover:border-green-500/50 shadow-lg hover:shadow-green-500/25 transform hover:scale-105 transition-all duration-300 cursor-pointer">
+                        <div style="display: flex; align-items: center; justify-content: center; width: 48px; height: 48px; background: rgba(16, 185, 129, 0.2); border-radius: 12px; margin-bottom: 16px;" class="pulse">
+                            <i class="bx bxs-map" style="color: #10B981; font-size: 24px;"></i>
                         </div>
-                        <h4>Peta Interaktif</h4>
-                        <p class="muted">Leaflet + OSM/Satellite, filter status, cari gedung, buka live dari marker.</p>
+                        <h4 class="text-green-100">Peta Interaktif</h4>
+                        <p class="muted text-green-200">Leaflet + OSM/Satellite, filter status, cari gedung, buka live dari marker.</p>
                     </a>
-                    <a href="/notifications" class="card card-3d glow">
-                        <div style="display: flex; align-items: center; justify-content: center; width: 48px; height: 48px; background: rgba(255, 68, 51, 0.1); border-radius: 12px; margin-bottom: 16px;" class="pulse">
-                            <i class="bx bx-bell" style="color:var(--accent-2); font-size: 24px;"></i>
+                    <a href="/notifications" class="card card-3d glow bg-gradient-to-br from-purple-500/10 to-purple-600/20 hover:from-purple-500/20 hover:to-purple-600/30 border-2 border-purple-500/30 hover:border-purple-500/50 shadow-lg hover:shadow-purple-500/25 transform hover:scale-105 transition-all duration-300 cursor-pointer">
+                        <div style="display: flex; align-items: center; justify-content: center; width: 48px; height: 48px; background: rgba(139, 92, 246, 0.2); border-radius: 12px; margin-bottom: 16px;" class="pulse">
+                            <i class="bx bxs-bell" style="color: #8B5CF6; font-size: 24px;"></i>
                         </div>
-                        <h4>Notifikasi & Pesan</h4>
-                        <p class="muted">Login & pesan realtime sederhana Admin ↔ User untuk koordinasi cepat.</p>
+                        <h4 class="text-purple-100">Notifikasi & Pesan</h4>
+                        <p class="muted text-purple-200">Login & pesan realtime sederhana Admin ↔ User untuk koordinasi cepat.</p>
                     </a>
                 </div>
 
@@ -432,33 +422,33 @@
                     @php($cctvs = \App\Models\Cctv::count())
                     @php($contacts = \App\Models\Contact::count())
                     <div class="stats">
-                        <a href="/buildings" class="stat card-3d glow">
-                            <div style="display: flex; align-items: center; justify-content: center; width: 48px; height: 48px; background: rgba(59, 130, 246, 0.1); border-radius: 12px; margin: 0 auto 12px;" class="pulse">
-                                <i class="bx bx-building" style="color: #3B82F6; font-size: 24px;"></i>
+                        <a href="/buildings" class="stat card-3d glow bg-gradient-to-br from-blue-500/10 to-blue-600/20 hover:from-blue-500/20 hover:to-blue-600/30 border-2 border-blue-500/30 hover:border-blue-500/50 shadow-lg hover:shadow-blue-500/25 transform hover:scale-105 transition-all duration-300 cursor-pointer">
+                            <div style="display: flex; align-items: center; justify-content: center; width: 48px; height: 48px; background: rgba(59, 130, 246, 0.2); border-radius: 12px; margin: 0 auto 12px;" class="pulse">
+                                <i class="bx bxs-building" style="color: #3B82F6; font-size: 24px;"></i>
                             </div>
-                            <div class="muted">BUILDINGS</div>
-                            <div class="num" data-count="{{ $buildings }}">0</div>
+                            <div class="muted text-blue-200">BUILDINGS</div>
+                            <div class="num text-blue-100" data-count="{{ $buildings }}">0</div>
                         </a>
-                        <a href="/rooms" class="stat card-3d glow">
-                            <div style="display: flex; align-items: center; justify-content: center; width: 48px; height: 48px; background: rgba(16, 185, 129, 0.1); border-radius: 12px; margin: 0 auto 12px;" class="pulse">
-                                <i class="bx bx-door-open" style="color: #10B981; font-size: 24px;"></i>
+                        <a href="/rooms" class="stat card-3d glow bg-gradient-to-br from-green-500/10 to-green-600/20 hover:from-green-500/20 hover:to-green-600/30 border-2 border-green-500/30 hover:border-green-500/50 shadow-lg hover:shadow-green-500/25 transform hover:scale-105 transition-all duration-300 cursor-pointer">
+                            <div style="display: flex; align-items: center; justify-content: center; width: 48px; height: 48px; background: rgba(16, 185, 129, 0.2); border-radius: 12px; margin: 0 auto 12px;" class="pulse">
+                                <i class="bx bxs-door-open" style="color: #10B981; font-size: 24px;"></i>
                             </div>
-                            <div class="muted">ROOMS</div>
-                            <div class="num" data-count="{{ $rooms }}">0</div>
+                            <div class="muted text-green-200">ROOMS</div>
+                            <div class="num text-green-100" data-count="{{ $rooms }}">0</div>
                         </a>
-                        <a href="/cctvs" class="stat card-3d glow">
-                            <div style="display: flex; align-items: center; justify-content: center; width: 48px; height: 48px; background: rgba(239, 68, 68, 0.1); border-radius: 12px; margin: 0 auto 12px;" class="pulse">
-                                <i class="bx bx-video" style="color: #EF4444; font-size: 24px;"></i>
+                        <a href="/cctvs" class="stat card-3d glow bg-gradient-to-br from-red-500/10 to-red-600/20 hover:from-red-500/20 hover:to-red-600/30 border-2 border-red-500/30 hover:border-red-500/50 shadow-lg hover:shadow-red-500/25 transform hover:scale-105 transition-all duration-300 cursor-pointer">
+                            <div style="display: flex; align-items: center; justify-content: center; width: 48px; height: 48px; background: rgba(239, 68, 68, 0.2); border-radius: 12px; margin: 0 auto 12px;" class="pulse">
+                                <i class="bx bxs-video" style="color: #EF4444; font-size: 24px;"></i>
                             </div>
-                            <div class="muted">CCTVS</div>
-                            <div class="num" data-count="{{ $cctvs }}">0</div>
+                            <div class="muted text-red-200">CCTVS</div>
+                            <div class="num text-red-100" data-count="{{ $cctvs }}">0</div>
                         </a>
-                        <a href="/contacts" class="stat card-3d glow">
-                            <div style="display: flex; align-items: center; justify-content: center; width: 48px; height: 48px; background: rgba(245, 158, 11, 0.1); border-radius: 12px; margin: 0 auto 12px;" class="pulse">
-                                <i class="bx bx-user-circle" style="color: #F59E0B; font-size: 24px;"></i>
+                        <a href="/contacts" class="stat card-3d glow bg-gradient-to-br from-yellow-500/10 to-yellow-600/20 hover:from-yellow-500/20 hover:to-yellow-600/30 border-2 border-yellow-500/30 hover:border-yellow-500/50 shadow-lg hover:shadow-yellow-500/25 transform hover:scale-105 transition-all duration-300 cursor-pointer">
+                            <div style="display: flex; align-items: center; justify-content: center; width: 48px; height: 48px; background: rgba(245, 158, 11, 0.2); border-radius: 12px; margin: 0 auto 12px;" class="pulse">
+                                <i class="bx bxs-user-circle" style="color: #F59E0B; font-size: 24px;"></i>
                             </div>
-                            <div class="muted">CONTACTS</div>
-                            <div class="num" data-count="{{ $contacts }}">0</div>
+                            <div class="muted text-yellow-200">CONTACTS</div>
+                            <div class="num text-yellow-100" data-count="{{ $contacts }}">0</div>
                         </a>
                     </div>
                 </div>
@@ -478,15 +468,15 @@
                     </ul>
                     <div style="margin-top: 20px;">
                         @auth
-                            <a href="/dashboard" class="btn btn-primary glow">
-                                <i class="bx bx-grid-alt mr-2 icon-3d"></i> Akses Dashboard
+                        <a href="/dashboard" class="inline-flex items-center gap-2 px-6 py-3 rounded-lg bg-gradient-to-r from-blue-600 to-purple-600 hover:from-blue-700 hover:to-purple-700 text-white font-bold shadow-lg hover:shadow-blue-500/25 transform hover:scale-105 transition-all duration-300 cursor-pointer border-2 border-blue-400/50 hover:border-blue-300 glow mr-3">
+                                <i class="bx bxs-grid-alt text-lg"></i> Akses Dashboard
                             </a>
-                            <a href="/maps" class="btn btn-outline glow">
-                                <i class="bx bx-map mr-2 icon-3d"></i> Lihat Maps
+                            <a href="/maps" class="inline-flex items-center gap-2 px-6 py-3 rounded-lg bg-gradient-to-r from-green-600 to-green-700 hover:from-green-700 hover:to-green-800 text-white font-bold shadow-lg hover:shadow-green-500/25 transform hover:scale-105 transition-all duration-300 cursor-pointer border-2 border-green-400/50 hover:border-green-300 glow">
+                                <i class="bx bxs-map text-lg"></i> Lihat Maps
                             </a>
                         @else
-                            <a href="/register" class="btn btn-primary glow">
-                                <i class="bx bx-user-plus mr-2 icon-3d"></i> Daftar Sekarang
+                            <a href="/register" class="inline-flex items-center gap-2 px-6 py-3 rounded-lg bg-gradient-to-r from-purple-600 to-pink-600 hover:from-purple-700 hover:to-pink-700 text-white font-bold shadow-lg hover:shadow-purple-500/25 transform hover:scale-105 transition-all duration-300 cursor-pointer border-2 border-purple-400/50 hover:border-purple-300 glow">
+                                <i class="bx bxs-user-plus text-lg"></i> Daftar Sekarang
                             </a>
                         @endauth
                     </div>
@@ -503,7 +493,7 @@
 
         <!-- Real-time Status Indicator -->
         <div id="status-indicator" style="position: fixed; top: 20px; right: 20px; z-index: 1000; background: rgba(0,0,0,0.8); color: white; padding: 8px 12px; border-radius: 8px; font-size: 12px; display: none;">
-            <i class="bx bx-wifi" style="margin-right: 4px;"></i>
+            <i class="bx bxs-wifi" style="margin-right: 4px;"></i>
             <span id="status-text">Connected</span>
         </div>
 
@@ -626,6 +616,7 @@
             </div>
         </div>
 
+        @push('scripts')
         <script>
             // Simple counter animation
             document.querySelectorAll('.num[data-count]').forEach(el => {
@@ -686,6 +677,6 @@
                 });
             });
         </script>
-    </body>
-
-</html>
+        @endpush
+    </div>
+</x-layouts.app>
