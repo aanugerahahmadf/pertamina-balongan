@@ -124,6 +124,8 @@
     
     @push('scripts')
     <script>
+        window.AppUserId = {{ auth()->id() ?? 'null' }};
+
         async function load(){
             try {
                 const res = await fetch('/api/notifications');
@@ -201,7 +203,7 @@
                         </div>
                         <h3 class="text-lg font-semibold text-white mb-2">Error Loading Notifications</h3>
                         <p class="text-red-300 text-sm">Please refresh the page or try again later.</p>
-                    </div>
+        </div>
                 `;
             }
         }
@@ -220,6 +222,11 @@
         // Listen for real-time updates
         window.addEventListener('cctv-status', load);
         window.addEventListener('dashboard-monitoring', load);
+        window.addEventListener('realtime-notification', (ev) => {
+            const d = ev.detail;
+            if (!d) return;
+            load();
+        });
     </script>
     @endpush
     </div>

@@ -10,6 +10,7 @@ use App\Models\Alert;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Mail;
 use Illuminate\Support\Facades\Log;
+use App\Events\NotificationCreated;
 
 class NotificationService
 {
@@ -39,6 +40,7 @@ class NotificationService
                 'notifiable_id' => $cctv->id,
                 'data' => $notificationData,
             ]);
+            NotificationCreated::dispatch($notification);
 
             // Send email notification if enabled
             if ($this->settingsService->get('notifications_email', true)) {
@@ -74,6 +76,7 @@ class NotificationService
                 'notifiable_id' => $maintenance->id,
                 'data' => $notificationData,
             ]);
+            NotificationCreated::dispatch($notification);
 
             // Send email notification if enabled
             if ($this->settingsService->get('notifications_email', true)) {
@@ -107,6 +110,7 @@ class NotificationService
                 'notifiable_id' => $alert->id,
                 'data' => $notificationData,
             ]);
+            NotificationCreated::dispatch($notification);
 
             // Send email notification if enabled
             if ($this->settingsService->get('notifications_email', true)) {
@@ -129,6 +133,7 @@ class NotificationService
             'notifiable_id' => $user->id,
             'data' => $notificationData,
         ]);
+        NotificationCreated::dispatch($notification);
 
         // Send email notification if enabled
         if ($this->settingsService->get('notifications_email', true)) {

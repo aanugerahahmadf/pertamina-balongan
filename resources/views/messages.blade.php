@@ -169,7 +169,7 @@
                     </div>
                 </div>
                 
-                <div class="grid gap-4">
+                <div class="grid gap-4" x-data>
                 <div class="grid gap-4">
                 <div class="grid gap-4">
                 <div class="grid gap-4">
@@ -221,10 +221,11 @@
                 </div>
             </div>
         </div>
-    </div>
+        </div>
     
     @push('scripts')
     <script>
+        window.AppUserId = {{ auth()->id() ?? 'null' }};
         function replyTo(userName) {
             const textarea = document.querySelector('textarea[name="body"]');
             if (textarea) {
@@ -233,14 +234,34 @@
             }
         }
         
-        // Auto-refresh messages every 30 seconds
-        setInterval(() => {
-            window.location.reload();
-        }, 30000);
-        
-        // Listen for real-time updates
-        window.addEventListener('cctv-status', () => {
-            window.location.reload();
+        // Realtime: append new incoming messages to the top
+        window.addEventListener('realtime-message', (ev) => {
+            const d = ev.detail;
+            if (!d || !d.to_user || String(d.to_user.id) !== String(window.AppUserId)) return;
+            const wrap = document.querySelector('.space-y-4 .grid');
+            if (!wrap) return;
+            const node = document.createElement('div');
+            node.className = 'message-card bg-white/5 backdrop-blur-sm border border-white/10 rounded-2xl p-6 fade-in';
+            node.innerHTML = `
+                <div class="flex items-start gap-4">
+                    <div class="flex items-center justify-center w-12 h-12 bg-gradient-to-br from-purple-500/20 to-pink-500/20 rounded-xl">
+                        <i class="bx bxs-user text-2xl text-purple-400"></i>
+                    </div>
+                    <div class="flex-1">
+                        <div class="flex items-center gap-2 mb-2">
+                            <span class="text-sm font-semibold text-white">${d.from_user.name}</span>
+                            <i class="bx bxs-right-arrow-alt text-xs text-white/40"></i>
+                            <span class="text-sm font-semibold text-purple-300">${d.to_user.name}</span>
+                            <div class="w-2 h-2 bg-green-400 rounded-full pulse-dot"></div>
+                        </div>
+                        <div class="text-sm text-white/80 mb-3 leading-relaxed">${d.body}</div>
+                        <div class="flex items-center gap-2">
+                            <i class="bx bxs-time text-xs text-white/50"></i>
+                            <span class="text-xs text-white/50">Just now</span>
+                        </div>
+                    </div>
+                </div>`;
+            wrap.prepend(node);
         });
     </script>
     @endpush

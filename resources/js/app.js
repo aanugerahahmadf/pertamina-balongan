@@ -57,3 +57,16 @@ try {
 		});
 } catch (_) {}
 
+// Private user channels: messages and notifications
+try {
+    if (window && window.AppUserId) {
+    window.Echo.private(`user.${window.AppUserId}`)
+        .listen('.message.sent', (e) => {
+            window.dispatchEvent(new CustomEvent('realtime-message', { detail: e }));
+        })
+        .listen('.notification.created', (e) => {
+            window.dispatchEvent(new CustomEvent('realtime-notification', { detail: e }));
+        });
+    }
+} catch (_) {}
+
