@@ -158,6 +158,7 @@ function incrementUiUnreadBadge() {
 
 // Subtle beep without external assets (Web Audio API)
 function playNotificationSound() {
+    if (getMuteState()) return;
     const AudioCtx = window.AudioContext || window.webkitAudioContext;
     if (!AudioCtx) return;
     const ctx = new AudioCtx();
@@ -175,4 +176,58 @@ function playNotificationSound() {
     // Close context shortly to free resources
     setTimeout(() => ctx.close(), 400);
 }
+
+// Mute toggle (persisted)
+function getMuteState() {
+    try { return localStorage.getItem('ui_notify_muted') === '1'; } catch(_) { return false; }
+}
+
+function setMuteState(v) {
+    try { localStorage.setItem('ui_notify_muted', v ? '1' : '0'); } catch(_) {}
+}
+
+function ensureMuteButton() {
+    let btn = document.getElementById('ui-mute-toggle');
+    if (!btn) {
+        btn = document.createElement('button');
+        btn.id = 'ui-mute-toggle';
+        btn.type = 'button';
+        btn.style.position = 'fixed';
+        btn.style.right = '20px';
+        btn.style.top = '60px';
+        btn.style.zIndex = '9999';
+        btn.style.background = 'linear-gradient(135deg,#6B7280,#374151)';
+        btn.style.color = '#fff';
+        btn.style.border = '1px solid rgba(255,255,255,0.25)';
+        btn.style.borderRadius = '9999px';
+        btn.style.padding = '8px 12px';
+        btn.style.boxShadow = '0 10px 25px rgba(0,0,0,0.35)';
+        btn.style.display = 'flex';
+        btn.style.alignItems = 'center';
+        btn.style.gap = '8px';
+        btn.style.fontWeight = '700';
+        btn.style.backdropFilter = 'blur(6px)';
+        document.body.appendChild(btn);
+        btn.addEventListener('click', () => {
+            const muted = !getMuteState();
+            setMuteState(muted);
+            renderMuteButton(btn);
+        });
+    }
+    renderMuteButton(btn);
+    return btn;
+}
+
+function renderMuteButton(btn) {
+    const muted = getMuteState();
+    const icon = muted ? 'bxs-volume-mute' : 'bxs-volume-full';
+    const label = muted ? 'Muted' : 'Sound On';
+    btn.innerHTML = `<i class="bx ${icon}" style="font-size:16px"></i><span>${label}</span>`;
+}
+
+// Initialize floating controls after DOM ready
+document.addEventListener('DOMContentLoaded', () => {
+    try { ensureUiUnreadBadge(); } catch(_) {}
+    try { ensureMuteButton(); } catch(_) {}
+});
 
