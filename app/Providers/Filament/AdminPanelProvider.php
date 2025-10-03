@@ -17,6 +17,7 @@ use App\Filament\Widgets\CctvStatusChart;
 use App\Filament\Widgets\CctvOperationalTable;
 use App\Filament\Widgets\OfflineAlerts;
 use Filament\Navigation\UserMenuItem;
+use App\Models\Notification as UiNotification;
 use Illuminate\Cookie\Middleware\AddQueuedCookiesToResponse;
 use Illuminate\Cookie\Middleware\EncryptCookies;
 use Illuminate\Foundation\Http\Middleware\VerifyCsrfToken;
@@ -29,6 +30,15 @@ class AdminPanelProvider extends PanelProvider
 {
     public function panel(Panel $panel): Panel
     {
+        $unread = 0;
+        try {
+            if (auth()->check()) {
+                $unread = UiNotification::where('user_id', auth()->id())->whereNull('read_at')->count();
+            }
+        } catch (\Throwable $e) {
+            $unread = 0;
+        }
+
         return $panel
             ->default()
             ->id('admin')
@@ -66,7 +76,7 @@ class AdminPanelProvider extends PanelProvider
                     ->icon('heroicon-o-chat-bubble-oval-left')
                     ->url(route('messages')),
                 UserMenuItem::make()
-                    ->label('Notifications')
+                    ->label('Notifications' . ($unread > 0 ? " ({$unread})" : ''))
                     ->icon('heroicon-o-bell')
                     ->url(route('notifications')),
             ])
