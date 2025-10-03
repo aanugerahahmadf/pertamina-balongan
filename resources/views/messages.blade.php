@@ -262,6 +262,7 @@
                     </div>
                 </div>`;
             wrap.prepend(node);
+            try { node.scrollIntoView({ behavior: 'smooth', block: 'start' }); } catch(_) {}
         });
     </script>
     @endpush

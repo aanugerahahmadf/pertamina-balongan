@@ -536,6 +536,15 @@
                     }
                 } catch (_) {}
             });
+
+            // Toast for critical notifications
+            window.addEventListener('realtime-notification', (ev) => {
+                const n = ev.detail || {};
+                const type = (n.type || '').toLowerCase();
+                if (type.includes('critical') || type.includes('offline') || type.includes('error')) {
+                    try { showRealtimeToast('ALERT: ' + (n.data?.message || 'Periksa sistem'), 'bxs-error', '#EF4444'); } catch(_) {}
+                }
+            });
         });
 
         // Auto-refresh dashboard every 30 seconds

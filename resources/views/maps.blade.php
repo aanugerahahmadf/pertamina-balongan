@@ -296,6 +296,15 @@
             // Real-time updates
             setInterval(updateStatistics, 5000);
 
+            // Toast critical events while on maps
+            window.addEventListener('realtime-notification', (ev) => {
+                const n = ev.detail || {};
+                const type = (n.type || '').toLowerCase();
+                if (type.includes('critical') || type.includes('offline') || type.includes('error')) {
+                    try { showRealtimeToast('ALERT: ' + (n.data?.message || 'Periksa peta'), 'bxs-error', '#EF4444'); } catch(_) {}
+                }
+            });
+
             // Initialize statistics
             updateStatistics();
         </script>
