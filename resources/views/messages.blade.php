@@ -128,7 +128,7 @@
             @endif
             
             <!-- Send Message Form -->
-            <div class="form-card bg-white/5 backdrop-blur-sm border border-white/10 rounded-2xl p-6 fade-in mb-8">
+            <div class="form-card card-3d bg-white/5 backdrop-blur-sm border border-white/10 rounded-2xl p-6 fade-in mb-8">
                 <div class="flex items-center gap-3 mb-6">
                     <div class="flex items-center justify-center w-12 h-12 bg-purple-500/20 rounded-xl">
                         <i class="bx bxs-edit text-2xl text-purple-400"></i>
@@ -169,6 +169,19 @@
                     </div>
                 </div>
                 
+                <div class="grid gap-4">
+                <div class="grid gap-4">
+                <div class="grid gap-4">
+                <div class="grid gap-4">
+                <div class="grid gap-4">
+                <div class="grid gap-4">
+                <div class="grid gap-4">
+                <div class="grid gap-4">
+                <div class="grid gap-4">
+                <div class="grid gap-4">
+                <div class="grid gap-4">
+                <div class="grid gap-4">
+                <div class="grid gap-4">
                 <div class="grid gap-4">
                     @forelse(($messages ?? []) as $index => $m)
                         <div class="message-card bg-white/5 backdrop-blur-sm border border-white/10 rounded-2xl p-6 fade-in" style="animation-delay: {{ $index * 0.1 }}s">

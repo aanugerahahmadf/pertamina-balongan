@@ -106,7 +106,7 @@
                 
                 <div id="list" class="grid gap-4">
                     <!-- Loading placeholder -->
-                    <div class="notification-card bg-white/5 backdrop-blur-sm border border-white/10 rounded-2xl p-6 fade-in">
+                    <div class="notification-card card-3d bg-white/5 backdrop-blur-sm border border-white/10 rounded-2xl p-6 fade-in">
                         <div class="flex items-center gap-4">
                             <div class="flex items-center justify-center w-12 h-12 bg-blue-500/20 rounded-xl">
                                 <i class="bx bxs-loader-alt notification-icon text-2xl text-blue-400 animate-spin"></i>
@@ -133,7 +133,7 @@
                 
                 if (!data.items || data.items.length === 0) {
                     wrap.innerHTML = `
-                        <div class="notification-card bg-white/5 backdrop-blur-sm border border-white/10 rounded-2xl p-6 fade-in text-center">
+                        <div class="notification-card card-3d bg-white/5 backdrop-blur-sm border border-white/10 rounded-2xl p-6 fade-in text-center">
                             <div class="flex items-center justify-center w-16 h-16 bg-gray-500/20 rounded-2xl mx-auto mb-4">
                                 <i class="bx bxs-bell-off text-3xl text-gray-400"></i>
                             </div>
@@ -147,7 +147,7 @@
                 data.items.forEach((n, index) => {
                     const delay = index * 0.1;
                     const d = document.createElement('div');
-                    d.className = 'notification-card bg-white/5 backdrop-blur-sm border border-white/10 rounded-2xl p-6 fade-in';
+                    d.className = 'notification-card card-3d bg-white/5 backdrop-blur-sm border border-white/10 rounded-2xl p-6 fade-in';
                     d.style.animationDelay = `${delay}s`;
                     
                     // Determine icon and color based on type
@@ -195,7 +195,7 @@
                 console.error('Error loading notifications:', error);
                 const wrap = document.getElementById('list');
                 wrap.innerHTML = `
-                    <div class="notification-card bg-red-500/10 backdrop-blur-sm border border-red-500/30 rounded-2xl p-6 fade-in text-center">
+                    <div class="notification-card card-3d bg-red-500/10 backdrop-blur-sm border border-red-500/30 rounded-2xl p-6 fade-in text-center">
                         <div class="flex items-center justify-center w-16 h-16 bg-red-500/20 rounded-2xl mx-auto mb-4">
                                 <i class="bx bxs-error-circle text-3xl text-red-400"></i>
                         </div>

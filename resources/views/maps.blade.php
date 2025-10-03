@@ -47,7 +47,7 @@
             </div>
 
             <!-- Statistics Panel -->
-            <div class="absolute top-4 left-4 z-50 bg-black/80 backdrop-blur-md rounded-xl p-4 border border-white/10">
+            <div class="absolute top-4 left-4 z-50 bg-black/80 backdrop-blur-md rounded-xl p-4 border border-white/10 card-3d">
                 <div class="grid grid-cols-3 gap-4">
                     <div class="text-center">
                         <div class="flex items-center justify-center mb-1">
