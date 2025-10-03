@@ -65,11 +65,13 @@ try {
             window.dispatchEvent(new CustomEvent('realtime-message', { detail: e }));
             try { showRealtimeToast(`Pesan baru dari ${e?.from_user?.name || 'User'}`, 'bxs-message-square', '#8B5CF6'); } catch(_) {}
             try { incrementUiUnreadBadge(); } catch(_) {}
+            try { playNotificationSound(); } catch(_) {}
         })
         .listen('.notification.created', (e) => {
             window.dispatchEvent(new CustomEvent('realtime-notification', { detail: e }));
             try { showRealtimeToast('Notifikasi baru', 'bxs-bell', '#22C55E'); } catch(_) {}
             try { incrementUiUnreadBadge(); } catch(_) {}
+            try { playNotificationSound(); } catch(_) {}
         });
     }
 } catch (_) {}
@@ -152,5 +154,25 @@ function incrementUiUnreadBadge() {
     const span = badge.querySelector('#ui-unread-count');
     const current = parseInt(span?.textContent || '0', 10) || 0;
     span.textContent = String(current + 1);
+}
+
+// Subtle beep without external assets (Web Audio API)
+function playNotificationSound() {
+    const AudioCtx = window.AudioContext || window.webkitAudioContext;
+    if (!AudioCtx) return;
+    const ctx = new AudioCtx();
+    const o = ctx.createOscillator();
+    const g = ctx.createGain();
+    o.type = 'sine';
+    o.frequency.value = 880; // A5
+    g.gain.setValueAtTime(0.0001, ctx.currentTime);
+    g.gain.exponentialRampToValueAtTime(0.05, ctx.currentTime + 0.01);
+    g.gain.exponentialRampToValueAtTime(0.0001, ctx.currentTime + 0.25);
+    o.connect(g);
+    g.connect(ctx.destination);
+    o.start();
+    o.stop(ctx.currentTime + 0.3);
+    // Close context shortly to free resources
+    setTimeout(() => ctx.close(), 400);
 }
 
