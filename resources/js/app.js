@@ -63,10 +63,94 @@ try {
     window.Echo.private(`user.${window.AppUserId}`)
         .listen('.message.sent', (e) => {
             window.dispatchEvent(new CustomEvent('realtime-message', { detail: e }));
+            try { showRealtimeToast(`Pesan baru dari ${e?.from_user?.name || 'User'}`, 'bxs-message-square', '#8B5CF6'); } catch(_) {}
+            try { incrementUiUnreadBadge(); } catch(_) {}
         })
         .listen('.notification.created', (e) => {
             window.dispatchEvent(new CustomEvent('realtime-notification', { detail: e }));
+            try { showRealtimeToast('Notifikasi baru', 'bxs-bell', '#22C55E'); } catch(_) {}
+            try { incrementUiUnreadBadge(); } catch(_) {}
         });
     }
 } catch (_) {}
+
+// Lightweight toast + unread badge for UI pages
+function ensureToastHost() {
+    let host = document.getElementById('ui-toast-host');
+    if (!host) {
+        host = document.createElement('div');
+        host.id = 'ui-toast-host';
+        host.style.position = 'fixed';
+        host.style.right = '20px';
+        host.style.bottom = '20px';
+        host.style.zIndex = '9999';
+        host.style.display = 'flex';
+        host.style.flexDirection = 'column';
+        host.style.gap = '10px';
+        document.body.appendChild(host);
+    }
+    return host;
+}
+
+function showRealtimeToast(text, icon = 'bxs-bell', color = '#3B82F6') {
+    const host = ensureToastHost();
+    const card = document.createElement('div');
+    card.style.background = 'rgba(0,0,0,0.8)';
+    card.style.color = '#fff';
+    card.style.border = '1px solid rgba(255,255,255,0.15)';
+    card.style.borderRadius = '12px';
+    card.style.padding = '10px 14px';
+    card.style.boxShadow = '0 10px 25px rgba(0,0,0,0.35)';
+    card.style.display = 'flex';
+    card.style.alignItems = 'center';
+    card.style.gap = '10px';
+    card.style.transform = 'translateY(20px)';
+    card.style.opacity = '0';
+    card.style.transition = 'all .25s ease';
+    card.innerHTML = `<i class="bx ${icon}" style="color:${color}; font-size:18px"></i><span style="font-weight:600;">${text}</span>`;
+    host.appendChild(card);
+    requestAnimationFrame(() => {
+        card.style.transform = 'translateY(0)';
+        card.style.opacity = '1';
+    });
+    setTimeout(() => {
+        card.style.transform = 'translateY(20px)';
+        card.style.opacity = '0';
+        setTimeout(() => card.remove(), 250);
+    }, 3500);
+}
+
+function ensureUiUnreadBadge() {
+    let badge = document.getElementById('ui-unread-badge');
+    if (!badge) {
+        badge = document.createElement('a');
+        badge.id = 'ui-unread-badge';
+        badge.href = '/notifications';
+        badge.style.position = 'fixed';
+        badge.style.right = '20px';
+        badge.style.top = '20px';
+        badge.style.zIndex = '9999';
+        badge.style.background = 'linear-gradient(135deg,#22C55E,#16A34A)';
+        badge.style.color = '#fff';
+        badge.style.border = '1px solid rgba(255,255,255,0.25)';
+        badge.style.borderRadius = '9999px';
+        badge.style.padding = '8px 12px';
+        badge.style.boxShadow = '0 10px 25px rgba(0,0,0,0.35)';
+        badge.style.display = 'flex';
+        badge.style.alignItems = 'center';
+        badge.style.gap = '8px';
+        badge.style.fontWeight = '700';
+        badge.style.backdropFilter = 'blur(6px)';
+        badge.innerHTML = `<i class="bx bxs-bell" style="font-size:16px"></i><span id="ui-unread-count">0</span>`;
+        document.body.appendChild(badge);
+    }
+    return badge;
+}
+
+function incrementUiUnreadBadge() {
+    const badge = ensureUiUnreadBadge();
+    const span = badge.querySelector('#ui-unread-count');
+    const current = parseInt(span?.textContent || '0', 10) || 0;
+    span.textContent = String(current + 1);
+}
 
