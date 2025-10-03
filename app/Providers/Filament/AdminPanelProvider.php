@@ -16,6 +16,7 @@ use App\Filament\Widgets\DashboardStats;
 use App\Filament\Widgets\CctvStatusChart;
 use App\Filament\Widgets\CctvOperationalTable;
 use App\Filament\Widgets\OfflineAlerts;
+use Filament\Navigation\UserMenuItem;
 use Illuminate\Cookie\Middleware\AddQueuedCookiesToResponse;
 use Illuminate\Cookie\Middleware\EncryptCookies;
 use Illuminate\Foundation\Http\Middleware\VerifyCsrfToken;
@@ -58,6 +59,16 @@ class AdminPanelProvider extends PanelProvider
                 CctvStatusChart::class,
                 CctvOperationalTable::class,
                 OfflineAlerts::class,
+            ])
+            ->userMenuItems([
+                UserMenuItem::make()
+                    ->label('Messages')
+                    ->icon('heroicon-o-chat-bubble-oval-left')
+                    ->url(route('messages')),
+                UserMenuItem::make()
+                    ->label('Notifications')
+                    ->icon('heroicon-o-bell')
+                    ->url(route('notifications')),
             ])
             ->navigationGroups([
                 'Infrastructure',
