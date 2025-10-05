@@ -19,8 +19,9 @@
                     <flux:navlist.item :href="route('maps')" :current="request()->routeIs('maps')" wire:navigate>
                         <x-bx-map class="inline me-2" /> {{ __('Maps') }}
                     </flux:navlist.item>
-                    <flux:navlist.item :href="route('location')" :current="request()->routeIs('location')" wire:navigate>
-                        <x-bx-map-pin class="inline me-2" /> {{ __('Location') }}
+                    <flux:navlist.item :href="route('locations')" :current="request()->routeIs('locations')" wire:navigate>
+                        <flux:icon name="bx bxs-map" class="text-xl" />
+                        <span>Location</span>
                     </flux:navlist.item>
                     <flux:navlist.item :href="route('contact')" :current="request()->routeIs('contact')" wire:navigate>
                         <x-bx-envelope class="inline me-2" /> {{ __('Contact') }}
