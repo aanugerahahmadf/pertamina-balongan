@@ -11,7 +11,7 @@
                         <div class="flex items-center gap-6">
                             <img src="/images/logo-pertamina.png" alt="Pertamina" class="h-16 w-auto filter drop-shadow-xl floating">
                             <div>
-                                <h1 class="text-4xl font-bold mb-2 gradient-text-outline">Advanced CCTV Dashboard</h1>
+                                <h1 class="text-4xl font-bold mb-2 gradient-text-outline">Dashboard</h1>
                                 <p class="text-xl text-red-100 font-medium">PT KILANG PERTAMINA INTERNASIONAL - REFINERY UNIT VI BALONGAN</p>
                                 <div class="flex items-center gap-4 mt-4">
                                     <div class="flex items-center gap-2 px-4 py-2 rounded-full bg-white/20 backdrop-blur-sm">

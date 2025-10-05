@@ -64,7 +64,7 @@
             <div class="relative overflow-hidden rounded-2xl bg-gradient-to-r from-red-600 via-red-500 to-orange-500 p-8 text-white card-3d fade-in mb-8">
                 <div class="absolute inset-0 bg-black/20"></div>
                 <div class="relative z-10 text-center">
-                    <h1 class="text-4xl font-bold mb-2 gradient-text-outline floating">Contact Information</h1>
+                    <h1 class="text-4xl font-bold mb-2 gradient-text-outline floating">Contact</h1>
                     <p class="text-xl text-red-100 font-medium">PT KILANG PERTAMINA INTERNASIONAL - REFINERY UNIT VI BALONGAN</p>
                 </div>
             </div>

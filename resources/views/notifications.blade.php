@@ -77,7 +77,7 @@
                             <i class="bx bxs-bell text-3xl text-white floating"></i>
                         </div>
                         <div class="text-left">
-                            <h1 class="text-4xl font-bold mb-2 gradient-text-outline">Notifications</h1>
+                            <h1 class="text-4xl font-bold mb-2 gradient-text-outline">Notification</h1>
                             <p class="text-xl text-blue-100 font-medium">Real-time System Alerts</p>
                         </div>
                     </div>

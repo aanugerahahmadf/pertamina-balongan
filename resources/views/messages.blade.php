@@ -100,7 +100,7 @@
                             <i class="bx bxs-message-square text-3xl text-white floating"></i>
                         </div>
                         <div class="text-left">
-                            <h1 class="text-4xl font-bold mb-2 gradient-text-outline">Messages</h1>
+                            <h1 class="text-4xl font-bold mb-2 gradient-text-outline">Message</h1>
                             <p class="text-xl text-purple-100 font-medium">Communication Center</p>
                         </div>
                     </div>
