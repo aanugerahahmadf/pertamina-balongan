@@ -13,16 +13,14 @@ use App\Models\Contact;
 use BackedEnum;
 use Filament\Resources\Resource;
 use Filament\Schemas\Schema;
+use Filament\Support\Icons\Heroicon;
 use Filament\Tables\Table;
-use UnitEnum;
 
 class ContactResource extends Resource
 {
     protected static ?string $model = Contact::class;
 
-    protected static string|BackedEnum|null $navigationIcon = 'bxs-contact';
-
-    protected static string|UnitEnum|null $navigationGroup = 'Communication';
+    protected static string|BackedEnum|null $navigationIcon = Heroicon::SolidChatBubbleLeftRight;
 
     public static function form(Schema $schema): Schema
     {
@@ -54,5 +52,10 @@ class ContactResource extends Resource
             'view' => ViewContact::route('/{record}'),
             'edit' => EditContact::route('/{record}/edit'),
         ];
+    }
+
+    public static function getNavigationGroup(): ?string
+    {
+        return 'Communication';
     }
 }

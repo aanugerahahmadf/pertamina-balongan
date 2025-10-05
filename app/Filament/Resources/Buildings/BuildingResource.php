@@ -13,16 +13,14 @@ use App\Models\Building;
 use BackedEnum;
 use Filament\Resources\Resource;
 use Filament\Schemas\Schema;
+use Filament\Support\Icons\Heroicon;
 use Filament\Tables\Table;
-use UnitEnum;
 
 class BuildingResource extends Resource
 {
     protected static ?string $model = Building::class;
 
-    protected static string|BackedEnum|null $navigationIcon = 'bxs-buildings';
-
-    protected static string|UnitEnum|null $navigationGroup = 'Infrastructure';
+    protected static string|BackedEnum|null $navigationIcon = Heroicon::OutlinedRectangleStack;
 
     public static function form(Schema $schema): Schema
     {
