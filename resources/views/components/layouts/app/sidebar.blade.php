@@ -4,7 +4,7 @@
         @include('partials.head')
     </head>
     <body class="min-h-screen bg-white dark:bg-zinc-800">
-        <flux:sidebar sticky stashable class="border-e border-zinc-200 bg-zinc-50 dark:border-zinc-700 dark:bg-zinc-900">
+        <flux:sidebar sticky stashable class="border-e border-zinc-200 bg-zinc-50 dark:border-zinc-700 dark:bg-zinc-900 lg:w-72 lg:min-w-72">
             <flux:sidebar.toggle class="lg:hidden" icon="x-mark" />
 
             <a href="{{ route('dashboard') }}" class="me-5 flex items-center space-x-2 rtl:space-x-reverse" wire:navigate>
@@ -20,8 +20,7 @@
                         <x-bx-map class="inline me-2" /> {{ __('Maps') }}
                     </flux:navlist.item>
                     <flux:navlist.item :href="route('locations')" :current="request()->routeIs('locations')" wire:navigate>
-                        <flux:icon name="bx bxs-map" class="text-xl" />
-                        <span>Location</span>
+                        <x-bx-map class="inline me-2" /> {{ __('Location') }}
                     </flux:navlist.item>
                     <flux:navlist.item :href="route('contact')" :current="request()->routeIs('contact')" wire:navigate>
                         <x-bx-envelope class="inline me-2" /> {{ __('Contact') }}
@@ -134,7 +133,9 @@
             </flux:dropdown>
         </flux:header>
 
-        {{ $slot }}
+        <div class="container mx-auto max-w-screen-xl px-4 lg:px-6">
+            {{ $slot }}
+        </div>
 
         <footer class="mt-6 py-3 text-center text-xs text-zinc-500 dark:text-white/60">
             © Kilang Pertamina Internasional
