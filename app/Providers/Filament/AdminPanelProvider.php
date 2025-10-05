@@ -100,7 +100,7 @@ class AdminPanelProvider extends PanelProvider
                 'Administration',
             ])
             ->databaseNotifications()
-            ->databaseNotificationsPolling('30s')
+            ->databaseNotificationsPolling('5s')
             ->middleware([
                 EncryptCookies::class,
                 AddQueuedCookiesToResponse::class,
