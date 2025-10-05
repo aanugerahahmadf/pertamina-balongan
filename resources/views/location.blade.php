@@ -2,7 +2,12 @@
         <div class="max-w-6xl mx-auto p-6">
             <div class="flex items-center justify-between gap-4">
             <h1 class="text-2xl font-semibold">Location</h1>
-                <div class="flex items-center gap-2">
+                <div class="flex items-center gap-2 relative">
+                    <div class="relative">
+                        <input id="q" class="px-3 py-2 rounded-lg bg-white/5 border border-white/10 pr-10" placeholder="Cari gedung..." />
+                        <i class="bx bx-search absolute right-3 top-1/2 -translate-y-1/2 text-white/50"></i>
+                        <div id="q-suggest" class="hidden absolute right-0 mt-2 w-72 bg-black/70 border border-white/10 rounded-xl backdrop-blur-md shadow-2xl overflow-hidden z-10"></div>
+                    </div>
                     <div id="f-online" class="px-4 py-2 rounded-full text-sm font-medium bg-gradient-to-r from-green-500 to-green-600 hover:from-green-600 hover:to-green-700 text-white shadow-lg hover:shadow-green-500/25 transform hover:scale-105 transition-all duration-300 cursor-pointer border border-green-400/50">
                         <i class="bx bxs-video mr-1"></i>Online
                     </div>
@@ -12,7 +17,6 @@
                     <div id="f-maint" class="px-4 py-2 rounded-full text-sm font-medium bg-gradient-to-r from-yellow-500 to-yellow-600 hover:from-yellow-600 hover:to-yellow-700 text-white shadow-lg hover:shadow-yellow-500/25 transform hover:scale-105 transition-all duration-300 cursor-pointer border border-yellow-400/50">
                         <i class="bx bxs-wrench mr-1"></i>Maintenance
                     </div>
-                    <input id="q" class="px-3 py-2 rounded-lg bg-white/5 border border-white/10" placeholder="Cari gedung..." />
                 </div>
             </div>
             <div id="buildings" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 mt-6"></div>
@@ -134,12 +138,40 @@
                     renderCctvs(bid, rid);
                     return;
                 }
+                const sug = e.target.closest('[data-sel-building]');
+                if (sug){
+                    const bid = parseInt(sug.getAttribute('data-sel-building'));
+                    document.getElementById('q-suggest')?.classList.add('hidden');
+                    renderBuildings(DATA.buildings||[]);
+                    renderRooms(bid);
+                    const target = document.getElementById(`rooms-${bid}`);
+                    if (target) target.scrollIntoView({ behavior:'smooth', block:'start' });
+                }
             });
 
-            document.getElementById('q').addEventListener('input', async (e)=>{
-                const q = e.target.value.toLowerCase();
-                const filtered = (DATA.buildings||[]).filter(b => (b.name||'').toLowerCase().includes(q));
+            const q = document.getElementById('q');
+            const box = document.getElementById('q-suggest');
+            q.addEventListener('input', (e)=>{
+                const term = e.target.value.toLowerCase();
+                if (!term){ box.classList.add('hidden'); box.innerHTML=''; renderBuildings(DATA.buildings||[]); return; }
+                // live filter grid
+                const filtered = (DATA.buildings||[]).filter(b => (b.name||'').toLowerCase().includes(term));
                 renderBuildings(filtered);
+                // suggestions list (top 8)
+                const top = filtered.slice(0,8);
+                if (!top.length){ box.classList.add('hidden'); box.innerHTML=''; return; }
+                box.innerHTML = top.map(b => `
+                    <div class="flex items-center gap-2 px-3 py-2 hover:bg-white/10 cursor-pointer" data-sel-building="${b.id}">
+                        <i class="bx bxs-building-house text-blue-400"></i>
+                        <span class="text-sm">${b.name}</span>
+                    </div>
+                `).join('');
+                box.classList.remove('hidden');
+            });
+            document.addEventListener('click', (e)=>{
+                if (!e.target.closest('#q') && !e.target.closest('#q-suggest')){
+                    box.classList.add('hidden');
+                }
             });
 
             // Toggle status filters
