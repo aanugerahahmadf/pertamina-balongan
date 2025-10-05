@@ -1,7 +1,7 @@
 <x-layouts.app :title="__('Location')">
         <div class="max-w-6xl mx-auto p-6">
             <div class="flex items-center justify-between gap-4">
-            <h1 class="text-2xl font-semibold">Location</h1>
+            <h1 class="text-3xl md:text-4xl font-extrabold">Location</h1>
                 <div class="flex items-center gap-2 relative">
                     <div class="relative">
                         <input id="q" class="px-3 py-2 rounded-lg bg-white/5 border border-white/10 pr-10" placeholder="Cari gedung..." />

@@ -24,6 +24,11 @@
         @endpush
     <div class="min-h-screen bg-gradient-to-br from-gray-900 via-gray-800 to-black text-white font-sans">
 
+        <!-- Enhanced Header Title -->
+        <div class="max-w-7xl mx-auto px-6 pt-6">
+            <h1 class="text-3xl md:text-4xl font-extrabold tracking-tight">Maps</h1>
+        </div>
+
         <div class="h-dvh w-full relative">
             <!-- Toast Notification -->
             <div id="map-toast" class="hidden absolute top-4 right-4 z-[1001] px-4 py-2 rounded-lg bg-white/10 border border-white/20 text-sm shadow-xl backdrop-blur-md">
