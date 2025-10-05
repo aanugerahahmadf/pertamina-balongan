@@ -103,7 +103,12 @@
             function addBuilding(b){
                 if (b.latitude == null || b.longitude == null) return;
                 const m = makeMarker(b.latitude, b.longitude, '#60a5fa', b.name).addTo(map);
-                m.bindPopup(`<b>${b.name}</b>`);
+                m.bindPopup(`<div style='min-width:200px'>
+                    <b>${b.name}</b>
+                    <div style='margin-top:8px;display:flex;gap:6px'>
+                        <a href="/locations?building=${encodeURIComponent(b.id)}" class="btn-live" style="text-decoration:none;display:inline-block;padding:6px 10px;">CCTV</a>
+                    </div>
+                </div>`);
                 m.on('click', () => {
                     map.setView([b.latitude, b.longitude], 17);
                     addRooms(b.rooms||[]);
@@ -127,6 +132,9 @@
                         .join('');
                     const roomPopup = `<div style='min-width:220px'>
                         <b>${r.name}</b>
+                        <div style='margin-top:6px'>
+                            <a href="/locations?building=${encodeURIComponent(r.building_id)}&room=${encodeURIComponent(r.id)}" class="btn-live" style="text-decoration:none;display:inline-block;padding:6px 10px;background:linear-gradient(135deg,#3B82F6,#2563EB)">Buka CCTV</a>
+                        </div>
                         ${list || "<div style='margin-top:6px;font-size:12px;opacity:.8'>Tidak ada CCTV</div>"}
                     </div>`;
                     m.bindPopup(roomPopup);

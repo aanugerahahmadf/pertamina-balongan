@@ -19,6 +19,9 @@ class DatabaseSeeder extends Seeder
             BuildingSeeder::class,
             RoleSeeder::class,
             CctvSeeder::class,
+            RolePermissionSeeder::class,
+            SettingsSeeder::class,
+            SuperAdminSeeder::class,
         ]);
     }
 }

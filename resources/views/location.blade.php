@@ -26,6 +26,21 @@
                 const res = await fetch('/location-data');
                 DATA = await res.json();
                 renderBuildings(DATA.buildings||[]);
+                // Auto-expand based on URL params (?building=ID&room=ID)
+                try {
+                    const params = new URLSearchParams(location.search);
+                    const bid = parseInt(params.get('building'));
+                    const rid = parseInt(params.get('room'));
+                    if (bid) {
+                        renderRooms(bid);
+                        if (rid) {
+                            renderCctvs(bid, rid);
+                            // Scroll target into view
+                            const target = document.getElementById(`cctvs-${bid}-${rid}`) || document.getElementById(`rooms-${bid}`);
+                            if (target) target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                        }
+                    }
+                } catch(_) {}
             }
 
             function renderBuildings(items){
@@ -157,5 +172,5 @@
             fetchLocation();
         </script>
         @endpush
-    </div>
+        </div>
 </x-layouts.app>

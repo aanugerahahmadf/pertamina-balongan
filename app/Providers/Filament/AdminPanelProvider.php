@@ -16,7 +16,7 @@ use App\Filament\Widgets\DashboardStats;
 use App\Filament\Widgets\CctvStatusChart;
 use App\Filament\Widgets\CctvOperationalTable;
 use App\Filament\Widgets\OfflineAlerts;
-use Filament\Navigation\UserMenuItem;
+use Filament\Actions\Action;
 use App\Models\Notification as UiNotification;
 use Illuminate\Cookie\Middleware\AddQueuedCookiesToResponse;
 use Illuminate\Cookie\Middleware\EncryptCookies;
@@ -32,8 +32,14 @@ class AdminPanelProvider extends PanelProvider
     {
         $unread = 0;
         try {
-            if (auth()->check()) {
-                $unread = UiNotification::where('user_id', auth()->id())->whereNull('read_at')->count();
+            /** @var \Illuminate\Contracts\Auth\Guard $auth */
+            $auth = auth();
+            if ($auth && $auth->check()) {
+                /** @var \App\Models\User|null $user */
+                $user = $auth->user();
+                if ($user) {
+                    $unread = UiNotification::where('user_id', $user->getKey())->whereNull('read_at')->count();
+                }
             }
         } catch (\Throwable $e) {
             $unread = 0;
@@ -71,14 +77,14 @@ class AdminPanelProvider extends PanelProvider
                 OfflineAlerts::class,
             ])
             ->userMenuItems([
-                UserMenuItem::make()
+                Action::make('messages')
                     ->label('Messages')
                     ->icon('heroicon-o-chat-bubble-oval-left')
-                    ->url(route('messages')),
-                UserMenuItem::make()
-                    ->label('Notifications' . ($unread > 0 ? " ({$unread})" : ''))
+                    ->url(fn () => route('messages')),
+                Action::make('notifications')
+                    ->label(fn () => 'Notifications' . ($unread > 0 ? " ({$unread})" : ''))
                     ->icon('heroicon-o-bell')
-                    ->url(route('notifications')),
+                    ->url(fn () => route('notifications')),
             ])
             ->navigationGroups([
                 'Infrastructure',
