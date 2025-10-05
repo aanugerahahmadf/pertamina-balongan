@@ -1,9 +1,15 @@
-<x-layouts.app :title="__('Welcome')">
+<!DOCTYPE html>
+<html lang="{{ str_replace('_', '-', app()->getLocale()) }}" class="dark">
+    <head>
+        <meta charset="utf-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <title>Welcome</title>
         <link rel="preconnect" href="https://fonts.bunny.net">
         <link href="https://fonts.bunny.net/css?family=instrument-sans:400,500,600,700" rel="stylesheet" />
 
         <!-- Boxicons for modern icons -->
         <link href="https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css" rel="stylesheet">
+        @vite(['resources/css/app.css','resources/js/app.js'])
 
         @push('styles')
         <style>
@@ -616,7 +622,6 @@
             </div>
         </div>
 
-        @push('scripts')
         <script>
             // Simple counter animation
             document.querySelectorAll('.num[data-count]').forEach(el => {
@@ -677,6 +682,6 @@
                 });
             });
         </script>
-        @endpush
     </div>
-</x-layouts.app>
+    </body>
+    </html>
