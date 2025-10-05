@@ -1,40 +1,129 @@
 <x-layouts.app :title="__('Maps')">
-        @vite('resources/js/app.js')
-        <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin=""/>
-        <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
-        <link rel="preconnect" href="https://fonts.bunny.net">
-        <link href="https://fonts.bunny.net/css?family=instrument-sans:400,500,600,700" rel="stylesheet" />
-        <link href="https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css" rel="stylesheet">
-        @push('styles')
-        <style>
-            .map-controls{position:absolute;top:12px;right:12px;z-index:1000;display:flex;gap:8px;align-items:center}
-            .chip{padding:6px 10px;border-radius:9999px;font-weight:700;cursor:pointer;box-shadow:0 0 0 1px rgba(255,255,255,.15) inset, 0 8px 20px rgba(0,0,0,.25);transform:translateZ(0);transition:transform .2s ease, box-shadow .2s ease, opacity .2s ease}
-            .chip:hover{transform:translateY(-2px)}
-            .chip.active{box-shadow:0 0 0 2px #fff, 0 12px 28px rgba(0,0,0,.35)}
-            .search{padding:10px 14px;border-radius:12px;background:rgba(0,0,0,.55);border:1px solid rgba(255,255,255,.2);color:#fff;backdrop-filter:blur(6px);box-shadow:0 8px 24px rgba(0,0,0,.35)}
-            .leaflet-popup-content-wrapper{border-radius:14px;box-shadow:0 10px 30px rgba(0,0,0,.45);border:1px solid rgba(255,255,255,.08);}
-            .leaflet-popup-tip{display:none}
-            .btn-live{padding:6px 10px;border-radius:10px;background:linear-gradient(135deg,#FF4433,#FF750F);color:#fff;font-weight:800;border:0;cursor:pointer;box-shadow:0 10px 22px rgba(255,68,51,.35);transition:transform .15s ease}
-            .btn-live:hover{transform:translateY(-1px)}
-            /* Autocomplete suggestions */
-            .suggestions{position:absolute;top:44px;left:0;min-width:260px;background:rgba(0,0,0,.75);border:1px solid rgba(255,255,255,.12);border-radius:12px;backdrop-filter:blur(6px);box-shadow:0 16px 40px rgba(0,0,0,.45);overflow:hidden}
-            .suggestion-item{padding:10px 12px;display:flex;gap:8px;align-items:center;color:#fff;font-weight:600;cursor:pointer;transition:transform .12s ease, background .12s ease, box-shadow .12s ease}
-            .suggestion-item:hover{background:rgba(255,255,255,.06);transform:translateY(-1px)}
-        </style>
-        @endpush
-    <div class="min-h-screen bg-gradient-to-br from-gray-900 via-gray-800 to-black text-white font-sans">
+    @vite('resources/js/app.js')
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin=""/>
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
+    <link rel="preconnect" href="https://fonts.bunny.net">
+    <link href="https://fonts.bunny.net/css?family=instrument-sans:400,500,600,700" rel="stylesheet" />
+    <link href="https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css" rel="stylesheet">
+    @push('styles')
+    <style>
+        #map { height: 100%; width: 100%; }
+        .map-controls {
+            position: absolute;
+            top: 12px;
+            right: 12px;
+            z-index: 1000;
+            display: flex;
+            gap: 8px;
+            align-items: center;
+        }
 
+        /* Adjust controls position to account for sidebar on large screens */
+        @media (min-width: 1024px) {
+            .map-controls {
+                right: calc(12px + 18rem); /* Account for sidebar width */
+            }
+            .statistics-panel {
+                left: calc(1rem + 18rem); /* Account for sidebar width */
+            }
+        }
+
+        .chip {
+            padding: 6px 10px;
+            border-radius: 9999px;
+            font-weight: 700;
+            cursor: pointer;
+            box-shadow: 0 0 0 1px rgba(255,255,255,.15) inset, 0 8px 20px rgba(0,0,0,.25);
+            transform: translateZ(0);
+            transition: transform .2s ease, box-shadow .2s ease, opacity .2s ease;
+        }
+        .chip:hover {
+            transform: translateY(-2px);
+        }
+        .chip.active {
+            box-shadow: 0 0 0 2px #fff, 0 12px 28px rgba(0,0,0,.35);
+        }
+        .search {
+            padding: 10px 14px;
+            border-radius: 12px;
+            background: rgba(0,0,0,.55);
+            border: 1px solid rgba(255,255,255,.2);
+            color: #fff;
+            backdrop-filter: blur(6px);
+            box-shadow: 0 8px 24px rgba(0,0,0,.35);
+        }
+        .leaflet-popup-content-wrapper {
+            border-radius: 14px;
+            box-shadow: 0 10px 30px rgba(0,0,0,.45);
+            border: 1px solid rgba(255,255,255,.08);
+        }
+        .leaflet-popup-tip {
+            display: none;
+        }
+        .btn-live {
+            padding: 6px 10px;
+            border-radius: 10px;
+            background: linear-gradient(135deg,#FF4433,#FF750F);
+            color: #fff;
+            font-weight: 800;
+            border: 0;
+            cursor: pointer;
+            box-shadow: 0 10px 22px rgba(255,68,51,.35);
+            transition: transform .15s ease;
+        }
+        .btn-live:hover {
+            transform: translateY(-1px);
+        }
+        /* Autocomplete suggestions */
+        .suggestions {
+            position: absolute;
+            top: 44px;
+            left: 0;
+            min-width: 260px;
+            background: rgba(0,0,0,.75);
+            border: 1px solid rgba(255,255,255,.12);
+            border-radius: 12px;
+            backdrop-filter: blur(6px);
+            box-shadow: 0 16px 40px rgba(0,0,0,.45);
+            overflow: hidden;
+        }
+        .suggestion-item {
+            padding: 10px 12px;
+            display: flex;
+            gap: 8px;
+            align-items: center;
+            color: #fff;
+            font-weight: 600;
+            cursor: pointer;
+            transition: transform .12s ease, background .12s ease, box-shadow .12s ease;
+        }
+        .suggestion-item:hover {
+            background: rgba(255,255,255,.06);
+            transform: translateY(-1px);
+        }
+        .card-3d {
+            border-radius: 1rem;
+            background: rgba(0, 0, 0, 0.8);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+        }
+    </style>
+    @endpush
+
+    <div class="min-h-screen bg-gradient-to-br from-gray-900 via-gray-800 to-black text-white font-sans">
         <!-- Enhanced Header Title -->
-        <div class="max-w-7xl mx-auto px-6 pt-6">
+        <div class="max-w-screen-xl mx-auto px-6 pt-6">
             <h1 class="text-3xl md:text-4xl font-extrabold tracking-tight">Maps</h1>
         </div>
 
-        <div class="h-dvh w-full relative">
+        <div class="h-[calc(100vh-200px)] max-w-screen-xl mx-auto w-full relative mt-4 rounded-xl overflow-hidden">
             <!-- Toast Notification -->
             <div id="map-toast" class="hidden absolute top-4 right-4 z-[1001] px-4 py-2 rounded-lg bg-white/10 border border-white/20 text-sm shadow-xl backdrop-blur-md">
                 <i class="bx bx-sync animate-spin mr-2"></i>
                 <span>Data diperbarui</span>
             </div>
+
             <!-- Enhanced Controls -->
             <div class="map-controls">
                 <div class="search-container relative">
@@ -57,7 +146,7 @@
             </div>
 
             <!-- Statistics Panel -->
-            <div class="absolute top-4 left-4 z-50 bg-black/80 backdrop-blur-md rounded-xl p-4 border border-white/10 card-3d">
+            <div class="absolute top-4 left-4 z-50 bg-black/80 backdrop-blur-md rounded-xl p-4 border border-white/10 card-3d statistics-panel">
                 <div class="grid grid-cols-3 gap-4">
                     <div class="text-center">
                         <div class="flex items-center justify-center mb-1">
@@ -83,278 +172,279 @@
                 </div>
             </div>
 
-            <div class="h-dvh w-full" id="map"></div>
+            <div id="map" class="h-full w-full rounded-xl"></div>
         </div>
-        @push('scripts')
-        <script>
-            // Constrain map to RU VI Balongan bounding box
-            const bounds = L.latLngBounds(
-                L.latLng(-6.3785, 108.3200), // southwest approx
-                L.latLng(-6.3620, 108.3385)  // northeast approx
-            );
-            const map = L.map('map', { maxBounds: bounds, maxBoundsViscosity: 0.9, minZoom: 14, maxZoom: 20 })
-                .fitBounds(bounds);
-            const osm = L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', { attribution: '© OpenStreetMap' });
-            const sat = L.tileLayer('https://{s}.google.com/vt/lyrs=s&x={x}&y={y}&z={z}', { maxZoom: 20, subdomains:['mt0','mt1','mt2','mt3'], attribution: '© Google' });
-            osm.addTo(map);
-            L.control.layers({ 'OpenStreetMap': osm, 'Satellite': sat }).addTo(map);
+    </div>
 
-            const statusToColor = { online: 'green', offline: 'red', maintenance: 'yellow' };
-            let activeStatuses = new Set(['online','offline','maintenance']);
+    @push('scripts')
+    <script>
+        // Constrain map to RU VI Balongan bounding box
+        const bounds = L.latLngBounds(
+            L.latLng(-6.3785, 108.3200), // southwest approx
+            L.latLng(-6.3620, 108.3385)  // northeast approx
+        );
+        const map = L.map('map', { maxBounds: bounds, maxBoundsViscosity: 0.9, minZoom: 14, maxZoom: 20 })
+            .fitBounds(bounds);
+        const osm = L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', { attribution: '© OpenStreetMap' });
+        const sat = L.tileLayer('https://{s}.google.com/vt/lyrs=s&x={x}&y={y}&z={z}', { maxZoom: 20, subdomains:['mt0','mt1','mt2','mt3'], attribution: '© Google' });
+        osm.addTo(map);
+        L.control.layers({ 'OpenStreetMap': osm, 'Satellite': sat }).addTo(map);
 
-            const buildingMarkers = [];
-            const roomMarkers = [];
-            const cctvMarkers = [];
-            let BUILDINGS = [];
+        const statusToColor = { online: 'green', offline: 'red', maintenance: 'yellow' };
+        let activeStatuses = new Set(['online','offline','maintenance']);
 
-            function makeMarker(lat, lng, color, title){
-                return L.circleMarker([lat, lng], { radius: 8, color: '#000', weight: 1, fillColor: color, fillOpacity: .9, title });
-            }
+        const buildingMarkers = [];
+        const roomMarkers = [];
+        const cctvMarkers = [];
+        let BUILDINGS = [];
 
-            function addBuilding(b){
-                if (b.latitude == null || b.longitude == null) return;
-                const m = makeMarker(b.latitude, b.longitude, '#60a5fa', b.name).addTo(map);
-                m.bindPopup(`<div style='min-width:200px'>
-                    <b>${b.name}</b>
-                    <div style='margin-top:8px;display:flex;gap:6px'>
-                        <a href="/locations?building=${encodeURIComponent(b.id)}" class="btn-live" style="text-decoration:none;display:inline-block;padding:6px 10px;">CCTV</a>
+        function makeMarker(lat, lng, color, title){
+            return L.circleMarker([lat, lng], { radius: 8, color: '#000', weight: 1, fillColor: color, fillOpacity: .9, title });
+        }
+
+        function addBuilding(b){
+            if (b.latitude == null || b.longitude == null) return;
+            const m = makeMarker(b.latitude, b.longitude, '#60a5fa', b.name).addTo(map);
+            m.bindPopup(`<div style='min-width:200px'>
+                <b>${b.name}</b>
+                <div style='margin-top:8px;display:flex;gap:6px'>
+                    <a href="/locations?building=${encodeURIComponent(b.id)}" class="btn-live" style="text-decoration:none;display:inline-block;padding:6px 10px;">CCTV</a>
+                </div>
+            </div>`);
+            m.on('click', () => {
+                map.setView([b.latitude, b.longitude], 17);
+                addRooms(b.rooms||[]);
+                // Prefer plotting CCTV markers aggregated from this building's rooms
+                const aggregated = (b.rooms||[]).flatMap(r => (r.cctvs||[]));
+                addCctvs(aggregated.length ? aggregated : (b.cctvs||[]));
+            });
+            buildingMarkers.push(m);
+        }
+
+        function addRooms(rooms){
+            roomMarkers.forEach(m => map.removeLayer(m));
+            roomMarkers.length = 0;
+            rooms.forEach(r => {
+                if (r.latitude == null || r.longitude == null) return;
+                const m = makeMarker(r.latitude, r.longitude, '#34d399', r.name).addTo(map);
+                // Build CCTV list for this room with Live buttons
+                const list = (r.cctvs || [])
+                    .map(c => `<div style='display:flex;justify-content:space-between;align-items:center;gap:8px;margin-top:6px;'>
+                        <span style='font-size:12px'>${c.name || 'CCTV'}</span>
+                        <button data-id="${c.id}" class="start-live btn-live">Live</button>
+                    </div>`)
+                    .join('');
+                const roomPopup = `<div style='min-width:220px'>
+                    <b>${r.name}</b>
+                    <div style='margin-top:6px'>
+                        <a href="/locations?building=${encodeURIComponent(r.building_id)}&room=${encodeURIComponent(r.id)}" class="btn-live" style="text-decoration:none;display:inline-block;padding:6px 10px;background:linear-gradient(135deg,#3B82F6,#2563EB)">Buka CCTV</a>
                     </div>
-                </div>`);
-                m.on('click', () => {
-                    map.setView([b.latitude, b.longitude], 17);
-                    addRooms(b.rooms||[]);
-                    // Prefer plotting CCTV markers aggregated from this building's rooms
-                    const aggregated = (b.rooms||[]).flatMap(r => (r.cctvs||[]));
-                    addCctvs(aggregated.length ? aggregated : (b.cctvs||[]));
-                });
-                buildingMarkers.push(m);
-            }
+                    ${list || "<div style='margin-top:6px;font-size:12px;opacity:.8'>Tidak ada CCTV</div>"}
+                </div>`;
+                m.bindPopup(roomPopup);
+                m.on('click', () => map.setView([r.latitude, r.longitude], 18));
+                roomMarkers.push(m);
+            });
+        }
 
-            function addRooms(rooms){
-                roomMarkers.forEach(m => map.removeLayer(m));
-                roomMarkers.length = 0;
-                rooms.forEach(r => {
-                    if (r.latitude == null || r.longitude == null) return;
-                    const m = makeMarker(r.latitude, r.longitude, '#34d399', r.name).addTo(map);
-                    // Build CCTV list for this room with Live buttons
-                    const list = (r.cctvs || [])
-                        .map(c => `<div style='display:flex;justify-content:space-between;align-items:center;gap:8px;margin-top:6px;'>
-                            <span style='font-size:12px'>${c.name || 'CCTV'}</span>
-                            <button data-id="${c.id}" class="start-live btn-live">Live</button>
-                        </div>`)
-                        .join('');
-                    const roomPopup = `<div style='min-width:220px'>
-                        <b>${r.name}</b>
-                        <div style='margin-top:6px'>
-                            <a href="/locations?building=${encodeURIComponent(r.building_id)}&room=${encodeURIComponent(r.id)}" class="btn-live" style="text-decoration:none;display:inline-block;padding:6px 10px;background:linear-gradient(135deg,#3B82F6,#2563EB)">Buka CCTV</a>
-                        </div>
-                        ${list || "<div style='margin-top:6px;font-size:12px;opacity:.8'>Tidak ada CCTV</div>"}
-                    </div>`;
-                    m.bindPopup(roomPopup);
-                    m.on('click', () => map.setView([r.latitude, r.longitude], 18));
-                    roomMarkers.push(m);
-                });
-            }
+        function addCctvs(cctvs){
+            cctvMarkers.forEach(m => map.removeLayer(m));
+            cctvMarkers.length = 0;
+            cctvs.forEach(c => {
+                if (!activeStatuses.has(c.status)) return;
+                if (c.latitude == null || c.longitude == null) return;
+                const color = statusToColor[c.status] || 'gray';
+                const m = makeMarker(c.latitude, c.longitude, color, c.name).addTo(map);
+                m.options._status = c.status;
+                const btn = `<button data-id="${c.id}" class="start-live btn-live" style="margin-top:6px;">Live Stream</button>`;
+                m.bindPopup(`<div style='min-width:180px'><b>${c.name||'CCTV'}</b><br>Status: ${c.status}${btn}</div>`);
+                cctvMarkers.push(m);
+            });
+            updateStatistics();
+        }
 
-            function addCctvs(cctvs){
+        async function fetchData(){
+            const res = await fetch('/map-data');
+            const data = await res.json();
+            BUILDINGS = data.buildings||[];
+            (data.buildings||[]).forEach(addBuilding);
+        }
+
+        document.addEventListener('click', async (e) => {
+            const btn = e.target.closest('.start-live');
+            if (btn){
+                const id = btn.getAttribute('data-id');
+                const res = await fetch(`/stream/${id}/start`, { method: 'POST', headers: { 'X-CSRF-TOKEN': '{{ csrf_token() }}' }});
+                const json = await res.json();
+                if (json.hls){
+                    const w = window.open('', '_blank');
+                    w.document.write(`<video src='${json.hls}' controls autoplay style='width:100%;height:100dvh;background:#000'></video>`);
+                }
+            }
+        });
+
+        function toggleChip(el, key){
+            el.classList.toggle('active');
+            if (el.classList.contains('active')) activeStatuses.add(key); else activeStatuses.delete(key);
+            // refresh cctv markers by re-triggering last building click if any
+            // or simply refetch
+            fetch('/map-data').then(r=>r.json()).then(data=>{
                 cctvMarkers.forEach(m => map.removeLayer(m));
                 cctvMarkers.length = 0;
-                cctvs.forEach(c => {
-                    if (!activeStatuses.has(c.status)) return;
-                    if (c.latitude == null || c.longitude == null) return;
-                    const color = statusToColor[c.status] || 'gray';
-                    const m = makeMarker(c.latitude, c.longitude, color, c.name).addTo(map);
-                    m.options._status = c.status;
-                    const btn = `<button data-id="${c.id}" class="start-live btn-live" style="margin-top:6px;">Live Stream</button>`;
-                    m.bindPopup(`<div style='min-width:180px'><b>${c.name||'CCTV'}</b><br>Status: ${c.status}${btn}</div>`);
-                    cctvMarkers.push(m);
-                });
-                updateStatistics();
-            }
+                (data.buildings||[]).forEach(b=> addCctvs(b.cctvs||[]));
+            });
+        }
 
-            async function fetchData(){
-                const res = await fetch('/map-data');
-                const data = await res.json();
+        document.getElementById('filter-online').addEventListener('click', (e)=> toggleChip(e.currentTarget, 'online'));
+        document.getElementById('filter-offline').addEventListener('click', (e)=> toggleChip(e.currentTarget, 'offline'));
+        document.getElementById('filter-maint').addEventListener('click', (e)=> toggleChip(e.currentTarget, 'maintenance'));
+        // default all active
+        document.getElementById('filter-online').classList.add('active');
+        document.getElementById('filter-offline').classList.add('active');
+        document.getElementById('filter-maint').classList.add('active');
+
+        const search = document.getElementById('search');
+        const suggestBox = document.getElementById('search-suggest');
+        search.addEventListener('input', async () => {
+            const q = search.value.toLowerCase();
+            // suggestions
+            if (!q){ suggestBox.classList.add('hidden'); suggestBox.innerHTML=''; return; }
+            const matches = (BUILDINGS||[]).filter(b => (b.name||'').toLowerCase().includes(q)).slice(0,8);
+            if (!matches.length){ suggestBox.classList.add('hidden'); suggestBox.innerHTML=''; return; }
+            suggestBox.innerHTML = matches.map(b => `
+                <div class="suggestion-item" data-zoom="${b.id}">
+                    <i class="bx bxs-building-house text-blue-400"></i>
+                    <span>${b.name}</span>
+                </div>
+            `).join('');
+            suggestBox.classList.remove('hidden');
+        });
+        document.addEventListener('click', (e)=>{
+            const item = e.target.closest('[data-zoom]');
+            if (item){
+                const id = parseInt(item.getAttribute('data-zoom'));
+                const b = (BUILDINGS||[]).find(x=>x.id===id);
+                if (b && b.latitude && b.longitude){
+                    map.setView([b.latitude, b.longitude], 16);
+                    addRooms(b.rooms||[]);
+                    const aggregated = (b.rooms||[]).flatMap(r => (r.cctvs||[]));
+                    addCctvs(aggregated.length ? aggregated : (b.cctvs||[]));
+                }
+                suggestBox.classList.add('hidden');
+                suggestBox.innerHTML='';
+            } else if (!e.target.closest('.search-container')) {
+                suggestBox.classList.add('hidden');
+            }
+        });
+
+        fetchData();
+
+        // realtime updates via Echo bootstrap
+        window.addEventListener('cctv-status', (ev) => {
+            fetch('/map-data').then(r=>r.json()).then(data=>{
+                BUILDINGS = data.buildings||[];
+                cctvMarkers.forEach(m => map.removeLayer(m));
+                cctvMarkers.length = 0;
+                (data.buildings||[]).forEach(b=> addCctvs(b.cctvs||[]));
+            });
+        });
+        function showToast() {
+            const t = document.getElementById('map-toast');
+            if (!t) return;
+            t.classList.remove('hidden');
+            clearTimeout(window.__map_toast__);
+            window.__map_toast__ = setTimeout(()=> t.classList.add('hidden'), 2000);
+        }
+
+        window.addEventListener('maps-data-changed', () => {
+            // Refetch all layers when admin CRUD happens
+            fetch('/map-data').then(r=>r.json()).then(data=>{
+                buildingMarkers.forEach(m => map.removeLayer(m));
+                roomMarkers.forEach(m => map.removeLayer(m));
+                cctvMarkers.forEach(m => map.removeLayer(m));
+                buildingMarkers.length = 0; roomMarkers.length = 0; cctvMarkers.length = 0;
                 BUILDINGS = data.buildings||[];
                 (data.buildings||[]).forEach(addBuilding);
-            }
+                showToast();
+            });
+        });
+        // Enhanced statistics update
+        function updateStatistics() {
+            const onlineCount = document.getElementById('online-count');
+            const offlineCount = document.getElementById('offline-count');
+            const maintenanceCount = document.getElementById('maintenance-count');
+            if (!(onlineCount && offlineCount && maintenanceCount)) return;
 
-            document.addEventListener('click', async (e) => {
-                const btn = e.target.closest('.start-live');
-                if (btn){
-                    const id = btn.getAttribute('data-id');
-                    const res = await fetch(`/stream/${id}/start`, { method: 'POST', headers: { 'X-CSRF-TOKEN': '{{ csrf_token() }}' }});
-                    const json = await res.json();
-                    if (json.hls){
-                        const w = window.open('', '_blank');
-                        w.document.write(`<video src='${json.hls}' controls autoplay style='width:100%;height:100dvh;background:#000'></video>`);
-                    }
+            let on = 0, off = 0, maint = 0;
+            cctvMarkers.forEach(m => {
+                const st = m.options._status;
+                if (st === 'online') on++;
+                else if (st === 'offline') off++;
+                else if (st === 'maintenance') maint++;
+            });
+            onlineCount.textContent = on;
+            offlineCount.textContent = off;
+            maintenanceCount.textContent = maint;
+        }
+
+        // Enhanced toggle filters function
+        function toggleAllFilters() {
+            const filters = ['filter-online', 'filter-offline', 'filter-maint'];
+            const allActive = filters.every(id => document.getElementById(id).classList.contains('active'));
+
+            filters.forEach(id => {
+                const element = document.getElementById(id);
+                if (allActive) {
+                    element.classList.remove('active');
+                } else {
+                    element.classList.add('active');
                 }
             });
 
-            function toggleChip(el, key){
-                el.classList.toggle('active');
-                if (el.classList.contains('active')) activeStatuses.add(key); else activeStatuses.delete(key);
-                // refresh cctv markers by re-triggering last building click if any
-                // or simply refetch
-                fetch('/map-data').then(r=>r.json()).then(data=>{
-                    cctvMarkers.forEach(m => map.removeLayer(m));
-                    cctvMarkers.length = 0;
-                    (data.buildings||[]).forEach(b=> addCctvs(b.cctvs||[]));
-                });
-            }
+            updateActiveStatuses();
+        }
 
-            document.getElementById('filter-online').addEventListener('click', (e)=> toggleChip(e.currentTarget, 'online'));
-            document.getElementById('filter-offline').addEventListener('click', (e)=> toggleChip(e.currentTarget, 'offline'));
-            document.getElementById('filter-maint').addEventListener('click', (e)=> toggleChip(e.currentTarget, 'maintenance'));
-            // default all active
-            document.getElementById('filter-online').classList.add('active');
-            document.getElementById('filter-offline').classList.add('active');
-            document.getElementById('filter-maint').classList.add('active');
-
-            const search = document.getElementById('search');
-            const suggestBox = document.getElementById('search-suggest');
-            search.addEventListener('input', async () => {
-                const q = search.value.toLowerCase();
-                // suggestions
-                if (!q){ suggestBox.classList.add('hidden'); suggestBox.innerHTML=''; return; }
-                const matches = (BUILDINGS||[]).filter(b => (b.name||'').toLowerCase().includes(q)).slice(0,8);
-                if (!matches.length){ suggestBox.classList.add('hidden'); suggestBox.innerHTML=''; return; }
-                suggestBox.innerHTML = matches.map(b => `
-                    <div class="suggestion-item" data-zoom="${b.id}">
-                        <i class="bx bxs-building-house text-blue-400"></i>
-                        <span>${b.name}</span>
-                    </div>
-                `).join('');
-                suggestBox.classList.remove('hidden');
+        function updateActiveStatuses(){
+            const next = new Set();
+            if (document.getElementById('filter-online').classList.contains('active')) next.add('online');
+            if (document.getElementById('filter-offline').classList.contains('active')) next.add('offline');
+            if (document.getElementById('filter-maint').classList.contains('active')) next.add('maintenance');
+            activeStatuses = next.size ? next : new Set(['online','offline','maintenance']);
+            // Refresh markers to reflect new statuses
+            fetch('/map-data').then(r=>r.json()).then(data=>{
+                cctvMarkers.forEach(m => map.removeLayer(m));
+                cctvMarkers.length = 0;
+                (data.buildings||[]).forEach(b=> addCctvs(b.cctvs||[]));
             });
-            document.addEventListener('click', (e)=>{
-                const item = e.target.closest('[data-zoom]');
-                if (item){
-                    const id = parseInt(item.getAttribute('data-zoom'));
-                    const b = (BUILDINGS||[]).find(x=>x.id===id);
-                    if (b && b.latitude && b.longitude){
-                        map.setView([b.latitude, b.longitude], 16);
-                        addRooms(b.rooms||[]);
-                        const aggregated = (b.rooms||[]).flatMap(r => (r.cctvs||[]));
-                        addCctvs(aggregated.length ? aggregated : (b.cctvs||[]));
-                    }
-                    suggestBox.classList.add('hidden');
-                    suggestBox.innerHTML='';
-                } else if (!e.target.closest('.search-container')) {
-                    suggestBox.classList.add('hidden');
+        }
+
+        // Add search functionality
+        document.getElementById('search').addEventListener('input', function(e) {
+            const searchTerm = e.target.value.toLowerCase();
+            roomMarkers.forEach(marker => {
+                const markerText = marker.options.title?.toLowerCase() || '';
+                if (markerText.includes(searchTerm)) {
+                    marker.addTo(map);
+                } else {
+                    marker.remove();
                 }
             });
+        });
 
-            fetchData();
+        // Real-time updates
+        setInterval(updateStatistics, 5000);
 
-            // realtime updates via Echo bootstrap
-            window.addEventListener('cctv-status', (ev) => {
-                fetch('/map-data').then(r=>r.json()).then(data=>{
-                    BUILDINGS = data.buildings||[];
-                    cctvMarkers.forEach(m => map.removeLayer(m));
-                    cctvMarkers.length = 0;
-                    (data.buildings||[]).forEach(b=> addCctvs(b.cctvs||[]));
-                });
-            });
-            function showToast() {
-                const t = document.getElementById('map-toast');
-                if (!t) return;
-                t.classList.remove('hidden');
-                clearTimeout(window.__map_toast__);
-                window.__map_toast__ = setTimeout(()=> t.classList.add('hidden'), 2000);
+        // Toast critical events while on maps
+        window.addEventListener('realtime-notification', (ev) => {
+            const n = ev.detail || {};
+            const type = (n.type || '').toLowerCase();
+            if (type.includes('critical') || type.includes('offline') || type.includes('error')) {
+                try { showRealtimeToast('ALERT: ' + (n.data?.message || 'Periksa peta'), 'bxs-error', '#EF4444'); } catch(_) {}
             }
+        });
 
-            window.addEventListener('maps-data-changed', () => {
-                // Refetch all layers when admin CRUD happens
-                fetch('/map-data').then(r=>r.json()).then(data=>{
-                    buildingMarkers.forEach(m => map.removeLayer(m));
-                    roomMarkers.forEach(m => map.removeLayer(m));
-                    cctvMarkers.forEach(m => map.removeLayer(m));
-                    buildingMarkers.length = 0; roomMarkers.length = 0; cctvMarkers.length = 0;
-                    BUILDINGS = data.buildings||[];
-                    (data.buildings||[]).forEach(addBuilding);
-                    showToast();
-                });
-            });
-            // Enhanced statistics update
-            function updateStatistics() {
-                const onlineCount = document.getElementById('online-count');
-                const offlineCount = document.getElementById('offline-count');
-                const maintenanceCount = document.getElementById('maintenance-count');
-                if (!(onlineCount && offlineCount && maintenanceCount)) return;
-
-                let on = 0, off = 0, maint = 0;
-                cctvMarkers.forEach(m => {
-                    const st = m.options._status;
-                    if (st === 'online') on++;
-                    else if (st === 'offline') off++;
-                    else if (st === 'maintenance') maint++;
-                });
-                onlineCount.textContent = on;
-                offlineCount.textContent = off;
-                maintenanceCount.textContent = maint;
-            }
-
-            // Enhanced toggle filters function
-            function toggleAllFilters() {
-                const filters = ['filter-online', 'filter-offline', 'filter-maint'];
-                const allActive = filters.every(id => document.getElementById(id).classList.contains('active'));
-                
-                filters.forEach(id => {
-                    const element = document.getElementById(id);
-                    if (allActive) {
-                        element.classList.remove('active');
-                    } else {
-                        element.classList.add('active');
-                    }
-                });
-                
-                updateActiveStatuses();
-            }
-
-            function updateActiveStatuses(){
-                const next = new Set();
-                if (document.getElementById('filter-online').classList.contains('active')) next.add('online');
-                if (document.getElementById('filter-offline').classList.contains('active')) next.add('offline');
-                if (document.getElementById('filter-maint').classList.contains('active')) next.add('maintenance');
-                activeStatuses = next.size ? next : new Set(['online','offline','maintenance']);
-                // Refresh markers to reflect new statuses
-                fetch('/map-data').then(r=>r.json()).then(data=>{
-                    cctvMarkers.forEach(m => map.removeLayer(m));
-                    cctvMarkers.length = 0;
-                    (data.buildings||[]).forEach(b=> addCctvs(b.cctvs||[]));
-                });
-            }
-
-            // Add search functionality
-            document.getElementById('search').addEventListener('input', function(e) {
-                const searchTerm = e.target.value.toLowerCase();
-                roomMarkers.forEach(marker => {
-                    const markerText = marker.options.title?.toLowerCase() || '';
-                    if (markerText.includes(searchTerm)) {
-                        marker.addTo(map);
-                    } else {
-                        marker.remove();
-                    }
-                });
-            });
-
-            // Real-time updates
-            setInterval(updateStatistics, 5000);
-
-            // Toast critical events while on maps
-            window.addEventListener('realtime-notification', (ev) => {
-                const n = ev.detail || {};
-                const type = (n.type || '').toLowerCase();
-                if (type.includes('critical') || type.includes('offline') || type.includes('error')) {
-                    try { showRealtimeToast('ALERT: ' + (n.data?.message || 'Periksa peta'), 'bxs-error', '#EF4444'); } catch(_) {}
-                }
-            });
-
-            // Initialize statistics
-            updateStatistics();
-        </script>
-        @endpush
-    </div>
+        // Initialize statistics
+        updateStatistics();
+    </script>
+    @endpush
 </x-layouts.app>

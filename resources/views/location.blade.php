@@ -1,5 +1,5 @@
 <x-layouts.app :title="__('Location')">
-        <div class="max-w-6xl mx-auto p-6">
+        <div class="max-w-screen-xl mx-auto px-6 py-6">
             <div class="flex items-center justify-between gap-4">
             <h1 class="text-3xl md:text-4xl font-extrabold">Location</h1>
                 <div class="flex items-center gap-2 relative">

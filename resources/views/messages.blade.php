@@ -90,7 +90,7 @@
     @endpush
     
     <div class="min-h-screen bg-gradient-to-br from-gray-900 via-gray-800 to-black text-white">
-        <div class="max-w-6xl mx-auto p-6">
+        <div class="max-w-screen-xl mx-auto px-6 py-6">
             <!-- Enhanced Header -->
             <div class="relative overflow-hidden rounded-2xl bg-gradient-to-r from-purple-600 via-purple-500 to-pink-500 p-8 text-white card-3d fade-in mb-8">
                 <div class="absolute inset-0 bg-black/20"></div>

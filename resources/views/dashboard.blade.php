@@ -1,8 +1,8 @@
 <x-layouts.app :title="__('Advanced Dashboard')">
     <!-- Advanced Dashboard Container -->
     <div class="min-h-screen bg-gradient-to-br from-gray-50 to-gray-100 dark:from-gray-900 dark:to-gray-800">
-        <div class="container mx-auto px-4 py-6">
-            
+        <div class="max-w-screen-xl mx-auto px-6 py-6">
+
             <!-- Enhanced Header -->
             <div class="relative overflow-hidden rounded-2xl bg-gradient-to-r from-red-600 via-red-500 to-orange-500 p-8 text-white card-3d fade-in mb-8">
                 <div class="absolute inset-0 bg-black/20"></div>
@@ -344,31 +344,31 @@
             background-clip: text;
             text-shadow: 0 0 30px rgba(255,255,255,0.3);
         }
-        
+
         .card-3d {
             transform-style: preserve-3d;
             transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
             perspective: 1000px;
         }
-        
+
         .card-3d:hover {
             transform: translateY(-8px) rotateX(5deg) rotateY(5deg);
             box-shadow: 0 20px 40px rgba(0,0,0,0.15), 0 0 0 1px rgba(255,255,255,0.1), inset 0 1px 0 rgba(255,255,255,0.2);
         }
-        
+
         .fade-in {
             animation: fadeIn 0.6s ease-out;
         }
-        
+
         @keyframes fadeIn {
             from { opacity: 0; transform: translateY(20px); }
             to { opacity: 1; transform: translateY(0); }
         }
-        
+
         .floating {
             animation: float 3s ease-in-out infinite;
         }
-        
+
         @keyframes float {
             0%, 100% { transform: translateY(0px); }
             50% { transform: translateY(-10px); }
@@ -383,12 +383,12 @@
         function updateClock() {
             const now = new Date();
             const timeString = now.toLocaleTimeString('en-GB');
-            const dateString = now.toLocaleDateString('en-GB', { 
-                day: 'numeric', 
-                month: 'long', 
-                year: 'numeric' 
+            const dateString = now.toLocaleDateString('en-GB', {
+                day: 'numeric',
+                month: 'long',
+                year: 'numeric'
             });
-            
+
             const clockElement = document.getElementById('real-time-clock');
             if (clockElement) {
                 clockElement.innerHTML = `
@@ -397,7 +397,7 @@
                 `;
             }
         }
-        
+
         setInterval(updateClock, 1000);
 
         // Initialize charts
@@ -509,7 +509,7 @@
                 'users': '{{ route("export.users") }}',
                 'contacts': '{{ route("export.contacts") }}'
             };
-            
+
             if (routes[type]) {
                 window.open(routes[type], '_blank');
             }
