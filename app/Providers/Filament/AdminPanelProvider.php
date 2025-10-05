@@ -16,7 +16,7 @@ use App\Filament\Widgets\DashboardStats;
 use App\Filament\Widgets\CctvStatusChart;
 use App\Filament\Widgets\CctvOperationalTable;
 use App\Filament\Widgets\OfflineAlerts;
-use Filament\Actions\Action;
+use Filament\Navigation\MenuItem;
 use App\Models\Notification as UiNotification;
 use Illuminate\Cookie\Middleware\AddQueuedCookiesToResponse;
 use Illuminate\Cookie\Middleware\EncryptCookies;
@@ -32,17 +32,25 @@ class AdminPanelProvider extends PanelProvider
     {
         $unread = 0;
         try {
-            /** @var \Illuminate\Contracts\Auth\Guard $auth */
-            $auth = auth();
-            if ($auth && $auth->check()) {
-                /** @var \App\Models\User|null $user */
-                $user = $auth->user();
-                if ($user) {
-                    $unread = UiNotification::where('user_id', $user->getKey())->whereNull('read_at')->count();
-                }
+            if (auth()->check()) {
+                $unread = UiNotification::where('user_id', auth()->id())->whereNull('read_at')->count();
             }
         } catch (\Throwable $e) {
             $unread = 0;
+        }
+
+        // Resolve URLs safely even during CLI (when routes may not be available)
+        $messagesUrl = url('/messages');
+        $notificationsUrl = url('/notifications');
+        try {
+            $messagesUrl = route('messages');
+        } catch (\Throwable $e) {
+            // ignore
+        }
+        try {
+            $notificationsUrl = route('notifications');
+        } catch (\Throwable $e) {
+            // ignore
         }
 
         return $panel
@@ -64,12 +72,12 @@ class AdminPanelProvider extends PanelProvider
                 'success' => Color::Emerald,
                 'warning' => Color::Orange,
             ])
-            ->discoverResources(in: app_path('Filament/Resources'), for: 'App\Filament\Resources')
-            ->discoverPages(in: app_path('Filament/Pages'), for: 'App\Filament\Pages')
+            ->discoverResources(in: app_path('Filament/Resources'), for: 'App\\Filament\\Resources')
+            ->discoverPages(in: app_path('Filament/Pages'), for: 'App\\Filament\\Pages')
             ->pages([
                 Dashboard::class,
             ])
-            ->discoverWidgets(in: app_path('Filament/Widgets'), for: 'App\Filament\Widgets')
+            ->discoverWidgets(in: app_path('Filament/Widgets'), for: 'App\\Filament\\Widgets')
             ->widgets([
                 DashboardStats::class,
                 CctvStatusChart::class,
@@ -77,14 +85,14 @@ class AdminPanelProvider extends PanelProvider
                 OfflineAlerts::class,
             ])
             ->userMenuItems([
-                Action::make('messages')
+                MenuItem::make()
                     ->label('Messages')
                     ->icon('heroicon-o-chat-bubble-oval-left')
-                    ->url(fn () => route('messages')),
-                Action::make('notifications')
-                    ->label(fn () => 'Notifications' . ($unread > 0 ? " ({$unread})" : ''))
+                    ->url($messagesUrl),
+                MenuItem::make()
+                    ->label('Notifications' . ($unread > 0 ? " ({$unread})" : ''))
                     ->icon('heroicon-o-bell')
-                    ->url(fn () => route('notifications')),
+                    ->url($notificationsUrl),
             ])
             ->navigationGroups([
                 'Infrastructure',
