@@ -6,11 +6,8 @@ use Filament\Actions\BulkActionGroup;
 use Filament\Actions\DeleteBulkAction;
 use Filament\Actions\EditAction;
 use Filament\Actions\ViewAction;
-use Filament\Tables\Actions\Action;
 use Filament\Tables\Columns\TextColumn;
 use Filament\Tables\Table;
-use App\Models\Room;
-use App\Models\Cctv;
 
 class BuildingsTable
 {
@@ -20,14 +17,15 @@ class BuildingsTable
             ->columns([
                 TextColumn::make('name')
                     ->searchable(),
-                TextColumn::make('rooms_count')
-                    ->label('Rooms')
-                    ->counts('rooms')
-                    ->sortable(),
-                TextColumn::make('cctvs_count')
-                    ->label('CCTVs')
-                    ->counts('cctvs')
-                    ->sortable(),
+                TextColumn::make('address')
+                    ->searchable(),
+                TextColumn::make('contact_person')
+                    ->searchable(),
+                TextColumn::make('phone')
+                    ->searchable(),
+                TextColumn::make('email')
+                    ->label('Email address')
+                    ->searchable(),
                 TextColumn::make('latitude')
                     ->numeric()
                     ->sortable(),
@@ -53,9 +51,6 @@ class BuildingsTable
                 EditAction::make(),
             ])
             ->toolbarActions([
-                Action::make('Export')
-                    ->url(fn() => route('export.buildings'))
-                    ->openUrlInNewTab(),
                 BulkActionGroup::make([
                     DeleteBulkAction::make(),
                 ]),

@@ -14,11 +14,6 @@ class BuildingForm
             ->components([
                 TextInput::make('name')
                     ->required(),
-                TextInput::make('latitude')
-                    ->numeric(),
-                TextInput::make('longitude')
-                    ->numeric(),
-                TextInput::make('marker_icon_path'),
                 Textarea::make('description')
                     ->columnSpanFull(),
                 TextInput::make('address'),
@@ -28,6 +23,11 @@ class BuildingForm
                 TextInput::make('email')
                     ->label('Email address')
                     ->email(),
+                TextInput::make('latitude')
+                    ->numeric(),
+                TextInput::make('longitude')
+                    ->numeric(),
+                TextInput::make('marker_icon_path'),
             ]);
     }
 }

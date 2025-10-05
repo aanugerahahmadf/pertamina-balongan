@@ -17,8 +17,28 @@ class CctvInfolist
                     ->label('Room')
                     ->placeholder('-'),
                 TextEntry::make('name'),
+                TextEntry::make('model')
+                    ->placeholder('-'),
+                TextEntry::make('serial_number')
+                    ->placeholder('-'),
+                TextEntry::make('firmware_version')
+                    ->placeholder('-'),
+                TextEntry::make('description')
+                    ->placeholder('-')
+                    ->columnSpanFull(),
+                TextEntry::make('stream_username')
+                    ->placeholder('-'),
                 TextEntry::make('ip_rtsp'),
-                TextEntry::make('status'),
+                TextEntry::make('port')
+                    ->numeric(),
+                TextEntry::make('resolution')
+                    ->placeholder('-'),
+                TextEntry::make('fps')
+                    ->numeric(),
+                TextEntry::make('recording_schedule')
+                    ->placeholder('-'),
+                TextEntry::make('status')
+                    ->badge(),
                 TextEntry::make('latitude')
                     ->numeric()
                     ->placeholder('-'),
@@ -35,25 +55,6 @@ class CctvInfolist
                     ->placeholder('-'),
                 TextEntry::make('updated_at')
                     ->dateTime()
-                    ->placeholder('-'),
-                TextEntry::make('model')
-                    ->placeholder('-'),
-                TextEntry::make('serial_number')
-                    ->placeholder('-'),
-                TextEntry::make('firmware_version')
-                    ->placeholder('-'),
-                TextEntry::make('description')
-                    ->placeholder('-')
-                    ->columnSpanFull(),
-                TextEntry::make('stream_username')
-                    ->placeholder('-'),
-                TextEntry::make('port')
-                    ->numeric(),
-                TextEntry::make('resolution')
-                    ->placeholder('-'),
-                TextEntry::make('fps')
-                    ->numeric(),
-                TextEntry::make('recording_schedule')
                     ->placeholder('-'),
             ]);
     }

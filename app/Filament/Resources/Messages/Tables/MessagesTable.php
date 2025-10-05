@@ -6,7 +6,6 @@ use Filament\Actions\BulkActionGroup;
 use Filament\Actions\DeleteBulkAction;
 use Filament\Actions\EditAction;
 use Filament\Actions\ViewAction;
-use Filament\Tables\Actions\Action;
 use Filament\Tables\Columns\TextColumn;
 use Filament\Tables\Table;
 
@@ -17,14 +16,19 @@ class MessagesTable
         return $table
             ->columns([
                 TextColumn::make('fromUser.name')
-                    ->label('From')
                     ->searchable(),
                 TextColumn::make('toUser.name')
-                    ->label('To')
                     ->searchable(),
-                TextColumn::make('body')
-                    ->limit(40),
+                TextColumn::make('subject')
+                    ->searchable(),
+                TextColumn::make('type')
+                    ->searchable(),
+                TextColumn::make('priority')
+                    ->searchable(),
                 TextColumn::make('read_at')
+                    ->dateTime()
+                    ->sortable(),
+                TextColumn::make('archived_at')
                     ->dateTime()
                     ->sortable(),
                 TextColumn::make('created_at')
@@ -44,9 +48,6 @@ class MessagesTable
                 EditAction::make(),
             ])
             ->toolbarActions([
-                Action::make('Export')
-                    ->url(fn() => route('export.stats'))
-                    ->openUrlInNewTab(),
                 BulkActionGroup::make([
                     DeleteBulkAction::make(),
                 ]),

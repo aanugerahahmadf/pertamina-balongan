@@ -9,10 +9,8 @@
                 <div class="relative z-10">
                     <div class="flex items-center justify-between">
                         <div class="flex items-center gap-6">
-                            <img src="/images/logo-pertamina.png" alt="Pertamina" class="h-16 w-auto filter drop-shadow-xl floating">
                             <div>
                                 <h1 class="text-4xl font-bold mb-2 gradient-text-outline">Dashboard</h1>
-                                <p class="text-xl text-red-100 font-medium">PT KILANG PERTAMINA INTERNASIONAL - REFINERY UNIT VI BALONGAN</p>
                                 <div class="flex items-center gap-4 mt-4">
                                     <div class="flex items-center gap-2 px-4 py-2 rounded-full bg-white/20 backdrop-blur-sm">
                                         <i class="bx bx-user text-lg"></i>
@@ -168,7 +166,7 @@
             </div>
 
             <!-- Enhanced Export Actions -->
-            <>
+            <div>
                 <div class="grid gap-4 md:grid-cols-3 lg:grid-cols-6 mb-8">
                     <div class="flex items-center gap-4 p-5 bg-gradient-to-r from-green-500 to-green-600 rounded-2xl text-white card-3d fade-in hover:shadow-2xl transition-all duration-300 cursor-pointer group" onclick="exportStats()">
                         <div class="flex items-center justify-center w-12 h-12 bg-white/20 rounded-xl group-hover:scale-110 transition-transform">
@@ -244,7 +242,7 @@
                             <span class="font-medium text-gray-900 dark:text-white">View Maps</span>
                             <i class="bx bxs-right-arrow-alt ml-auto text-blue-400 group-hover:translate-x-1 transition-transform"></i>
                         </a>
-                        <a href="/location" class="flex items-center gap-4 p-4 rounded-xl bg-gradient-to-r from-green-500/10 to-green-600/20 hover:from-green-500/20 hover:to-green-600/30 border border-green-500/30 hover:border-green-500/50 transition-all duration-300 group">
+                        <a href="{{ route('locations') }}" class="flex items-center gap-4 p-4 rounded-xl bg-gradient-to-r from-green-500/10 to-green-600/20 hover:from-green-500/20 hover:to-green-600/30 border border-green-500/30 hover:border-green-500/50 transition-all duration-300 group">
                             <div class="flex items-center justify-center w-10 h-10 bg-green-500/20 rounded-lg group-hover:bg-green-500/30 transition-colors">
                                 <i class="bx bxs-location-plus text-green-500 text-xl group-hover:scale-110 transition-transform"></i>
                             </div>
@@ -332,9 +330,8 @@
                             </div>
                         </div>
                     </div>
+                </div>
             </div>
-        </div>
-
         </div>
     </div>
 

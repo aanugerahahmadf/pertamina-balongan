@@ -15,18 +15,19 @@ class SuperAdminSeeder extends Seeder
     public function run(): void
     {
         // Create super admin user
-        $user = User::create([
-            'name' => 'Super Admin',
+        $user = User::firstOrCreate([
             'email' => 'admin@pertamina.com',
+        ], [
+            'name' => 'Super Admin',
             'password' => bcrypt('password'),
         ]);
 
-        // Assign admin role
-        $adminRole = Role::where('name', 'admin')->first();
-        if ($adminRole) {
-            $user->assignRole($adminRole);
+        // Assign Super Admin role
+        $superAdminRole = Role::where('name', 'Super Admin')->first();
+        if ($superAdminRole) {
+            $user->assignRole($superAdminRole);
         }
 
-        $this->command->info('Super admin user created with email: admin@example.com and password: password');
+        $this->command->info('Super admin user created with email: admin@pertamina.com and password: password');
     }
 }

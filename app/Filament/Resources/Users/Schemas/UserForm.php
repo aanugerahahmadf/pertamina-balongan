@@ -19,15 +19,6 @@ class UserForm
                     ->label('Email address')
                     ->email()
                     ->required(),
-                DateTimePicker::make('email_verified_at'),
-                TextInput::make('password')
-                    ->password()
-                    ->required(),
-                Textarea::make('two_factor_secret')
-                    ->columnSpanFull(),
-                Textarea::make('two_factor_recovery_codes')
-                    ->columnSpanFull(),
-                DateTimePicker::make('two_factor_confirmed_at'),
                 TextInput::make('status')
                     ->required()
                     ->default('offline'),
@@ -37,6 +28,15 @@ class UserForm
                 TextInput::make('position'),
                 TextInput::make('avatar'),
                 DateTimePicker::make('last_seen_at'),
+                DateTimePicker::make('email_verified_at'),
+                TextInput::make('password')
+                    ->password()
+                    ->required(),
+                Textarea::make('two_factor_secret')
+                    ->columnSpanFull(),
+                Textarea::make('two_factor_recovery_codes')
+                    ->columnSpanFull(),
+                DateTimePicker::make('two_factor_confirmed_at'),
             ]);
     }
 }

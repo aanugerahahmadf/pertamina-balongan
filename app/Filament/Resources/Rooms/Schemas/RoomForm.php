@@ -18,17 +18,17 @@ class RoomForm
                     ->required(),
                 TextInput::make('name')
                     ->required(),
-                TextInput::make('latitude')
-                    ->numeric(),
-                TextInput::make('longitude')
-                    ->numeric(),
-                TextInput::make('marker_icon_path'),
                 Textarea::make('description')
                     ->columnSpanFull(),
                 TextInput::make('floor')
                     ->numeric(),
                 TextInput::make('capacity')
                     ->numeric(),
+                TextInput::make('latitude')
+                    ->numeric(),
+                TextInput::make('longitude')
+                    ->numeric(),
+                TextInput::make('marker_icon_path'),
             ]);
     }
 }

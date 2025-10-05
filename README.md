@@ -58,7 +58,7 @@ A comprehensive backend system for CCTV monitoring with SUPER ADMIN PANEL using 
 
 ## Installation
 
-### Requirements
+### System Requirements
 - PHP 8.2+
 - Composer
 - Node.js & NPM

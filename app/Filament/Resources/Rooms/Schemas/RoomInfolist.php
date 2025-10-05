@@ -14,6 +14,15 @@ class RoomInfolist
                 TextEntry::make('building.name')
                     ->label('Building'),
                 TextEntry::make('name'),
+                TextEntry::make('description')
+                    ->placeholder('-')
+                    ->columnSpanFull(),
+                TextEntry::make('floor')
+                    ->numeric()
+                    ->placeholder('-'),
+                TextEntry::make('capacity')
+                    ->numeric()
+                    ->placeholder('-'),
                 TextEntry::make('latitude')
                     ->numeric()
                     ->placeholder('-'),
@@ -27,15 +36,6 @@ class RoomInfolist
                     ->placeholder('-'),
                 TextEntry::make('updated_at')
                     ->dateTime()
-                    ->placeholder('-'),
-                TextEntry::make('description')
-                    ->placeholder('-')
-                    ->columnSpanFull(),
-                TextEntry::make('floor')
-                    ->numeric()
-                    ->placeholder('-'),
-                TextEntry::make('capacity')
-                    ->numeric()
                     ->placeholder('-'),
             ]);
     }

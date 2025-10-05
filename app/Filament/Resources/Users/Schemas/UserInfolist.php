@@ -14,13 +14,19 @@ class UserInfolist
                 TextEntry::make('name'),
                 TextEntry::make('email')
                     ->label('Email address'),
+                TextEntry::make('status'),
+                TextEntry::make('phone')
+                    ->placeholder('-'),
+                TextEntry::make('department')
+                    ->placeholder('-'),
+                TextEntry::make('position')
+                    ->placeholder('-'),
+                TextEntry::make('avatar')
+                    ->placeholder('-'),
+                TextEntry::make('last_seen_at')
+                    ->dateTime()
+                    ->placeholder('-'),
                 TextEntry::make('email_verified_at')
-                    ->dateTime()
-                    ->placeholder('-'),
-                TextEntry::make('created_at')
-                    ->dateTime()
-                    ->placeholder('-'),
-                TextEntry::make('updated_at')
                     ->dateTime()
                     ->placeholder('-'),
                 TextEntry::make('two_factor_secret')
@@ -32,16 +38,10 @@ class UserInfolist
                 TextEntry::make('two_factor_confirmed_at')
                     ->dateTime()
                     ->placeholder('-'),
-                TextEntry::make('status'),
-                TextEntry::make('phone')
+                TextEntry::make('created_at')
+                    ->dateTime()
                     ->placeholder('-'),
-                TextEntry::make('department')
-                    ->placeholder('-'),
-                TextEntry::make('position')
-                    ->placeholder('-'),
-                TextEntry::make('avatar')
-                    ->placeholder('-'),
-                TextEntry::make('last_seen_at')
+                TextEntry::make('updated_at')
                     ->dateTime()
                     ->placeholder('-'),
             ]);

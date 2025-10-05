@@ -65,9 +65,8 @@
                 <div class="absolute inset-0 bg-black/20"></div>
                 <div class="relative z-10 text-center">
                     <h1 class="text-4xl font-bold mb-2 gradient-text-outline floating">Contact</h1>
-                    <p class="text-xl text-red-100 font-medium">PT KILANG PERTAMINA INTERNASIONAL - REFINERY UNIT VI BALONGAN</p>
-                </div>
             </div>
+        </div>
             
             <!-- Contact Cards Grid -->
             <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">

@@ -15,12 +15,17 @@ use Filament\Resources\Resource;
 use Filament\Schemas\Schema;
 use Filament\Support\Icons\Heroicon;
 use Filament\Tables\Table;
+use UnitEnum;
 
 class MessageResource extends Resource
 {
     protected static ?string $model = Message::class;
 
-    protected static string|BackedEnum|null $navigationIcon = Heroicon::SolidChatBubbleLeftRight;
+    protected static string|BackedEnum|null $navigationIcon = 'bxs-message-detail';
+
+    protected static string|UnitEnum|null $navigationGroup = 'Communication';
+
+    protected static ?string $navigationLabel = 'Messages';
 
     public static function form(Schema $schema): Schema
     {
@@ -52,10 +57,5 @@ class MessageResource extends Resource
             'view' => ViewMessage::route('/{record}'),
             'edit' => EditMessage::route('/{record}/edit'),
         ];
-    }
-
-    public static function getNavigationGroup(): ?string
-    {
-        return 'Communication';
     }
 }

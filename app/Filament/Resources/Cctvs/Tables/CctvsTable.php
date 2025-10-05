@@ -6,7 +6,6 @@ use Filament\Actions\BulkActionGroup;
 use Filament\Actions\DeleteBulkAction;
 use Filament\Actions\EditAction;
 use Filament\Actions\ViewAction;
-use Filament\Tables\Actions\Action;
 use Filament\Tables\Columns\TextColumn;
 use Filament\Tables\Table;
 
@@ -17,27 +16,41 @@ class CctvsTable
         return $table
             ->columns([
                 TextColumn::make('building.name')
-                    ->label('Building')
                     ->searchable(),
                 TextColumn::make('room.name')
-                    ->label('Room')
                     ->searchable(),
                 TextColumn::make('name')
                     ->searchable(),
+                TextColumn::make('model')
+                    ->searchable(),
+                TextColumn::make('serial_number')
+                    ->searchable(),
+                TextColumn::make('firmware_version')
+                    ->searchable(),
+                TextColumn::make('stream_username')
+                    ->searchable(),
                 TextColumn::make('ip_rtsp')
-                    ->label('RTSP')
+                    ->searchable(),
+                TextColumn::make('port')
+                    ->numeric()
+                    ->sortable(),
+                TextColumn::make('resolution')
+                    ->searchable(),
+                TextColumn::make('fps')
+                    ->numeric()
+                    ->sortable(),
+                TextColumn::make('recording_schedule')
                     ->searchable(),
                 TextColumn::make('status')
-                    ->badge()
-                    ->colors([
-                        'success' => 'online',
-                        'danger' => 'offline',
-                        'warning' => 'maintenance',
-                    ]),
+                    ->badge(),
+                TextColumn::make('latitude')
+                    ->numeric()
+                    ->sortable(),
+                TextColumn::make('longitude')
+                    ->numeric()
+                    ->sortable(),
                 TextColumn::make('hls_path')
-                    ->label('HLS')
-                    ->formatStateUsing(fn ($state) => $state ? 'Open' : '-')
-                    ->url(fn ($record) => $record->hls_path ?: null, true),
+                    ->searchable(),
                 TextColumn::make('last_seen_at')
                     ->dateTime()
                     ->sortable(),
@@ -58,9 +71,6 @@ class CctvsTable
                 EditAction::make(),
             ])
             ->toolbarActions([
-                Action::make('Export')
-                    ->url(fn() => route('export.cctvs'))
-                    ->openUrlInNewTab(),
                 BulkActionGroup::make([
                     DeleteBulkAction::make(),
                 ]),

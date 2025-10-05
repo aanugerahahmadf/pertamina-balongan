@@ -15,12 +15,17 @@ use Filament\Resources\Resource;
 use Filament\Schemas\Schema;
 use Filament\Support\Icons\Heroicon;
 use Filament\Tables\Table;
+use UnitEnum;
 
 class UserResource extends Resource
 {
     protected static ?string $model = User::class;
 
-    protected static string|BackedEnum|null $navigationIcon = Heroicon::SolidUserGroup;
+    protected static string|BackedEnum|null $navigationIcon = 'bxs-user-detail';
+
+    protected static string|UnitEnum|null $navigationGroup = 'Administration';
+
+    protected static ?string $navigationLabel = 'User Interface';
 
     public static function form(Schema $schema): Schema
     {
@@ -52,10 +57,5 @@ class UserResource extends Resource
             'view' => ViewUser::route('/{record}'),
             'edit' => EditUser::route('/{record}/edit'),
         ];
-    }
-
-    public static function getNavigationGroup(): ?string
-    {
-        return 'Administration';
     }
 }

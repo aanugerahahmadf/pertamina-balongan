@@ -23,7 +23,6 @@ class MessageForm
                 Textarea::make('body')
                     ->required()
                     ->columnSpanFull(),
-                DateTimePicker::make('read_at'),
                 TextInput::make('subject'),
                 TextInput::make('type')
                     ->required()
@@ -31,6 +30,7 @@ class MessageForm
                 TextInput::make('priority')
                     ->required()
                     ->default('medium'),
+                DateTimePicker::make('read_at'),
                 DateTimePicker::make('archived_at'),
             ]);
     }

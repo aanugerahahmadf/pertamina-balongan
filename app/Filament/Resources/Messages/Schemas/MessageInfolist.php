@@ -17,20 +17,20 @@ class MessageInfolist
                     ->label('To user'),
                 TextEntry::make('body')
                     ->columnSpanFull(),
+                TextEntry::make('subject')
+                    ->placeholder('-'),
+                TextEntry::make('type'),
+                TextEntry::make('priority'),
                 TextEntry::make('read_at')
+                    ->dateTime()
+                    ->placeholder('-'),
+                TextEntry::make('archived_at')
                     ->dateTime()
                     ->placeholder('-'),
                 TextEntry::make('created_at')
                     ->dateTime()
                     ->placeholder('-'),
                 TextEntry::make('updated_at')
-                    ->dateTime()
-                    ->placeholder('-'),
-                TextEntry::make('subject')
-                    ->placeholder('-'),
-                TextEntry::make('type'),
-                TextEntry::make('priority'),
-                TextEntry::make('archived_at')
                     ->dateTime()
                     ->placeholder('-'),
             ]);
