@@ -361,119 +361,119 @@
     </head>
     <body>
         <div>
-            <header class="header">
-                <div class="container nav">
-                    <a href="/" style="display:inline-flex;align-items:center;gap:12px;" class="floating">
-                        <img src="/images/pertamina-font-putih.png" alt="Pertamina" style="height:25px;filter: drop-shadow(0 1px 0 rgba(0,0,0,.25));" class="icon-3d">
-                    </a>
-                    <nav class="nav-center">
-                        <a href="#" id="open-home" data-overlay="home" class="glow">Home</a>
-                        <a href="#" id="open-features" data-overlay="features" class="glow">Features</a>
-                        <a href="#" id="open-about" data-overlay="about" class="glow">About Us</a>
-                    </nav>
-                    <nav class="nav-auth">
-                        <a href="/login" class="btn btn-outline glow">
+        <header class="header">
+            <div class="container nav">
+                <a href="/" style="display:inline-flex;align-items:center;gap:12px;" class="floating">
+                    <img src="/images/pertamina-font-putih.png" alt="Pertamina" style="height:25px;filter: drop-shadow(0 1px 0 rgba(0,0,0,.25));" class="icon-3d">
+                </a>
+                <nav class="nav-center">
+                    <a href="#" id="open-home" data-overlay="home" class="glow">Home</a>
+                    <a href="#" id="open-features" data-overlay="features" class="glow">Features</a>
+                    <a href="#" id="open-about" data-overlay="about" class="glow">About Us</a>
+                </nav>
+                <nav class="nav-auth">
+                    <a href="/login" class="btn btn-outline glow">
                             <i class="bx bxs-log-in mr-2 icon-3d"></i> Login
-                        </a>
-                        <a href="/register" class="btn btn-primary glow">
+                    </a>
+                    <a href="/register" class="btn btn-primary glow">
                             <i class="bx bxs-user-plus mr-2 icon-3d"></i> Register
-                        </a>
-                    </nav>
-                </div>
-            </header>
+                    </a>
+                </nav>
+            </div>
+        </header>
 
-             <section id="home" class="hero">
-                <div class="hero-inner container">
-                    <div>
-                        <div class="kicker">SELAMAT DATANG</div>
-                        <h1 class="headline gradient-text floating" style="color:inherit; text-decoration:none;">CCTV MONITORING SYSTEM</h1>
-                        <div class="sub">PT KILANG PERTAMINA INTERNASIONAL REFINERY UNIT VI BALONGAN</div>
-                        <div class="cta">
+         <section id="home" class="hero">
+            <div class="hero-inner container">
+                <div>
+                    <div class="kicker">SELAMAT DATANG</div>
+                    <h1 class="headline gradient-text floating" style="color:inherit; text-decoration:none;">CCTV MONITORING SYSTEM</h1>
+                    <div class="sub">PT KILANG PERTAMINA INTERNASIONAL REFINERY UNIT VI BALONGAN</div>
+                    <div class="cta">
                             <a href="/dashboard" class="inline-flex items-center gap-3 px-8 py-4 rounded-xl bg-gradient-to-r from-blue-600 to-purple-600 hover:from-blue-700 hover:to-purple-700 text-white font-bold text-lg shadow-2xl hover:shadow-blue-500/25 transform hover:scale-105 transition-all duration-300 cursor-pointer border-2 border-blue-400/50 hover:border-blue-300 glow pulse">
                                 <i class="bx bxs-grid-alt text-xl"></i> Access Dashboard
-                            </a>
+                        </a>
                         </div>
-                    </div>
                 </div>
-            </section>
+            </div>
+        </section>
 
-            <section id="features" class="section" style="background:var(--card)">
-                <div class="container">
-                    <div class="grid grid-3">
+        <section id="features" class="section" style="background:var(--card)">
+            <div class="container">
+                <div class="grid grid-3">
                         <a href="/dashboard" class="card card-3d glow bg-gradient-to-br from-blue-500/10 to-blue-600/20 hover:from-blue-500/20 hover:to-blue-600/30 border-2 border-blue-500/30 hover:border-blue-500/50 shadow-lg hover:shadow-blue-500/25 transform hover:scale-105 transition-all duration-300 cursor-pointer">
                             <div style="display: flex; align-items: center; justify-content: center; width: 48px; height: 48px; background: rgba(59, 130, 246, 0.2); border-radius: 12px; margin-bottom: 16px;" class="pulse">
                                 <i class="bx bxs-home-alt" style="color: #3B82F6; font-size: 24px;"></i>
-                            </div>
+                        </div>
                             <h4 class="text-blue-100">RTSP → HLS Otomatis</h4>
                             <p class="muted text-blue-200">FFmpeg mengonversi RTSP ke HLS, diputar langsung di browser.</p>
                         </a>
                         <a href="/maps" class="card card-3d glow bg-gradient-to-br from-green-500/10 to-green-600/20 hover:from-green-500/20 hover:to-green-600/30 border-2 border-green-500/30 hover:border-green-500/50 shadow-lg hover:shadow-green-500/25 transform hover:scale-105 transition-all duration-300 cursor-pointer">
                             <div style="display: flex; align-items: center; justify-content: center; width: 48px; height: 48px; background: rgba(16, 185, 129, 0.2); border-radius: 12px; margin-bottom: 16px;" class="pulse">
                                 <i class="bx bxs-map" style="color: #10B981; font-size: 24px;"></i>
-                            </div>
+                        </div>
                             <h4 class="text-green-100">Peta Interaktif</h4>
                             <p class="muted text-green-200">Leaflet + OSM/Satellite, filter status, cari gedung, buka live dari marker.</p>
                         </a>
                         <a href="/notifications" class="card card-3d glow bg-gradient-to-br from-purple-500/10 to-purple-600/20 hover:from-purple-500/20 hover:to-purple-600/30 border-2 border-purple-500/30 hover:border-purple-500/50 shadow-lg hover:shadow-purple-500/25 transform hover:scale-105 transition-all duration-300 cursor-pointer">
                             <div style="display: flex; align-items: center; justify-content: center; width: 48px; height: 48px; background: rgba(139, 92, 246, 0.2); border-radius: 12px; margin-bottom: 16px;" class="pulse">
                                 <i class="bx bxs-bell" style="color: #8B5CF6; font-size: 24px;"></i>
-                            </div>
+                        </div>
                             <h4 class="text-purple-100">Notifikasi & Pesan</h4>
                             <p class="muted text-purple-200">Login & pesan realtime sederhana Admin ↔ User untuk koordinasi cepat.</p>
-                        </a>
-                    </div>
+                    </a>
+                </div>
 
-                    <div class="section" style="padding-top:28px;">
-                        @php($buildings = \App\Models\Building::count())
-                        @php($rooms = \App\Models\Room::count())
-                        @php($cctvs = \App\Models\Cctv::count())
-                        @php($contacts = \App\Models\Contact::count())
-                        <div class="stats">
+                <div class="section" style="padding-top:28px;">
+                    @php($buildings = \App\Models\Building::count())
+                    @php($rooms = \App\Models\Room::count())
+                    @php($cctvs = \App\Models\Cctv::count())
+                    @php($contacts = \App\Models\Contact::count())
+                    <div class="stats">
                             <a href="/location" class="stat card-3d glow bg-gradient-to-br from-blue-500/10 to-blue-600/20 hover:from-blue-500/20 hover:to-blue-600/30 border-2 border-blue-500/30 hover:border-blue-500/50 shadow-lg hover:shadow-blue-500/25 transform hover:scale-105 transition-all duration-300 cursor-pointer">
                                 <div style="display: flex; align-items: center; justify-content: center; width: 48px; height: 48px; background: rgba(59, 130, 246, 0.2); border-radius: 12px; margin: 0 auto 12px;" class="pulse">
                                     <i class="bx bxs-building" style="color: #3B82F6; font-size: 24px;"></i>
-                                </div>
+                            </div>
                                 <div class="muted text-blue-200">BUILDINGS</div>
                                 <div class="num text-blue-100" data-count="{{ $buildings }}">0</div>
                             </a>
                             <a href="/location" class="stat card-3d glow bg-gradient-to-br from-green-500/10 to-green-600/20 hover:from-green-500/20 hover:to-green-600/30 border-2 border-green-500/30 hover:border-green-500/50 shadow-lg hover:shadow-green-500/25 transform hover:scale-105 transition-all duration-300 cursor-pointer">
                                 <div style="display: flex; align-items: center; justify-content: center; width: 48px; height: 48px; background: rgba(16, 185, 129, 0.2); border-radius: 12px; margin: 0 auto 12px;" class="pulse">
                                     <i class="bx bxs-door-open" style="color: #10B981; font-size: 24px;"></i>
-                                </div>
+                            </div>
                                 <div class="muted text-green-200">ROOMS</div>
                                 <div class="num text-green-100" data-count="{{ $rooms }}">0</div>
                             </a>
                             <a href="/location" class="stat card-3d glow bg-gradient-to-br from-red-500/10 to-red-600/20 hover:from-red-500/20 hover:to-red-600/30 border-2 border-red-500/30 hover:border-red-500/50 shadow-lg hover:shadow-red-500/25 transform hover:scale-105 transition-all duration-300 cursor-pointer">
                                 <div style="display: flex; align-items: center; justify-content: center; width: 48px; height: 48px; background: rgba(239, 68, 68, 0.2); border-radius: 12px; margin: 0 auto 12px;" class="pulse">
                                     <i class="bx bxs-video" style="color: #EF4444; font-size: 24px;"></i>
-                                </div>
+                            </div>
                                 <div class="muted text-red-200">CCTVS</div>
                                 <div class="num text-red-100" data-count="{{ $cctvs }}">0</div>
                             </a>
                             <a href="/contact" class="stat card-3d glow bg-gradient-to-br from-yellow-500/10 to-yellow-600/20 hover:from-yellow-500/20 hover:to-yellow-600/30 border-2 border-yellow-500/30 hover:border-yellow-500/50 shadow-lg hover:shadow-yellow-500/25 transform hover:scale-105 transition-all duration-300 cursor-pointer">
                                 <div style="display: flex; align-items: center; justify-content: center; width: 48px; height: 48px; background: rgba(245, 158, 11, 0.2); border-radius: 12px; margin: 0 auto 12px;" class="pulse">
                                     <i class="bx bxs-user-circle" style="color: #F59E0B; font-size: 24px;"></i>
-                                </div>
+                            </div>
                                 <div class="muted text-yellow-200">CONTACTS</div>
                                 <div class="num text-yellow-100" data-count="{{ $contacts }}">0</div>
-                            </a>
+                        </a>
                         </div>
-                    </div>
                 </div>
-            </section>
+            </div>
+        </section>
 
-            <section id="about" class="section" style="background:var(--bg)">
-                <div class="container about">
-                    <div>
-                        <h3 style="margin:0 0 10px; font-weight:700;">Tentang Sistem</h3>
-                        <p class="muted">Platform pemantauan CCTV untuk KILANG PERTAMINA INTERNASIONAL REFINERY UNIT VI BALONGAN dengan branding korporat, kontrol akses berbasis peran, ekspor data, dan UI modern.</p>
-                        <ul style="margin:16px 0 0; padding-left:18px; line-height:1.8;">
-                            <li>Streaming HLS otomatis (FFmpeg)</li>
-                            <li>Peta Leaflet (OSM + Satellite)</li>
-                            <li>Notifikasi & pesan realtime</li>
-                            <li>Ekspor data ke XLSX</li>
-                        </ul>
-                        <div style="margin-top: 20px;">
+        <section id="about" class="section" style="background:var(--bg)">
+            <div class="container about">
+                <div>
+                    <h3 style="margin:0 0 10px; font-weight:700;">Tentang Sistem</h3>
+                    <p class="muted">Platform pemantauan CCTV untuk KILANG PERTAMINA INTERNASIONAL REFINERY UNIT VI BALONGAN dengan branding korporat, kontrol akses berbasis peran, ekspor data, dan UI modern.</p>
+                    <ul style="margin:16px 0 0; padding-left:18px; line-height:1.8;">
+                        <li>Streaming HLS otomatis (FFmpeg)</li>
+                        <li>Peta Leaflet (OSM + Satellite)</li>
+                        <li>Notifikasi & pesan realtime</li>
+                        <li>Ekspor data ke XLSX</li>
+                    </ul>
+                    <div style="margin-top: 20px;">
                             @auth
                             <a href="/dashboard" class="inline-flex items-center gap-2 px-6 py-3 rounded-lg bg-gradient-to-r from-blue-600 to-purple-600 hover:from-blue-700 hover:to-purple-700 text-white font-bold shadow-lg hover:shadow-blue-500/25 transform hover:scale-105 transition-all duration-300 cursor-pointer border-2 border-blue-400/50 hover:border-blue-300 glow mr-3">
                                     <i class="bx bxs-grid-alt text-lg"></i> Akses Dashboard
@@ -487,16 +487,16 @@
                                 </a>
                             @endauth
                         </div>
-                    </div>
-                    <a href="/maps" class="img-box" style="display:block;">
-                        <img src="/images/kilang1.jpg" alt="Refinery Unit VI Balongan">
-                    </a>
-            </div>
-            </section>
+                </div>
+                <a href="/maps" class="img-box" style="display:block;">
+                    <img src="/images/kilang1.jpg" alt="Refinery Unit VI Balongan">
+                </a>
+        </div>
+        </section>
 
-            <footer class="site-footer">
-                &copy; 2025 Kilang Pertamina Internasional Refinery Unit VI Balongan
-            </footer>
+        <footer class="site-footer">
+            &copy; 2025 Kilang Pertamina Internasional Refinery Unit VI Balongan
+        </footer>
 
             <!-- Real-time Status Indicator -->
             <div id="status-indicator" style="position: fixed; top: 20px; right: 20px; z-index: 1000; background: rgba(0,0,0,0.8); color: white; padding: 8px 12px; border-radius: 8px; font-size: 12px; display: none;">
@@ -504,72 +504,72 @@
                 <span id="status-text">Connected</span>
             </div>
 
-            <div id="overlay-features" class="overlay-3d" aria-hidden="true">
-                <div class="overlay-card">
-                    <button class="overlay-close" data-close>&times;</button>
-                    <h3 style="margin:0 0 20px; font-weight:800; letter-spacing:.02em; text-align:center;">CCTV Monitoring System</h3>
+        <div id="overlay-features" class="overlay-3d" aria-hidden="true">
+            <div class="overlay-card">
+                <button class="overlay-close" data-close>&times;</button>
+                <h3 style="margin:0 0 20px; font-weight:800; letter-spacing:.02em; text-align:center;">CCTV Monitoring System</h3>
 
-                    <div class="features-grid" style="display:grid; grid-template-columns: 1fr 1fr; gap:30px; align-items:center; margin-bottom:30px;">
-                        <div>
-                            <div class="kilang-image" style="background:url('/images/kilang1.jpg') center/cover; height:350px; border-radius:16px; box-shadow:0 8px 32px rgba(0,0,0,0.3);"></div>
-                        </div>
-                        <div>
-                            <h4 style="margin:0 0 15px; font-weight:700; color:var(--accent);">Fitur Utama</h4>
-                            <div class="features-list" style="display:grid; gap:12px;">
-                                <div class="feature-item" style="display:flex; align-items:center; gap:12px;">
-                                    <div style="width:8px; height:8px; background:var(--accent); border-radius:50%;"></div>
-                                    <span class="muted">Live Streaming CCTV Real-time</span>
-                                </div>
-                                <div class="feature-item" style="display:flex; align-items:center; gap:12px;">
-                                    <div style="width:8px; height:8px; background:var(--accent); border-radius:50%;"></div>
-                                    <span class="muted">Interactive Maps dengan Leaflet</span>
-                                </div>
-                                <div class="feature-item" style="display:flex; align-items:center; gap:12px;">
-                                    <div style="width:8px; height:8px; background:var(--accent); border-radius:50%;"></div>
-                                    <span class="muted">Status Monitoring Online/Offline</span>
-                                </div>
-                                <div class="feature-item" style="display:flex; align-items:center; gap:12px;">
-                                    <div style="width:8px; height:8px; background:var(--accent); border-radius:50%;"></div>
-                                    <span class="muted">Export Data Excel (.xlsx)</span>
-                                </div>
-                                <div class="feature-item" style="display:flex; align-items:center; gap:12px;">
-                                    <div style="width:8px; height:8px; background:var(--accent); border-radius:50%;"></div>
-                                    <span class="muted">Notifikasi Real-time</span>
-                        </div>
-                                <div class="feature-item" style="display:flex; align-items:center; gap:12px;">
-                                    <div style="width:8px; height:8px; background:var(--accent); border-radius:50%;"></div>
-                                    <span class="muted">Responsive Mobile Design</span>
-                        </div>
-                        </div>
-                        </div>
+                <div class="features-grid" style="display:grid; grid-template-columns: 1fr 1fr; gap:30px; align-items:center; margin-bottom:30px;">
+                    <div>
+                        <div class="kilang-image" style="background:url('/images/kilang1.jpg') center/cover; height:350px; border-radius:16px; box-shadow:0 8px 32px rgba(0,0,0,0.3);"></div>
                     </div>
-
-                    <div class="tech-section" style="background:linear-gradient(135deg, rgba(255,68,51,0.1), rgba(255,117,15,0.1)); padding:20px; border-radius:12px; margin-bottom:20px; border:1px solid rgba(255,68,51,0.2);">
-                        <h4 style="margin:0 0 10px; font-weight:700; color:var(--accent);">Teknologi Modern</h4>
-                        <p class="muted" style="margin:0; line-height:1.6;">
-                            Sistem CCTV Monitoring untuk <strong>KILANG PERTAMINA INTERNASIONAL REFINERY UNIT VI BALONGAN</strong>
-                            menggunakan teknologi terdepan dengan <strong>FFmpeg</strong> untuk streaming real-time. Dilengkapi dengan <strong>Leaflet.js</strong> untuk pemetaan interaktif
-                            dan <strong>Redis</strong> untuk notifikasi real-time.
-                        </p>
+                    <div>
+                        <h4 style="margin:0 0 15px; font-weight:700; color:var(--accent);">Fitur Utama</h4>
+                        <div class="features-list" style="display:grid; gap:12px;">
+                            <div class="feature-item" style="display:flex; align-items:center; gap:12px;">
+                                <div style="width:8px; height:8px; background:var(--accent); border-radius:50%;"></div>
+                                <span class="muted">Live Streaming CCTV Real-time</span>
+                            </div>
+                            <div class="feature-item" style="display:flex; align-items:center; gap:12px;">
+                                <div style="width:8px; height:8px; background:var(--accent); border-radius:50%;"></div>
+                                <span class="muted">Interactive Maps dengan Leaflet</span>
+                            </div>
+                            <div class="feature-item" style="display:flex; align-items:center; gap:12px;">
+                                <div style="width:8px; height:8px; background:var(--accent); border-radius:50%;"></div>
+                                <span class="muted">Status Monitoring Online/Offline</span>
+                            </div>
+                            <div class="feature-item" style="display:flex; align-items:center; gap:12px;">
+                                <div style="width:8px; height:8px; background:var(--accent); border-radius:50%;"></div>
+                                <span class="muted">Export Data Excel (.xlsx)</span>
+                            </div>
+                            <div class="feature-item" style="display:flex; align-items:center; gap:12px;">
+                                <div style="width:8px; height:8px; background:var(--accent); border-radius:50%;"></div>
+                                <span class="muted">Notifikasi Real-time</span>
                     </div>
-
-                    <div class="overlay-actions">
-                        <a class="btn-3d" href="/maps">Buka Maps</a>
-                        <a class="btn-ghost" href="#" data-close>Tutup</a>
+                            <div class="feature-item" style="display:flex; align-items:center; gap:12px;">
+                                <div style="width:8px; height:8px; background:var(--accent); border-radius:50%;"></div>
+                                <span class="muted">Responsive Mobile Design</span>
+                    </div>
+                    </div>
                     </div>
                 </div>
-            </div>
 
-            <div id="overlay-about" class="overlay-3d" aria-hidden="true">
+                <div class="tech-section" style="background:linear-gradient(135deg, rgba(255,68,51,0.1), rgba(255,117,15,0.1)); padding:20px; border-radius:12px; margin-bottom:20px; border:1px solid rgba(255,68,51,0.2);">
+                    <h4 style="margin:0 0 10px; font-weight:700; color:var(--accent);">Teknologi Modern</h4>
+                    <p class="muted" style="margin:0; line-height:1.6;">
+                        Sistem CCTV Monitoring untuk <strong>KILANG PERTAMINA INTERNASIONAL REFINERY UNIT VI BALONGAN</strong>
+                        menggunakan teknologi terdepan dengan <strong>FFmpeg</strong> untuk streaming real-time. Dilengkapi dengan <strong>Leaflet.js</strong> untuk pemetaan interaktif
+                        dan <strong>Redis</strong> untuk notifikasi real-time.
+                    </p>
+                </div>
+
+                <div class="overlay-actions">
+                    <a class="btn-3d" href="/maps">Buka Maps</a>
+                    <a class="btn-ghost" href="#" data-close>Tutup</a>
+                </div>
+            </div>
+        </div>
+
+        <div id="overlay-about" class="overlay-3d" aria-hidden="true">
                 <div class="overlay-card" style="width: min(650px, 92vw); padding: 20px;">
-                    <button class="overlay-close" data-close>&times;</button>
+                <button class="overlay-close" data-close>&times;</button>
                     <h3 style="margin:0 0 15px; font-weight:800; letter-spacing:.02em; text-align:center; font-size:18px;">About Us: PT Kilang Pertamina Internasional</h3>
 
                     <div class="about-grid" style="display:grid; grid-template-columns: 1fr; gap:15px; margin-bottom:15px;">
-                        <div>
+                    <div>
                             <div class="about-image" style="background:url('/images/about-us.png') center/cover; height:180px; border-radius:12px; box-shadow:0 6px 20px rgba(0,0,0,0.3);"></div>
-                        </div>
-                        <div>
+                    </div>
+                    <div>
                             <h4 style="margin:0 0 8px; font-weight:700; color:var(--accent); font-size:16px;">Tentang Perusahaan</h4>
                             <p class="muted" style="margin:0 0 8px; line-height:1.4; font-size:12px;">
                                 <strong>PT Kilang Pertamina Internasional</strong> adalah anak perusahaan holding strategis Pertamina yang bergerak di bidang
@@ -594,48 +594,48 @@
                         <div class="timeline" style="position:relative;">
                             <div class="timeline-item" style="margin-bottom:4px; padding-left:14px; position:relative;">
                                 <div class="timeline-dot" style="position:absolute; left:0; top:2px; width:5px; height:5px; background:var(--accent); border-radius:50%; transition: all 0.3s ease;"></div>
-                                <div class="timeline-content">
+                            <div class="timeline-content">
                                     <h5 style="margin:0 0 1px; font-weight:700; color:var(--fg); font-size:11px;">2017 - Pendirian</h5>
                                     <p class="muted" style="margin:0; line-height:1.2; font-size:10px;">
                                         PT Kilang Pertamina Internasional didirikan sebagai perusahaan holding strategis untuk mengelola
                                         investasi dan bisnis pengolahan minyak Pertamina.
-                                    </p>
-                                </div>
+                                </p>
                             </div>
+                        </div>
 
                             <div class="timeline-item" style="margin-bottom:4px; padding-left:14px; position:relative;">
                                 <div class="timeline-dot" style="position:absolute; left:0; top:2px; width:5px; height:5px; background:var(--accent); border-radius:50%; transition: all 0.3s ease;"></div>
-                                <div class="timeline-content">
+                            <div class="timeline-content">
                                     <h5 style="margin:0 0 1px; font-weight:700; color:var(--fg); font-size:11px;">2020 - Pengelolaan RU VI</h5>
                                     <p class="muted" style="margin:0; line-height:1.2; font-size:10px;">
                                         PT KPI dipercaya mengelola Refinery Unit VI Balongan dengan kapasitas pengolahan terbesar
                                         dan teknologi mutakhir untuk produksi bahan bakar berkualitas tinggi.
-                                    </p>
-                                </div>
+                                </p>
                             </div>
                         </div>
                     </div>
+                </div>
 
-                    <div class="overlay-actions">
-                        <a class="btn-3d" href="/dashboard">Buka Dashboard</a>
-                        <a class="btn-ghost" href="#" data-close>Tutup</a>
-                    </div>
+                <div class="overlay-actions">
+                    <a class="btn-3d" href="/dashboard">Buka Dashboard</a>
+                    <a class="btn-ghost" href="#" data-close>Tutup</a>
                 </div>
             </div>
+        </div>
 
-            <script>
+        <script>
                 // Simple counter animation
-                document.querySelectorAll('.num[data-count]').forEach(el => {
-                    const target = parseInt(el.getAttribute('data-count') || '0', 10);
-                    const duration = 900;
-                    const start = performance.now();
-                    function tick(ts){
-                        const p = Math.min(1, (ts - start)/duration);
-                        el.textContent = Math.floor(target * (0.2 + 0.8*p)).toLocaleString();
-                        if (p < 1) requestAnimationFrame(tick);
-                    }
-                    requestAnimationFrame(tick);
-                });
+            document.querySelectorAll('.num[data-count]').forEach(el => {
+                const target = parseInt(el.getAttribute('data-count') || '0', 10);
+                const duration = 900;
+                const start = performance.now();
+                function tick(ts){
+                    const p = Math.min(1, (ts - start)/duration);
+                    el.textContent = Math.floor(target * (0.2 + 0.8*p)).toLocaleString();
+                    if (p < 1) requestAnimationFrame(tick);
+                }
+                requestAnimationFrame(tick);
+            });
 
                 // Real-time status updates
                 @auth
@@ -657,32 +657,32 @@
                 }
                 @endauth
 
-                // overlay open/close handlers
-                const openers = document.querySelectorAll('[data-overlay]');
-                const overlays = {
-                    features: document.getElementById('overlay-features'),
-                    about: document.getElementById('overlay-about'),
-                };
-                openers.forEach(el => {
-                    el.addEventListener('click', (e) => {
-                        e.preventDefault();
-                        const key = el.getAttribute('data-overlay');
-                        const overlay = overlays[key];
-                        if (overlay) overlay.classList.add('active');
-                    });
+            // overlay open/close handlers
+            const openers = document.querySelectorAll('[data-overlay]');
+            const overlays = {
+                features: document.getElementById('overlay-features'),
+                about: document.getElementById('overlay-about'),
+            };
+            openers.forEach(el => {
+                el.addEventListener('click', (e) => {
+                    e.preventDefault();
+                    const key = el.getAttribute('data-overlay');
+                    const overlay = overlays[key];
+                    if (overlay) overlay.classList.add('active');
                 });
-                document.querySelectorAll('[data-close]').forEach(btn => {
-                    btn.addEventListener('click', (e) => {
-                        e.preventDefault();
-                        btn.closest('.overlay-3d')?.classList.remove('active');
-                    });
+            });
+            document.querySelectorAll('[data-close]').forEach(btn => {
+                btn.addEventListener('click', (e) => {
+                    e.preventDefault();
+                    btn.closest('.overlay-3d')?.classList.remove('active');
                 });
-                document.querySelectorAll('.overlay-3d').forEach(layer => {
-                    layer.addEventListener('click', (e) => {
-                        if (e.target === layer) layer.classList.remove('active');
-                    });
+            });
+            document.querySelectorAll('.overlay-3d').forEach(layer => {
+                layer.addEventListener('click', (e) => {
+                    if (e.target === layer) layer.classList.remove('active');
                 });
-            </script>
+            });
+        </script>
         </div>
     </body>
 </html>

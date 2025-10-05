@@ -17,8 +17,9 @@
         /* === MAIN CONTAINER === */
         .atcs-container {
             display: flex;
-            height: calc(100vh - 60px);
+            min-height: calc(100vh - 200px);
             flex-direction: column;
+            margin-top: 1rem;
         }
 
         /* === HEADER STYLES === */
@@ -30,6 +31,7 @@
             justify-content: space-between;
             align-items: center;
             border-bottom: 2px solid #2a5a9c;
+            border-radius: 8px;
         }
 
         .atcs-title {
@@ -59,6 +61,9 @@
             display: flex;
             flex: 1;
             overflow: hidden;
+            margin-top: 1rem;
+            border-radius: 8px;
+            background: white;
         }
 
         /* === SIDEBAR FILTERS === */
@@ -400,84 +405,48 @@
             setupFilters();
         });
 
-        // === DATA FETCHING ===
         /**
          * Fetch CCTV data from the server
-         * Retrieves buildings, rooms, and CCTV information
+         * Populates the CCTVs array and updates the UI
          */
         async function fetchCCTVData() {
             try {
-                // Fetch data from the map data endpoint
-                const response = await fetch('/map-data');
+                const response = await fetch('/api/cctvs');
                 const data = await response.json();
 
-                // Flatten CCTVs from buildings and rooms for easier handling
-                cctvs = [];
-                buildings = data.buildings;
+                // Store data globally
+                cctvs = data.cctvs || [];
+                buildings = data.buildings || [];
 
-                // Process building CCTVs
-                data.buildings.forEach(building => {
-                    // Add building CCTVs
-                    if (building.cctvs) {
-                        building.cctvs.forEach(cctv => {
-                            cctvs.push({
-                                ...cctv,
-                                building: building,
-                                room: null
-                            });
-                        });
-                    }
+                // Update UI
+                populateFilters();
+                updateCCTVList();
+                updateStatistics();
 
-                    // Add room CCTVs
-                    if (building.rooms) {
-                        building.rooms.forEach(room => {
-                            if (room.cctvs) {
-                                room.cctvs.forEach(cctv => {
-                                    cctvs.push({
-                                        ...cctv,
-                                        building: building,
-                                        room: room
-                                    });
-                                });
-                            }
-                        });
-                    }
-                });
-
-                // Populate building filter dropdown
-                populateBuildingFilter();
-
-                // If building ID is specified in URL, select it
+                // Apply URL filters if present
                 if (buildingId) {
                     document.getElementById('building-filter').value = buildingId;
-                    selectedBuilding = buildings.find(b => b.id == buildingId);
-                    populateRoomFilter();
-
-                    // If room ID is also specified, select it
-                    if (roomId) {
-                        document.getElementById('room-filter').value = roomId;
-                        selectedRoom = selectedBuilding.rooms.find(r => r.id == roomId);
-                    }
+                    filterCCTVs();
                 }
-
-                // Render CCTVs and update statistics
-                renderCCTVs();
-                updateStats();
             } catch (error) {
                 console.error('Error fetching CCTV data:', error);
-                document.getElementById('cctv-list').innerHTML = '<div class="no-cctvs">Error loading CCTVs</div>';
+                document.getElementById('cctv-list').innerHTML =
+                    '<div class="no-cctvs">Error loading CCTVs. Please try again later.</div>';
             }
         }
 
-        // === FILTER POPULATION ===
         /**
-         * Populate building filter dropdown
-         * Fills the building filter with available buildings
+         * Populate building and room filter dropdowns
          */
-        function populateBuildingFilter() {
+        function populateFilters() {
             const buildingFilter = document.getElementById('building-filter');
-            buildingFilter.innerHTML = '<option value="">All Buildings</option>';
+            const roomFilter = document.getElementById('room-filter');
 
+            // Clear existing options
+            buildingFilter.innerHTML = '<option value="">All Buildings</option>';
+            roomFilter.innerHTML = '<option value="">All Rooms</option>';
+
+            // Populate buildings
             buildings.forEach(building => {
                 const option = document.createElement('option');
                 option.value = building.id;
@@ -487,169 +456,119 @@
         }
 
         /**
-         * Populate room filter dropdown
-         * Fills the room filter with rooms from the selected building
-         */
-        function populateRoomFilter() {
-            const roomFilter = document.getElementById('room-filter');
-            roomFilter.innerHTML = '<option value="">All Rooms</option>';
-
-            if (selectedBuilding && selectedBuilding.rooms) {
-                selectedBuilding.rooms.forEach(room => {
-                    const option = document.createElement('option');
-                    option.value = room.id;
-                    option.textContent = room.name;
-                    roomFilter.appendChild(option);
-                });
-            }
-        }
-
-        // === FILTER SETUP ===
-        /**
-         * Set up filter event listeners
-         * Configures change handlers for all filter dropdowns
+         * Set up event listeners for filter controls
          */
         function setupFilters() {
-            // Building filter change handler
             document.getElementById('building-filter').addEventListener('change', function() {
-                const buildingId = this.value;
-                selectedBuilding = buildingId ? buildings.find(b => b.id == buildingId) : null;
-                selectedRoom = null;
-
-                // Populate room filter based on selected building
-                populateRoomFilter();
-
-                // Reset room filter
-                document.getElementById('room-filter').value = '';
-
-                // Render filtered CCTVs
-                renderCCTVs();
+                selectedBuilding = this.value;
+                filterCCTVs();
             });
 
-            // Room filter change handler
             document.getElementById('room-filter').addEventListener('change', function() {
-                const roomId = this.value;
-                selectedRoom = roomId && selectedBuilding ?
-                    selectedBuilding.rooms.find(r => r.id == roomId) : null;
-
-                // Render filtered CCTVs
-                renderCCTVs();
+                selectedRoom = this.value;
+                filterCCTVs();
             });
 
-            // Status filter change handler
-            document.getElementById('status-filter').addEventListener('change', function() {
-                // Render filtered CCTVs
-                renderCCTVs();
-            });
+            document.getElementById('status-filter').addEventListener('change', filterCCTVs);
         }
 
-        // === RENDERING FUNCTIONS ===
         /**
-         * Render CCTV cards based on current filters
-         * Displays CCTVs in a grid layout with one CCTV per card
+         * Filter CCTVs based on selected filters
          */
-        function renderCCTVs() {
-            const listContainer = document.getElementById('cctv-list');
+        function filterCCTVs() {
             const buildingFilter = document.getElementById('building-filter').value;
             const roomFilter = document.getElementById('room-filter').value;
             const statusFilter = document.getElementById('status-filter').value;
 
-            // Apply filters to CCTV data
             let filteredCCTVs = cctvs;
 
-            // Filter by building
+            // Apply building filter
             if (buildingFilter) {
-                filteredCCTVs = filteredCCTVs.filter(cctv => cctv.building.id == buildingFilter);
+                filteredCCTVs = filteredCCTVs.filter(cctv =>
+                    cctv.building_id == buildingFilter);
             }
 
-            // Filter by room
+            // Apply room filter
             if (roomFilter) {
-                filteredCCTVs = filteredCCTVs.filter(cctv => cctv.room && cctv.room.id == roomFilter);
+                filteredCCTVs = filteredCCTVs.filter(cctv =>
+                    cctv.room_id == roomFilter);
             }
 
-            // Filter by status
+            // Apply status filter
             if (statusFilter) {
-                filteredCCTVs = filteredCCTVs.filter(cctv => cctv.status === statusFilter);
+                filteredCCTVs = filteredCCTVs.filter(cctv =>
+                    cctv.status === statusFilter);
             }
 
-            // Handle empty results
-            if (filteredCCTVs.length === 0) {
-                listContainer.innerHTML = '<div class="no-cctvs">No CCTVs found matching the selected filters</div>';
+            // Update display
+            updateCCTVList(filteredCCTVs);
+            updateStatistics(filteredCCTVs);
+        }
+
+        /**
+         * Update the CCTV list display
+         * @param {Array} cctvList - Array of CCTVs to display (optional, uses all CCTVs if not provided)
+         */
+        function updateCCTVList(cctvList = null) {
+            const list = cctvList || cctvs;
+            const container = document.getElementById('cctv-list');
+
+            if (list.length === 0) {
+                container.innerHTML = '<div class="no-cctvs">No CCTVs found matching the current filters.</div>';
                 return;
             }
 
-            // Render CCTV cards in grid layout
-            listContainer.innerHTML = filteredCCTVs.map(cctv => `
+            container.innerHTML = list.map(cctv => `
                 <div class="cctv-card">
                     <div class="cctv-header">
-                        <div class="cctv-name">${cctv.name}</div>
-                        <div class="cctv-location">
-                            ${cctv.building.name}${cctv.room ? ' - ' + cctv.room.name : ''}
-                        </div>
+                        <div class="cctv-name">${cctv.name || 'Unnamed CCTV'}</div>
+                        <div class="cctv-location">${cctv.location || 'Unknown location'}</div>
                     </div>
                     <div class="cctv-body">
                         <div class="cctv-status-container">
-                            <span class="cctv-status status-${cctv.status}">${cctv.status}</span>
+                            <span class="cctv-status status-${cctv.status}">
+                                ${cctv.status.charAt(0).toUpperCase() + cctv.status.slice(1)}
+                            </span>
                         </div>
                         <div class="cctv-actions">
-                            <button class="btn-live" onclick="startLiveStream(${cctv.id})">Live Stream</button>
-                            <button class="btn-refresh" onclick="refreshCCTV(${cctv.id})">Refresh</button>
+                            <button class="btn-live" onclick="startStream(${cctv.id})">
+                                Live Stream
+                            </button>
+                            <button class="btn-refresh" onclick="refreshStream(${cctv.id})">
+                                Refresh
+                            </button>
                         </div>
                     </div>
                 </div>
             `).join('');
         }
 
-        // === STATISTICS FUNCTIONS ===
         /**
          * Update statistics display
-         * Shows counts of total, online, offline, and maintenance CCTVs
+         * @param {Array} cctvList - Array of CCTVs to calculate statistics for (optional, uses all CCTVs if not provided)
          */
-        function updateStats() {
-            const buildingFilter = document.getElementById('building-filter').value;
-            const roomFilter = document.getElementById('room-filter').value;
-            const statusFilter = document.getElementById('status-filter').value;
+        function updateStatistics(cctvList = null) {
+            const list = cctvList || cctvs;
 
-            // Apply filters to CCTV data for statistics
-            let filteredCCTVs = cctvs;
+            // Calculate counts
+            const totalCount = list.length;
+            const onlineCount = list.filter(c => c.status === 'online').length;
+            const offlineCount = list.filter(c => c.status === 'offline').length;
+            const maintCount = list.filter(c => c.status === 'maintenance').length;
 
-            // Filter by building
-            if (buildingFilter) {
-                filteredCCTVs = filteredCCTVs.filter(cctv => cctv.building.id == buildingFilter);
-            }
-
-            // Filter by room
-            if (roomFilter) {
-                filteredCCTVs = filteredCCTVs.filter(cctv => cctv.room && cctv.room.id == roomFilter);
-            }
-
-            // Filter by status
-            if (statusFilter) {
-                filteredCCTVs = filteredCCTVs.filter(cctv => cctv.status === statusFilter);
-            }
-
-            // Count statuses
-            let total = filteredCCTVs.length;
-            let online = filteredCCTVs.filter(c => c.status === 'online').length;
-            let offline = filteredCCTVs.filter(c => c.status === 'offline').length;
-            let maintenance = filteredCCTVs.filter(c => c.status === 'maintenance').length;
-
-            // Update statistics display
-            document.getElementById('total-count').textContent = total;
-            document.getElementById('online-count').textContent = online;
-            document.getElementById('offline-count').textContent = offline;
-            document.getElementById('maint-count').textContent = maintenance;
+            // Update UI
+            document.getElementById('total-count').textContent = totalCount;
+            document.getElementById('online-count').textContent = onlineCount;
+            document.getElementById('offline-count').textContent = offlineCount;
+            document.getElementById('maint-count').textContent = maintCount;
         }
 
-        // === LIVE STREAM FUNCTIONS ===
         /**
-         * Start live stream for a CCTV camera
-         * Opens a new window with the live stream interface
-         * @param {number} cctvId - The ID of the CCTV camera
+         * Start streaming for a CCTV
+         * @param {number} cctvId - ID of the CCTV to stream
          */
-        async function startLiveStream(cctvId) {
+        async function startStream(cctvId) {
             try {
-                // Send request to start the stream
                 const response = await fetch(`/stream/${cctvId}/start`, {
                     method: 'POST',
                     headers: {
@@ -661,227 +580,45 @@
                 const data = await response.json();
 
                 if (data.hls) {
-                    // Create a new window for the live stream with enhanced UI
-                    const streamWindow = window.open('', `cctv-stream-${cctvId}`, 'width=900,height=700,resizable=yes,scrollbars=yes');
-
-                    // Write the enhanced live stream interface
+                    // Open stream in new window/tab
+                    const streamWindow = window.open('', '_blank');
                     streamWindow.document.write(`
                         <!DOCTYPE html>
                         <html>
                         <head>
-                            <title>ATCS Live Stream - CCTV ${cctvId}</title>
+                            <title>CCTV Stream</title>
                             <style>
-                                body {
-                                    margin: 0;
-                                    padding: 0;
-                                    background: #000;
-                                    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-                                    overflow: hidden;
-                                }
-                                .video-container {
-                                    width: 100vw;
-                                    height: 100vh;
-                                    display: flex;
-                                    flex-direction: column;
-                                }
-                                .video-header {
-                                    background: #1a3c6c;
-                                    color: white;
-                                    padding: 12px 20px;
-                                    text-align: center;
-                                    font-weight: bold;
-                                    display: flex;
-                                    justify-content: space-between;
-                                    align-items: center;
-                                    box-shadow: 0 2px 10px rgba(0,0,0,0.3);
-                                }
-                                .header-title {
-                                    font-size: 18px;
-                                }
-                                .header-controls {
-                                    display: flex;
-                                    gap: 10px;
-                                }
-                                .control-btn {
-                                    background: #2a5a9c;
-                                    color: white;
-                                    border: none;
-                                    padding: 8px 15px;
-                                    border-radius: 4px;
-                                    cursor: pointer;
-                                    font-size: 14px;
-                                    font-weight: 500;
-                                    transition: background 0.2s;
-                                }
-                                .control-btn:hover {
-                                    background: #3a7ad9;
-                                }
-                                .close-btn {
-                                    background: #f44336;
-                                    color: white;
-                                    border: none;
-                                    padding: 8px 15px;
-                                    border-radius: 4px;
-                                    cursor: pointer;
-                                    font-size: 14px;
-                                    font-weight: 500;
-                                    transition: background 0.2s;
-                                }
-                                .close-btn:hover {
-                                    background: #d32f2f;
-                                }
-                                .video-content {
-                                    flex: 1;
-                                    display: flex;
-                                    justify-content: center;
-                                    align-items: center;
-                                    background: #000;
-                                }
-                                video {
-                                    max-width: 100%;
-                                    max-height: 100%;
-                                    object-fit: contain;
-                                }
-                                .loading {
-                                    color: white;
-                                    font-size: 18px;
-                                    text-align: center;
-                                }
-                                .error-message {
-                                    color: #ff6b6b;
-                                    text-align: center;
-                                    padding: 20px;
-                                    background: rgba(0,0,0,0.7);
-                                    border-radius: 8px;
-                                    max-width: 80%;
-                                }
+                                body { margin: 0; padding: 0; background: #000; }
+                                video { width: 100vw; height: 100vh; object-fit: contain; }
                             </style>
                         </head>
                         <body>
-                            <div class="video-container">
-                                <div class="video-header">
-                                    <div class="header-title">ATCS Live Stream - CCTV ${cctvId}</div>
-                                    <div class="header-controls">
-                                        <button class="control-btn" onclick="toggleFullscreen()">Fullscreen</button>
-                                        <button class="close-btn" onclick="window.close()">Close</button>
-                                    </div>
-                                </div>
-                                <div class="video-content">
-                                    <div class="loading" id="loading">Loading stream...</div>
-                                    <video id="live-stream" style="display: none;" controls autoplay muted>
-                                        <source src="${data.hls}" type="application/x-mpegURL">
-                                        Your browser does not support the video tag.
-                                    </video>
-                                    <div class="error-message" id="error-message" style="display: none;">
-                                        Error loading stream. Please try again.
-                                    </div>
-                                </div>
-                            </div>
-                            <script>
-                                const video = document.getElementById('live-stream');
-                                const loading = document.getElementById('loading');
-                                const errorMessage = document.getElementById('error-message');
-
-                                // Handle video loading
-                                video.addEventListener('loadeddata', function() {
-                                    loading.style.display = 'none';
-                                    video.style.display = 'block';
-                                    // Try to unmute and play
-                                    video.muted = false;
-                                    video.play().catch(function(error) {
-                                        console.log('Autoplay failed:', error);
-                                    });
-                                });
-
-                                // Handle video errors
-                                video.addEventListener('error', function(e) {
-                                    console.error('Video error:', e);
-                                    loading.style.display = 'none';
-                                    errorMessage.style.display = 'block';
-                                });
-
-                                // Handle network errors
-                                video.addEventListener('stalled', function(e) {
-                                    console.log('Video stalled:', e);
-                                });
-
-                                // Toggle fullscreen
-                                function toggleFullscreen() {
-                                    if (!document.fullscreenElement) {
-                                        document.documentElement.requestFullscreen().catch(err => {
-                                            console.log('Error attempting to enable fullscreen:', err);
-                                        });
-                                    } else {
-                                        if (document.exitFullscreen) {
-                                            document.exitFullscreen();
-                                        }
-                                    }
-                                }
-
-                                // Handle fullscreen changes
-                                document.addEventListener('fullscreenchange', function() {
-                                    if (document.fullscreenElement) {
-                                        document.body.style.background = '#000';
-                                    } else {
-                                        document.body.style.background = '';
-                                    }
-                                });
-                            </script>
+                            <video src="${data.hls}" controls autoplay></video>
                         </body>
                         </html>
                     `);
-                    streamWindow.document.close();
                 } else {
-                    alert('Failed to start live stream');
+                    alert('Failed to start stream. Please try again.');
                 }
             } catch (error) {
-                console.error('Error starting live stream:', error);
-                alert('Error starting live stream: ' + error.message);
+                console.error('Error starting stream:', error);
+                alert('Error starting stream. Please try again.');
             }
         }
 
-        // === REFRESH FUNCTIONS ===
         /**
-         * Refresh a CCTV camera status
-         * Simulates refreshing the camera connection
-         * @param {number} cctvId - The ID of the CCTV camera
+         * Refresh stream for a CCTV
+         * @param {number} cctvId - ID of the CCTV to refresh
          */
-        async function refreshCCTV(cctvId) {
+        async function refreshStream(cctvId) {
             try {
-                // Show refresh indicator
-                const refreshBtn = event.target;
-                const originalText = refreshBtn.textContent;
-                refreshBtn.textContent = 'Refreshing...';
-                refreshBtn.disabled = true;
-
-                // In a real implementation, this would refresh the CCTV status
-                // For now, we'll simulate a refresh with a delay
-                await new Promise(resolve => setTimeout(resolve, 1000));
-
-                // Reset button
-                refreshBtn.textContent = originalText;
-                refreshBtn.disabled = false;
-
-                // Show success message
-                alert('CCTV refreshed successfully');
+                // Just reload the data
+                await fetchCCTVData();
+                alert('CCTV data refreshed successfully.');
             } catch (error) {
-                console.error('Error refreshing CCTV:', error);
-                alert('Error refreshing CCTV: ' + error.message);
-
-                // Reset button on error
-                const refreshBtn = event.target;
-                refreshBtn.textContent = 'Refresh';
-                refreshBtn.disabled = false;
+                console.error('Error refreshing stream:', error);
+                alert('Error refreshing data. Please try again.');
             }
         }
-
-        // === REAL-TIME UPDATES ===
-        /**
-         * Listen for CCTV status updates
-         * Refreshes the CCTV data when status changes
-         */
-        window.addEventListener('cctv-status', function() {
-            fetchCCTVData();
-        });
     </script>
 </x-layouts.app>

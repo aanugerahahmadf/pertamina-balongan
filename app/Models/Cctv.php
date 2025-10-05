@@ -39,6 +39,41 @@ class Cctv extends Model
     {
         return $this->belongsTo(Room::class);
     }
+
+    /**
+     * Scope a query to only include online CCTVs.
+     */
+    public function scopeOnline($query)
+    {
+        return $query->where('status', self::STATUS_ONLINE);
+    }
+
+    /**
+     * Scope a query to only include offline CCTVs.
+     */
+    public function scopeOffline($query)
+    {
+        return $query->where('status', self::STATUS_OFFLINE);
+    }
+
+    /**
+     * Scope a query to only include CCTVs in maintenance.
+     */
+    public function scopeMaintenance($query)
+    {
+        return $query->where('status', self::STATUS_MAINTENANCE);
+    }
+
+    /**
+     * Get the badge class for the status.
+     */
+    public function getStatusBadgeClassAttribute(): string
+    {
+        return match($this->status) {
+            self::STATUS_ONLINE => 'bg-green-500',
+            self::STATUS_OFFLINE => 'bg-red-500',
+            self::STATUS_MAINTENANCE => 'bg-yellow-500',
+            default => 'bg-gray-500',
+        };
+    }
 }
-
-

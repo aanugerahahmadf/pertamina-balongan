@@ -21,10 +21,10 @@
         /* Adjust controls position to account for sidebar on large screens */
         @media (min-width: 1024px) {
             .map-controls {
-                right: calc(12px + 18rem); /* Account for sidebar width */
+                right: 12px; /* Remove the sidebar offset since main layout handles it */
             }
             .statistics-panel {
-                left: calc(1rem + 18rem); /* Account for sidebar width */
+                left: 1rem; /* Remove the sidebar offset since main layout handles it */
             }
         }
 
@@ -117,63 +117,63 @@
             <h1 class="text-3xl md:text-4xl font-extrabold tracking-tight">Maps</h1>
         </div>
 
-        <div class="h-[calc(100vh-200px)] max-w-screen-xl mx-auto w-full relative mt-4 rounded-xl overflow-hidden">
-            <!-- Toast Notification -->
-            <div id="map-toast" class="hidden absolute top-4 right-4 z-[1001] px-4 py-2 rounded-lg bg-white/10 border border-white/20 text-sm shadow-xl backdrop-blur-md">
-                <i class="bx bx-sync animate-spin mr-2"></i>
-                <span>Data diperbarui</span>
-            </div>
-
-            <!-- Enhanced Controls -->
-            <div class="map-controls">
-                <div class="search-container relative">
-                    <i class="bx bx-search absolute left-3 top-1/2 transform -translate-y-1/2 text-gray-400"></i>
-                    <input id="search" class="search pl-10" placeholder="Cari gedung..." />
-                    <div id="search-suggest" class="suggestions hidden"></div>
-                </div>
-                <div id="filter-online" class="chip active bg-gradient-to-r from-green-500 to-green-600 hover:from-green-600 hover:to-green-700 shadow-lg hover:shadow-green-500/25 transform hover:scale-105 transition-all duration-300" style="cursor: pointer;">
-                    <i class="bx bxs-video mr-1"></i> Online
-                </div>
-                <div id="filter-offline" class="chip active bg-gradient-to-r from-red-500 to-red-600 hover:from-red-600 hover:to-red-700 shadow-lg hover:shadow-red-500/25 transform hover:scale-105 transition-all duration-300" style="cursor: pointer;">
-                    <i class="bx bxs-error-circle mr-1"></i> Offline
-                </div>
-                <div id="filter-maint" class="chip active bg-gradient-to-r from-yellow-500 to-yellow-600 hover:from-yellow-600 hover:to-yellow-700 shadow-lg hover:shadow-yellow-500/25 transform hover:scale-105 transition-all duration-300" style="cursor: pointer;">
-                    <i class="bx bxs-wrench mr-1"></i> Maintenance
-                </div>
-                <div class="chip bg-gradient-to-r from-blue-500 to-blue-600 hover:from-blue-600 hover:to-blue-700 shadow-lg hover:shadow-blue-500/25 transform hover:scale-105 transition-all duration-300" onclick="toggleAllFilters()" style="cursor: pointer;">
-                    <i class="bx bxs-refresh mr-1"></i> Reset
-                </div>
-            </div>
-
-            <!-- Statistics Panel -->
-            <div class="absolute top-4 left-4 z-50 bg-black/80 backdrop-blur-md rounded-xl p-4 border border-white/10 card-3d statistics-panel">
-                <div class="grid grid-cols-3 gap-4">
-                    <div class="text-center">
-                        <div class="flex items-center justify-center mb-1">
-                            <i class="bx bxs-video text-green-400 text-lg mr-1"></i>
-                            <div class="text-2xl font-bold text-green-400" id="online-count">0</div>
-                        </div>
-                        <div class="text-xs text-gray-300">Online</div>
-                    </div>
-                    <div class="text-center">
-                        <div class="flex items-center justify-center mb-1">
-                            <i class="bx bxs-error-circle text-red-400 text-lg mr-1"></i>
-                            <div class="text-2xl font-bold text-red-400" id="offline-count">0</div>
-                        </div>
-                        <div class="text-xs text-gray-300">Offline</div>
-                    </div>
-                    <div class="text-center">
-                        <div class="flex items-center justify-center mb-1">
-                            <i class="bx bxs-wrench text-yellow-400 text-lg mr-1"></i>
-                            <div class="text-2xl font-bold text-yellow-400" id="maintenance-count">0</div>
-                        </div>
-                        <div class="text-xs text-gray-300">Maintenance</div>
-                    </div>
-                </div>
-            </div>
-
-            <div id="map" class="h-full w-full rounded-xl"></div>
+    <!-- Map Container -->
+    <div class="relative h-[calc(100vh-200px)] w-full rounded-xl overflow-hidden border-2 border-blue-500">
+        <!-- Toast Notification -->
+        <div id="map-toast" class="hidden absolute top-4 right-4 z-[1001] px-4 py-2 rounded-lg bg-white/10 border border-white/20 text-sm shadow-xl backdrop-blur-md">
+            <i class="bx bx-sync animate-spin mr-2"></i>
+            <span>Data diperbarui</span>
         </div>
+
+        <!-- ATCS-Style Controls -->
+        <div class="map-controls">
+            <div class="search-container relative">
+                <i class="bx bx-search absolute left-3 top-1/2 transform -translate-y-1/2 text-gray-400"></i>
+                <input id="search" class="search pl-10" placeholder="Cari gedung..." />
+                <div id="search-suggest" class="suggestions hidden"></div>
+            </div>
+            <div id="filter-online" class="chip active bg-gradient-to-r from-green-500 to-green-600 hover:from-green-600 hover:to-green-700 shadow-lg hover:shadow-green-500/25 transform hover:scale-105 transition-all duration-300" style="cursor: pointer;">
+                <i class="bx bxs-video mr-1"></i> Online
+            </div>
+            <div id="filter-offline" class="chip active bg-gradient-to-r from-red-500 to-red-600 hover:from-red-600 hover:to-red-700 shadow-lg hover:shadow-red-500/25 transform hover:scale-105 transition-all duration-300" style="cursor: pointer;">
+                <i class="bx bxs-error-circle mr-1"></i> Offline
+            </div>
+            <div id="filter-maint" class="chip active bg-gradient-to-r from-yellow-500 to-yellow-600 hover:from-yellow-600 hover:to-yellow-700 shadow-lg hover:shadow-yellow-500/25 transform hover:scale-105 transition-all duration-300" style="cursor: pointer;">
+                <i class="bx bxs-wrench mr-1"></i> Maintenance
+            </div>
+            <div class="chip bg-gradient-to-r from-blue-500 to-blue-600 hover:from-blue-600 hover:to-blue-700 shadow-lg hover:shadow-blue-500/25 transform hover:scale-105 transition-all duration-300" onclick="toggleAllFilters()" style="cursor: pointer;">
+                <i class="bx bxs-refresh mr-1"></i> Reset
+            </div>
+        </div>
+
+        <!-- Statistics Panel -->
+        <div class="absolute top-4 left-4 z-50 bg-blue-900/90 backdrop-blur-md rounded-xl p-4 border border-blue-500 card-3d statistics-panel">
+            <div class="grid grid-cols-3 gap-4">
+                <div class="text-center">
+                    <div class="flex items-center justify-center mb-1">
+                        <i class="bx bxs-video text-green-400 text-lg mr-1"></i>
+                        <div class="text-2xl font-bold text-green-400" id="online-count">0</div>
+                    </div>
+                    <div class="text-xs text-blue-200">Online</div>
+                </div>
+                <div class="text-center">
+                    <div class="flex items-center justify-center mb-1">
+                        <i class="bx bxs-error-circle text-red-400 text-lg mr-1"></i>
+                        <div class="text-2xl font-bold text-red-400" id="offline-count">0</div>
+                    </div>
+                    <div class="text-xs text-blue-200">Offline</div>
+                </div>
+                <div class="text-center">
+                    <div class="flex items-center justify-center mb-1">
+                        <i class="bx bxs-wrench text-yellow-400 text-lg mr-1"></i>
+                        <div class="text-2xl font-bold text-yellow-400" id="maintenance-count">0</div>
+                    </div>
+                    <div class="text-xs text-blue-200">Maintenance</div>
+                </div>
+            </div>
+        </div>
+
+        <div id="map" class="h-full w-full"></div>
     </div>
 
     @push('scripts')

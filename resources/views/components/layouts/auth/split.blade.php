@@ -3,7 +3,7 @@
     <head>
         @include('partials.head')
     </head>
-    <body class="min-h-screen bg-white antialiased dark:bg-linear-to-b dark:from-neutral-950 dark:to-neutral-900">
+    <body class="min-h-screen bg-white antialiased dark:bg-linear-to-b dark:from-neutral-950 dark:to-neutral-900 flex flex-col">
         <div class="flex flex-col min-h-screen">
             <!-- Main Content -->
             <main class="flex-1">
@@ -43,7 +43,7 @@
             </main>
 
             <!-- Footer -->
-            <footer class="mt-6 py-3 text-center text-xs text-zinc-500 dark:text-white/60">
+            <footer class="mt-auto py-3 text-center text-xs text-zinc-500 dark:text-white/60">
                 © Kilang Pertamina Internasional
             </footer>
         </div>

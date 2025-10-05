@@ -1,26 +1,25 @@
 <x-layouts.app :title="__('Location')">
-        <div class="max-w-screen-xl mx-auto px-6 py-6">
-            <div class="flex items-center justify-between gap-4">
-            <h1 class="text-3xl md:text-4xl font-extrabold">Location</h1>
-                <div class="flex items-center gap-2 relative">
-                    <div class="relative">
-                        <input id="q" class="px-3 py-2 rounded-lg bg-white/5 border border-white/10 pr-10" placeholder="Cari gedung..." />
-                        <i class="bx bx-search absolute right-3 top-1/2 -translate-y-1/2 text-white/50"></i>
-                        <div id="q-suggest" class="hidden absolute right-0 mt-2 w-72 bg-black/70 border border-white/10 rounded-xl backdrop-blur-md shadow-2xl overflow-hidden z-10"></div>
-                    </div>
-                    <div id="f-online" class="px-4 py-2 rounded-full text-sm font-medium bg-gradient-to-r from-green-500 to-green-600 hover:from-green-600 hover:to-green-700 text-white shadow-lg hover:shadow-green-500/25 transform hover:scale-105 transition-all duration-300 cursor-pointer border border-green-400/50">
-                        <i class="bx bxs-video mr-1"></i>Online
-                    </div>
-                    <div id="f-offline" class="px-4 py-2 rounded-full text-sm font-medium bg-gradient-to-r from-red-500 to-red-600 hover:from-red-600 hover:to-red-700 text-white shadow-lg hover:shadow-red-500/25 transform hover:scale-105 transition-all duration-300 cursor-pointer border border-red-400/50">
-                        <i class="bx bxs-error-circle mr-1"></i>Offline
-                    </div>
-                    <div id="f-maint" class="px-4 py-2 rounded-full text-sm font-medium bg-gradient-to-r from-yellow-500 to-yellow-600 hover:from-yellow-600 hover:to-yellow-700 text-white shadow-lg hover:shadow-yellow-500/25 transform hover:scale-105 transition-all duration-300 cursor-pointer border border-yellow-400/50">
-                        <i class="bx bxs-wrench mr-1"></i>Maintenance
-                    </div>
-                </div>
+    <!-- Remove conflicting container and let main layout handle it -->
+    <div class="flex items-center justify-between gap-4">
+        <h1 class="text-3xl md:text-4xl font-extrabold">Location</h1>
+        <div class="flex items-center gap-2 relative">
+            <div class="relative">
+                <input id="q" class="px-3 py-2 rounded-lg bg-white/5 border border-white/10 pr-10" placeholder="Cari gedung..." />
+                <i class="bx bx-search absolute right-3 top-1/2 -translate-y-1/2 text-white/50"></i>
+                <div id="q-suggest" class="hidden absolute right-0 mt-2 w-72 bg-black/70 border border-white/10 rounded-xl backdrop-blur-md shadow-2xl overflow-hidden z-10"></div>
             </div>
-            <div id="buildings" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 mt-6"></div>
+            <div id="f-online" class="px-4 py-2 rounded-full text-sm font-medium bg-gradient-to-r from-green-500 to-green-600 hover:from-green-600 hover:to-green-700 text-white shadow-lg hover:shadow-green-500/25 transform hover:scale-105 transition-all duration-300 cursor-pointer border border-green-400/50">
+                <i class="bx bxs-video mr-1"></i>Online
+            </div>
+            <div id="f-offline" class="px-4 py-2 rounded-full text-sm font-medium bg-gradient-to-r from-red-500 to-red-600 hover:from-red-600 hover:to-red-700 text-white shadow-lg hover:shadow-red-500/25 transform hover:scale-105 transition-all duration-300 cursor-pointer border border-red-400/50">
+                <i class="bx bxs-error-circle mr-1"></i>Offline
+            </div>
+            <div id="f-maint" class="px-4 py-2 rounded-full text-sm font-medium bg-gradient-to-r from-yellow-500 to-yellow-600 hover:from-yellow-600 hover:to-yellow-700 text-white shadow-lg hover:shadow-yellow-500/25 transform hover:scale-105 transition-all duration-300 cursor-pointer border border-yellow-400/50">
+                <i class="bx bxs-wrench mr-1"></i>Maintenance
+            </div>
         </div>
+    </div>
+    <div id="buildings" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 mt-6"></div>
         @push('scripts')
         <script>
             let DATA = { buildings: [] };

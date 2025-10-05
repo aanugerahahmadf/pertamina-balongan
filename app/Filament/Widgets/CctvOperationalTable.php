@@ -5,7 +5,7 @@ namespace App\Filament\Widgets;
 use App\Models\Cctv;
 use App\Services\FfmpegStreamService;
 use Filament\Tables;
-use Filament\Tables\Actions\Action;
+use Filament\Tables\Action;
 use Filament\Tables\Columns\TextColumn;
 use Filament\Widgets\TableWidget as BaseWidget;
 

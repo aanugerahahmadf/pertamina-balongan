@@ -8,7 +8,7 @@
             position: relative;
             overflow: hidden;
         }
-        
+
         .notification-card::before {
             content: '';
             position: absolute;
@@ -19,109 +19,105 @@
             background: linear-gradient(90deg, transparent, rgba(255,255,255,0.1), transparent);
             transition: left 0.5s;
         }
-        
+
         .notification-card:hover::before {
             left: 100%;
         }
-        
+
         .notification-card:hover {
             transform: translateY(-4px) rotateX(2deg);
             box-shadow: 0 15px 30px rgba(0,0,0,0.3), 0 0 0 1px rgba(255,255,255,0.1);
         }
-        
+
         .notification-icon {
             transition: all 0.3s ease;
         }
-        
+
         .notification-card:hover .notification-icon {
             transform: scale(1.1) rotate(5deg);
         }
-        
+
         .fade-in {
             animation: fadeIn 0.6s ease-out;
         }
-        
+
         @keyframes fadeIn {
             from { opacity: 0; transform: translateY(20px); }
             to { opacity: 1; transform: translateY(0); }
         }
-        
+
         .floating {
             animation: float 3s ease-in-out infinite;
         }
-        
+
         @keyframes float {
             0%, 100% { transform: translateY(0px); }
             50% { transform: translateY(-10px); }
         }
-        
+
         .pulse-dot {
             animation: pulse 2s ease-in-out infinite;
         }
-        
+
         @keyframes pulse {
             0%, 100% { transform: scale(1); opacity: 1; }
             50% { transform: scale(1.1); opacity: 0.7; }
         }
     </style>
     @endpush
-    
-    <div class="min-h-screen bg-gradient-to-br from-gray-900 via-gray-800 to-black text-white">
-        <div class="max-w-screen-xl mx-auto px-6 py-6">
-            <!-- Enhanced Header -->
-            <div class="relative overflow-hidden rounded-2xl bg-gradient-to-r from-blue-600 via-blue-500 to-indigo-500 p-8 text-white card-3d fade-in mb-8">
-                <div class="absolute inset-0 bg-black/20"></div>
-                <div class="relative z-10 text-center">
-                    <div class="flex items-center justify-center mb-4">
-                        <div class="flex items-center justify-center w-16 h-16 bg-white/20 rounded-2xl mr-4">
-                            <i class="bx bxs-bell text-3xl text-white floating"></i>
-                        </div>
-                        <div class="text-left">
-                            <h1 class="text-4xl font-bold mb-2 gradient-text-outline">Notification</h1>
-                            <p class="text-xl text-blue-100 font-medium">Real-time System Alerts</p>
-                        </div>
-                    </div>
-                    <div class="flex items-center justify-center gap-4">
-                        <div class="flex items-center gap-2 px-4 py-2 rounded-full bg-white/20 backdrop-blur-sm">
-                            <div class="w-3 h-3 bg-green-400 rounded-full pulse-dot"></div>
-                            <span class="font-medium">Live Updates</span>
-                        </div>
-                        <div class="flex items-center gap-2 px-4 py-2 rounded-full bg-white/20 backdrop-blur-sm">
-                            <i class="bx bxs-time text-lg"></i>
-                            <span class="font-medium">Real-time</span>
-                        </div>
-                    </div>
+
+    <!-- Remove conflicting container and let main layout handle it -->
+    <!-- Enhanced Header -->
+    <div class="relative overflow-hidden rounded-2xl bg-gradient-to-r from-blue-600 via-blue-500 to-indigo-500 p-8 text-white card-3d fade-in mb-8">
+        <div class="absolute inset-0 bg-black/20"></div>
+        <div class="relative z-10 text-center">
+            <div class="flex items-center justify-center mb-4">
+                <div class="flex items-center justify-center w-16 h-16 bg-white/20 rounded-2xl mr-4">
+                    <i class="bx bxs-bell text-3xl text-white floating"></i>
+                </div>
+                <div class="text-left">
+                    <h1 class="text-4xl font-bold mb-2 gradient-text-outline">Notification</h1>
+                    <p class="text-xl text-blue-100 font-medium">Real-time System Alerts</p>
                 </div>
             </div>
-            
-            <!-- Notifications List -->
-            <div class="space-y-4">
-                <div class="flex items-center justify-between mb-6">
-                    <h2 class="text-2xl font-bold text-white">Recent Notifications</h2>
-                    <div class="flex items-center gap-2 px-3 py-1 rounded-full bg-green-500/20 border border-green-500/40">
-                        <div class="w-2 h-2 bg-green-400 rounded-full pulse-dot"></div>
-                        <span class="text-sm text-green-300 font-medium">Connected</span>
-                    </div>
+            <div class="flex items-center justify-center gap-4">
+                <div class="flex items-center gap-2 px-4 py-2 rounded-full bg-white/20 backdrop-blur-sm">
+                    <div class="w-3 h-3 bg-green-400 rounded-full pulse-dot"></div>
+                    <span class="font-medium">Live Updates</span>
                 </div>
-                
-                <div id="list" class="grid gap-4">
-                    <!-- Loading placeholder -->
-                    <div class="notification-card card-3d bg-white/5 backdrop-blur-sm border border-white/10 rounded-2xl p-6 fade-in">
-                        <div class="flex items-center gap-4">
-                            <div class="flex items-center justify-center w-12 h-12 bg-blue-500/20 rounded-xl">
-                                <i class="bx bxs-loader-alt notification-icon text-2xl text-blue-400 animate-spin"></i>
-                            </div>
-                            <div class="flex-1">
-                                <div class="text-sm text-white/80">Loading notifications...</div>
-                                <div class="text-xs text-white/50 mt-1">Please wait</div>
-                            </div>
-                        </div>
+                <div class="flex items-center gap-2 px-4 py-2 rounded-full bg-white/20 backdrop-blur-sm">
+                    <i class="bx bxs-time text-lg"></i>
+                    <span class="font-medium">Real-time</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Notifications List -->
+    <div class="space-y-4">
+        <div class="flex items-center justify-between mb-6">
+            <h2 class="text-2xl font-bold text-white">Recent Notifications</h2>
+            <div class="flex items-center gap-2 px-3 py-1 rounded-full bg-green-500/20 border border-green-500/40">
+                <div class="w-2 h-2 bg-green-400 rounded-full pulse-dot"></div>
+                <span class="text-sm text-green-300 font-medium">Connected</span>
+            </div>
+        </div>
+
+        <div id="list" class="grid gap-4">
+            <!-- Loading placeholder -->
+            <div class="notification-card card-3d bg-white/5 backdrop-blur-sm border border-white/10 rounded-2xl p-6 fade-in">
+                <div class="flex items-center gap-4">
+                    <div class="flex items-center justify-center w-12 h-12 bg-blue-500/20 rounded-xl">
+                        <i class="bx bxs-loader-alt notification-icon text-2xl text-blue-400 animate-spin"></i>
+                    </div>
+                    <div class="flex-1">
+                        <div class="text-sm text-white/80">Loading notifications...</div>
+                        <div class="text-xs text-white/50 mt-1">Please wait</div>
                     </div>
                 </div>
             </div>
         </div>
     </div>
-    
     @push('scripts')
     <script>
         window.AppUserId = {{ auth()->id() ?? 'null' }};
@@ -132,7 +128,7 @@
                 const data = await res.json();
                 const wrap = document.getElementById('list');
                 wrap.innerHTML = '';
-                
+
                 if (!data.items || data.items.length === 0) {
                     wrap.innerHTML = `
                         <div class="notification-card card-3d bg-white/5 backdrop-blur-sm border border-white/10 rounded-2xl p-6 fade-in text-center">
@@ -145,18 +141,18 @@
                     `;
                     return;
                 }
-                
+
                 data.items.forEach((n, index) => {
                     const delay = index * 0.1;
                     const d = document.createElement('div');
                     d.className = 'notification-card card-3d bg-white/5 backdrop-blur-sm border border-white/10 rounded-2xl p-6 fade-in';
                     d.style.animationDelay = `${delay}s`;
-                    
+
                     // Determine icon and color based on type
                     let icon = 'bxs-bell';
                     let color = 'blue';
                     let bgColor = 'blue-500/20';
-                    
+
                     if (n.type?.toLowerCase().includes('error') || n.type?.toLowerCase().includes('offline')) {
                         icon = 'bxs-error-circle';
                         color = 'red';
@@ -170,7 +166,7 @@
                         color = 'yellow';
                         bgColor = 'yellow-500/20';
                     }
-                    
+
                     d.innerHTML = `
                         <div class="flex items-start gap-4">
                             <div class="flex items-center justify-center w-12 h-12 bg-${bgColor} rounded-xl">
@@ -207,18 +203,18 @@
                 `;
             }
         }
-        
+
         function markAsRead(id) {
             // Implement mark as read functionality
             console.log('Mark as read:', id);
         }
-        
+
         // Load notifications on page load
         load();
-        
+
         // Auto-refresh every 30 seconds
         setInterval(load, 30000);
-        
+
         // Listen for real-time updates
         window.addEventListener('cctv-status', load);
         window.addEventListener('dashboard-monitoring', load);
