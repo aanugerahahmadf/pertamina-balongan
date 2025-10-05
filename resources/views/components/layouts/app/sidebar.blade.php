@@ -14,22 +14,22 @@
             <flux:navlist variant="outline" class="flex-1">
                 <flux:navlist.group :heading="__('Platform')" class="grid">
                     <flux:navlist.item :href="route('dashboard')" :current="request()->routeIs('dashboard')" wire:navigate>
-                        <x-bx-home class="inline-block w-5 h-5 shrink-0 me-2" /> {{ __('Dashboard') }}
+                        <x-bx-home class="inline-block w-6 h-6 shrink-0 me-2" /> {{ __('Dashboard') }}
                     </flux:navlist.item>
                     <flux:navlist.item :href="route('maps')" :current="request()->routeIs('maps')" wire:navigate>
-                        <x-bx-map class="inline-block w-5 h-5 shrink-0 me-2" /> {{ __('Maps') }}
+                        <x-bx-map class="inline-block w-6 h-6 shrink-0 me-2" /> {{ __('Maps') }}
                     </flux:navlist.item>
                     <flux:navlist.item :href="route('locations')" :current="request()->routeIs('locations')" wire:navigate>
-                        <x-bx-map class="inline-block w-5 h-5 shrink-0 me-2" /> {{ __('Location') }}
+                        <x-bx-map class="inline-block w-6 h-6 shrink-0 me-2" /> {{ __('Location') }}
                     </flux:navlist.item>
                     <flux:navlist.item :href="route('contact')" :current="request()->routeIs('contact')" wire:navigate>
-                        <x-bx-envelope class="inline-block w-5 h-5 shrink-0 me-2" /> {{ __('Contact') }}
+                        <x-bx-envelope class="inline-block w-6 h-6 shrink-0 me-2" /> {{ __('Contact') }}
                     </flux:navlist.item>
                     <flux:navlist.item :href="route('notifications')" :current="request()->routeIs('notifications')" wire:navigate>
-                        <x-bx-bell class="inline-block w-5 h-5 shrink-0 me-2" /> {{ __('Notification') }}
+                        <x-bx-bell class="inline-block w-6 h-6 shrink-0 me-2" /> {{ __('Notification') }}
                     </flux:navlist.item>
                     <flux:navlist.item :href="route('messages')" :current="request()->routeIs('messages')" wire:navigate>
-                        <x-bx-message-square-dots class="inline-block w-5 h-5 shrink-0 me-2" /> {{ __('Message') }}
+                        <x-bx-message-square-dots class="inline-block w-6 h-6 shrink-0 me-2" /> {{ __('Message') }}
                     </flux:navlist.item>
                 </flux:navlist.group>
             </flux:navlist>
