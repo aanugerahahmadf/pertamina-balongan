@@ -82,12 +82,8 @@
                         </form>
                     </flux:menu>
                 </flux:dropdown>
-            @else
-                <div class="hidden lg:flex items-center gap-2">
-                    <a href="{{ route('login') }}" class="text-sm font-medium px-3 py-1.5 rounded-lg bg-zinc-200 hover:bg-zinc-300 dark:bg-zinc-800 dark:hover:bg-zinc-700" wire:navigate>{{ __('Log in') }}</a>
-                    <a href="{{ route('register') }}" class="text-sm font-medium px-3 py-1.5 rounded-lg bg-red-600 text-white hover:bg-red-500" wire:navigate>{{ __('Register') }}</a>
-                </div>
             @endauth
+            
         </flux:sidebar>
 
         <!-- Mobile User Menu -->
@@ -139,11 +135,6 @@
                         </form>
                     </flux:menu>
                 </flux:dropdown>
-            @else
-                <div class="flex items-center gap-2">
-                    <a href="{{ route('login') }}" class="text-sm font-medium px-3 py-1.5 rounded-lg bg-zinc-200 hover:bg-zinc-300 dark:bg-zinc-800 dark:hover:bg-zinc-700" wire:navigate>{{ __('Log in') }}</a>
-                    <a href="{{ route('register') }}" class="text-sm font-medium px-3 py-1.5 rounded-lg bg-red-600 text-white hover:bg-red-500" wire:navigate>{{ __('Register') }}</a>
-                </div>
             @endauth
         </flux:header>
 
