@@ -16,6 +16,10 @@
             .leaflet-popup-tip{display:none}
             .btn-live{padding:6px 10px;border-radius:10px;background:linear-gradient(135deg,#FF4433,#FF750F);color:#fff;font-weight:800;border:0;cursor:pointer;box-shadow:0 10px 22px rgba(255,68,51,.35);transition:transform .15s ease}
             .btn-live:hover{transform:translateY(-1px)}
+            /* Autocomplete suggestions */
+            .suggestions{position:absolute;top:44px;left:0;min-width:260px;background:rgba(0,0,0,.75);border:1px solid rgba(255,255,255,.12);border-radius:12px;backdrop-filter:blur(6px);box-shadow:0 16px 40px rgba(0,0,0,.45);overflow:hidden}
+            .suggestion-item{padding:10px 12px;display:flex;gap:8px;align-items:center;color:#fff;font-weight:600;cursor:pointer;transition:transform .12s ease, background .12s ease, box-shadow .12s ease}
+            .suggestion-item:hover{background:rgba(255,255,255,.06);transform:translateY(-1px)}
         </style>
         @endpush
     <div class="min-h-screen bg-gradient-to-br from-gray-900 via-gray-800 to-black text-white font-sans">
@@ -31,6 +35,7 @@
                 <div class="search-container relative">
                     <i class="bx bx-search absolute left-3 top-1/2 transform -translate-y-1/2 text-gray-400"></i>
                     <input id="search" class="search pl-10" placeholder="Cari gedung..." />
+                    <div id="search-suggest" class="suggestions hidden"></div>
                 </div>
                 <div id="filter-online" class="chip active bg-gradient-to-r from-green-500 to-green-600 hover:from-green-600 hover:to-green-700 shadow-lg hover:shadow-green-500/25 transform hover:scale-105 transition-all duration-300" style="cursor: pointer;">
                     <i class="bx bxs-video mr-1"></i> Online
@@ -95,6 +100,7 @@
             const buildingMarkers = [];
             const roomMarkers = [];
             const cctvMarkers = [];
+            let BUILDINGS = [];
 
             function makeMarker(lat, lng, color, title){
                 return L.circleMarker([lat, lng], { radius: 8, color: '#000', weight: 1, fillColor: color, fillOpacity: .9, title });
@@ -112,7 +118,9 @@
                 m.on('click', () => {
                     map.setView([b.latitude, b.longitude], 17);
                     addRooms(b.rooms||[]);
-                    addCctvs(b.cctvs||[]);
+                    // Prefer plotting CCTV markers aggregated from this building's rooms
+                    const aggregated = (b.rooms||[]).flatMap(r => (r.cctvs||[]));
+                    addCctvs(aggregated.length ? aggregated : (b.cctvs||[]));
                 });
                 buildingMarkers.push(m);
             }
@@ -162,6 +170,7 @@
             async function fetchData(){
                 const res = await fetch('/map-data');
                 const data = await res.json();
+                BUILDINGS = data.buildings||[];
                 (data.buildings||[]).forEach(addBuilding);
             }
 
@@ -199,13 +208,36 @@
             document.getElementById('filter-maint').classList.add('active');
 
             const search = document.getElementById('search');
+            const suggestBox = document.getElementById('search-suggest');
             search.addEventListener('input', async () => {
                 const q = search.value.toLowerCase();
-                const res = await fetch('/map-data');
-                const data = await res.json();
-                const found = (data.buildings||[]).find(b => (b.name||'').toLowerCase().includes(q));
-                if (found && found.latitude && found.longitude){
-                    map.setView([found.latitude, found.longitude], 16);
+                // suggestions
+                if (!q){ suggestBox.classList.add('hidden'); suggestBox.innerHTML=''; return; }
+                const matches = (BUILDINGS||[]).filter(b => (b.name||'').toLowerCase().includes(q)).slice(0,8);
+                if (!matches.length){ suggestBox.classList.add('hidden'); suggestBox.innerHTML=''; return; }
+                suggestBox.innerHTML = matches.map(b => `
+                    <div class="suggestion-item" data-zoom="${b.id}">
+                        <i class="bx bxs-building-house text-blue-400"></i>
+                        <span>${b.name}</span>
+                    </div>
+                `).join('');
+                suggestBox.classList.remove('hidden');
+            });
+            document.addEventListener('click', (e)=>{
+                const item = e.target.closest('[data-zoom]');
+                if (item){
+                    const id = parseInt(item.getAttribute('data-zoom'));
+                    const b = (BUILDINGS||[]).find(x=>x.id===id);
+                    if (b && b.latitude && b.longitude){
+                        map.setView([b.latitude, b.longitude], 16);
+                        addRooms(b.rooms||[]);
+                        const aggregated = (b.rooms||[]).flatMap(r => (r.cctvs||[]));
+                        addCctvs(aggregated.length ? aggregated : (b.cctvs||[]));
+                    }
+                    suggestBox.classList.add('hidden');
+                    suggestBox.innerHTML='';
+                } else if (!e.target.closest('.search-container')) {
+                    suggestBox.classList.add('hidden');
                 }
             });
 
@@ -214,6 +246,7 @@
             // realtime updates via Echo bootstrap
             window.addEventListener('cctv-status', (ev) => {
                 fetch('/map-data').then(r=>r.json()).then(data=>{
+                    BUILDINGS = data.buildings||[];
                     cctvMarkers.forEach(m => map.removeLayer(m));
                     cctvMarkers.length = 0;
                     (data.buildings||[]).forEach(b=> addCctvs(b.cctvs||[]));
@@ -234,6 +267,7 @@
                     roomMarkers.forEach(m => map.removeLayer(m));
                     cctvMarkers.forEach(m => map.removeLayer(m));
                     buildingMarkers.length = 0; roomMarkers.length = 0; cctvMarkers.length = 0;
+                    BUILDINGS = data.buildings||[];
                     (data.buildings||[]).forEach(addBuilding);
                     showToast();
                 });
