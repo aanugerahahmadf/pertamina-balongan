@@ -21,10 +21,10 @@
         /* Adjust controls position to account for sidebar on large screens */
         @media (min-width: 1024px) {
             .map-controls {
-                right: 12px; /* Remove the sidebar offset since main layout handles it */
+                right: calc(12px + 18rem); /* Account for sidebar width */
             }
             .statistics-panel {
-                left: 1rem; /* Remove the sidebar offset since main layout handles it */
+                left: calc(1rem + 18rem); /* Account for sidebar width */
             }
         }
 
@@ -117,63 +117,63 @@
             <h1 class="text-3xl md:text-4xl font-extrabold tracking-tight">Maps</h1>
         </div>
 
-    <!-- Map Container -->
-    <div class="relative h-[calc(100vh-200px)] w-full rounded-xl overflow-hidden border-2 border-blue-500">
-        <!-- Toast Notification -->
-        <div id="map-toast" class="hidden absolute top-4 right-4 z-[1001] px-4 py-2 rounded-lg bg-white/10 border border-white/20 text-sm shadow-xl backdrop-blur-md">
-            <i class="bx bx-sync animate-spin mr-2"></i>
-            <span>Data diperbarui</span>
-        </div>
+        <div class="h-[calc(100vh-200px)] max-w-screen-xl mx-auto w-full relative mt-4 rounded-xl overflow-hidden">
+            <!-- Toast Notification -->
+            <div id="map-toast" class="hidden absolute top-4 right-4 z-[1001] px-4 py-2 rounded-lg bg-white/10 border border-white/20 text-sm shadow-xl backdrop-blur-md">
+                <i class="bx bx-sync animate-spin mr-2"></i>
+                <span>Data diperbarui</span>
+            </div>
 
-        <!-- ATCS-Style Controls -->
-        <div class="map-controls">
-            <div class="search-container relative">
-                <i class="bx bx-search absolute left-3 top-1/2 transform -translate-y-1/2 text-gray-400"></i>
-                <input id="search" class="search pl-10" placeholder="Cari gedung..." />
-                <div id="search-suggest" class="suggestions hidden"></div>
-            </div>
-            <div id="filter-online" class="chip active bg-gradient-to-r from-green-500 to-green-600 hover:from-green-600 hover:to-green-700 shadow-lg hover:shadow-green-500/25 transform hover:scale-105 transition-all duration-300" style="cursor: pointer;">
-                <i class="bx bxs-video mr-1"></i> Online
-            </div>
-            <div id="filter-offline" class="chip active bg-gradient-to-r from-red-500 to-red-600 hover:from-red-600 hover:to-red-700 shadow-lg hover:shadow-red-500/25 transform hover:scale-105 transition-all duration-300" style="cursor: pointer;">
-                <i class="bx bxs-error-circle mr-1"></i> Offline
-            </div>
-            <div id="filter-maint" class="chip active bg-gradient-to-r from-yellow-500 to-yellow-600 hover:from-yellow-600 hover:to-yellow-700 shadow-lg hover:shadow-yellow-500/25 transform hover:scale-105 transition-all duration-300" style="cursor: pointer;">
-                <i class="bx bxs-wrench mr-1"></i> Maintenance
-            </div>
-            <div class="chip bg-gradient-to-r from-blue-500 to-blue-600 hover:from-blue-600 hover:to-blue-700 shadow-lg hover:shadow-blue-500/25 transform hover:scale-105 transition-all duration-300" onclick="toggleAllFilters()" style="cursor: pointer;">
-                <i class="bx bxs-refresh mr-1"></i> Reset
-            </div>
-        </div>
-
-        <!-- Statistics Panel -->
-        <div class="absolute top-4 left-4 z-50 bg-blue-900/90 backdrop-blur-md rounded-xl p-4 border border-blue-500 card-3d statistics-panel">
-            <div class="grid grid-cols-3 gap-4">
-                <div class="text-center">
-                    <div class="flex items-center justify-center mb-1">
-                        <i class="bx bxs-video text-green-400 text-lg mr-1"></i>
-                        <div class="text-2xl font-bold text-green-400" id="online-count">0</div>
-                    </div>
-                    <div class="text-xs text-blue-200">Online</div>
+            <!-- Enhanced Controls -->
+            <div class="map-controls">
+                <div class="search-container relative">
+                    <i class="bx bx-search absolute left-3 top-1/2 transform -translate-y-1/2 text-gray-400"></i>
+                    <input id="search" class="search pl-10" placeholder="Cari gedung..." />
+                    <div id="search-suggest" class="suggestions hidden"></div>
                 </div>
-                <div class="text-center">
-                    <div class="flex items-center justify-center mb-1">
-                        <i class="bx bxs-error-circle text-red-400 text-lg mr-1"></i>
-                        <div class="text-2xl font-bold text-red-400" id="offline-count">0</div>
-                    </div>
-                    <div class="text-xs text-blue-200">Offline</div>
+                <div id="filter-online" class="chip active bg-gradient-to-r from-green-500 to-green-600 hover:from-green-600 hover:to-green-700 shadow-lg hover:shadow-green-500/25 transform hover:scale-105 transition-all duration-300" style="cursor: pointer;">
+                    <i class="bx bxs-video mr-1"></i> Online
                 </div>
-                <div class="text-center">
-                    <div class="flex items-center justify-center mb-1">
-                        <i class="bx bxs-wrench text-yellow-400 text-lg mr-1"></i>
-                        <div class="text-2xl font-bold text-yellow-400" id="maintenance-count">0</div>
-                    </div>
-                    <div class="text-xs text-blue-200">Maintenance</div>
+                <div id="filter-offline" class="chip active bg-gradient-to-r from-red-500 to-red-600 hover:from-red-600 hover:to-red-700 shadow-lg hover:shadow-red-500/25 transform hover:scale-105 transition-all duration-300" style="cursor: pointer;">
+                    <i class="bx bxs-error-circle mr-1"></i> Offline
+                </div>
+                <div id="filter-maint" class="chip active bg-gradient-to-r from-yellow-500 to-yellow-600 hover:from-yellow-600 hover:to-yellow-700 shadow-lg hover:shadow-yellow-500/25 transform hover:scale-105 transition-all duration-300" style="cursor: pointer;">
+                    <i class="bx bxs-wrench mr-1"></i> Maintenance
+                </div>
+                <div class="chip bg-gradient-to-r from-blue-500 to-blue-600 hover:from-blue-600 hover:to-blue-700 shadow-lg hover:shadow-blue-500/25 transform hover:scale-105 transition-all duration-300" onclick="toggleAllFilters()" style="cursor: pointer;">
+                    <i class="bx bxs-refresh mr-1"></i> Reset
                 </div>
             </div>
-        </div>
 
-        <div id="map" class="h-full w-full"></div>
+            <!-- Statistics Panel -->
+            <div class="absolute top-4 left-4 z-50 bg-black/80 backdrop-blur-md rounded-xl p-4 border border-white/10 card-3d statistics-panel">
+                <div class="grid grid-cols-3 gap-4">
+                    <div class="text-center">
+                        <div class="flex items-center justify-center mb-1">
+                            <i class="bx bxs-video text-green-400 text-lg mr-1"></i>
+                            <div class="text-2xl font-bold text-green-400" id="online-count">0</div>
+                        </div>
+                        <div class="text-xs text-gray-300">Online</div>
+                    </div>
+                    <div class="text-center">
+                        <div class="flex items-center justify-center mb-1">
+                            <i class="bx bxs-error-circle text-red-400 text-lg mr-1"></i>
+                            <div class="text-2xl font-bold text-red-400" id="offline-count">0</div>
+                        </div>
+                        <div class="text-xs text-gray-300">Offline</div>
+                    </div>
+                    <div class="text-center">
+                        <div class="flex items-center justify-center mb-1">
+                            <i class="bx bxs-wrench text-yellow-400 text-lg mr-1"></i>
+                            <div class="text-2xl font-bold text-yellow-400" id="maintenance-count">0</div>
+                        </div>
+                        <div class="text-xs text-gray-300">Maintenance</div>
+                    </div>
+                </div>
+            </div>
+
+            <div id="map" class="h-full w-full rounded-xl"></div>
+        </div>
     </div>
 
     @push('scripts')
@@ -198,13 +198,31 @@
         const cctvMarkers = [];
         let BUILDINGS = [];
 
-        function makeMarker(lat, lng, color, title){
+        function makePoint(lat, lng, color, title){
             return L.circleMarker([lat, lng], { radius: 8, color: '#000', weight: 1, fillColor: color, fillOpacity: .9, title });
+        }
+        function makeIcon(lat, lng, url, title){
+            try {
+                const icon = L.icon({
+                    iconUrl: url,
+                    iconSize: [28, 28],
+                    iconAnchor: [14, 28],
+                    popupAnchor: [0, -24]
+                });
+                return L.marker([lat, lng], { icon, title });
+            } catch (_) {
+                return makePoint(lat, lng, '#60a5fa', title);
+            }
+        }
+
+        function resolveIconUrl(entity){
+            return entity?.marker_icon || entity?.icon_url || entity?.icon || null;
         }
 
         function addBuilding(b){
             if (b.latitude == null || b.longitude == null) return;
-            const m = makeMarker(b.latitude, b.longitude, '#60a5fa', b.name).addTo(map);
+            const bIcon = resolveIconUrl(b);
+            const m = (bIcon ? makeIcon(b.latitude, b.longitude, bIcon, b.name) : makePoint(b.latitude, b.longitude, '#60a5fa', b.name)).addTo(map);
             m.bindPopup(`<div style='min-width:200px'>
                 <b>${b.name}</b>
                 <div style='margin-top:8px;display:flex;gap:6px'>
@@ -226,7 +244,8 @@
             roomMarkers.length = 0;
             rooms.forEach(r => {
                 if (r.latitude == null || r.longitude == null) return;
-                const m = makeMarker(r.latitude, r.longitude, '#34d399', r.name).addTo(map);
+                const rIcon = resolveIconUrl(r);
+                const m = (rIcon ? makeIcon(r.latitude, r.longitude, rIcon, r.name) : makePoint(r.latitude, r.longitude, '#34d399', r.name)).addTo(map);
                 // Build CCTV list for this room with Live buttons
                 const list = (r.cctvs || [])
                     .map(c => `<div style='display:flex;justify-content:space-between;align-items:center;gap:8px;margin-top:6px;'>
@@ -254,7 +273,7 @@
                 if (!activeStatuses.has(c.status)) return;
                 if (c.latitude == null || c.longitude == null) return;
                 const color = statusToColor[c.status] || 'gray';
-                const m = makeMarker(c.latitude, c.longitude, color, c.name).addTo(map);
+                const m = makePoint(c.latitude, c.longitude, color, c.name).addTo(map);
                 m.options._status = c.status;
                 const btn = `<button data-id="${c.id}" class="start-live btn-live" style="margin-top:6px;">Live Stream</button>`;
                 m.bindPopup(`<div style='min-width:180px'><b>${c.name||'CCTV'}</b><br>Status: ${c.status}${btn}</div>`);
@@ -278,7 +297,8 @@
                 const json = await res.json();
                 if (json.hls){
                     const w = window.open('', '_blank');
-                    w.document.write(`<video src='${json.hls}' controls autoplay style='width:100%;height:100dvh;background:#000'></video>`);
+                    const html = `<!DOCTYPE html><html><head><meta charset=\"utf-8\"><meta name=\"viewport\" content=\"width=device-width, initial-scale=1\"><title>Live Stream</title><style>body{margin:0;background:#0b0b0b;color:#fff;font-family:ui-sans-serif,system-ui,Segoe UI,Roboto}.wrap{display:flex;flex-direction:column;height:100dvh}.toolbar{display:flex;gap:10px;padding:10px;background:rgba(255,255,255,.06);border-bottom:1px solid rgba(255,255,255,.12);backdrop-filter:blur(8px)}.btn{appearance:none;border:0;border-radius:10px;padding:10px 14px;font-weight:700;cursor:pointer;box-shadow:0 6px 16px rgba(0,0,0,.3)}.btn.rec{background:linear-gradient(135deg,#ef4444,#b91c1c);color:#fff}.btn.stop{background:linear-gradient(135deg,#f59e0b,#b45309);color:#fff}.btn.snap{background:linear-gradient(135deg,#10b981,#059669);color:#fff}video{width:100%;height:100%;background:#000}.stage{flex:1;min-height:0}a.dl{color:#93c5fd;text-decoration:none;margin-left:8px}</style></head><body><div class=\"wrap\"><div class=\"toolbar\"><button class=\"btn rec\" id=\"startRec\">Start Record</button><button class=\"btn stop\" id=\"stopRec\" disabled>Stop Record</button><button class=\"btn snap\" id=\"shot\">Screenshot</button><span id=\"status\" style=\"margin-left:auto;opacity:.8;font-size:12px\">Ready</span></div><div class=\"stage\"><video id=\"v\" src=\"${json.hls}\" controls autoplay playsinline></video></div></div><script>const vid=document.getElementById('v');const startBtn=document.getElementById('startRec');const stopBtn=document.getElementById('stopRec');const shotBtn=document.getElementById('shot');const status=document.getElementById('status');let mediaRecorder;let chunks=[];function setStatus(t){status.textContent=t;}startBtn.addEventListener('click',async()=>{try{const stream=vid.captureStream?vid.captureStream():vid.mozCaptureStream();mediaRecorder=new MediaRecorder(stream,{mimeType:'video/webm;codecs=vp9'});chunks=[];mediaRecorder.ondataavailable=e=>{if(e.data&&e.data.size)chunks.push(e.data);};mediaRecorder.onstop=()=>{const blob=new Blob(chunks,{type:'video/webm'});const url=URL.createObjectURL(blob);const a=document.createElement('a');a.href=url;a.download='recording.webm';a.className='dl';a.textContent='Download recording';status.innerHTML='Recorded '+(blob.size/1024/1024).toFixed(2)+' MB';status.appendChild(a);};mediaRecorder.start();startBtn.disabled=true;stopBtn.disabled=false;setStatus('Recording...');}catch(err){setStatus('Recorder not supported');}});stopBtn.addEventListener('click',()=>{try{mediaRecorder?.stop();}catch(_){}startBtn.disabled=false;stopBtn.disabled=true;});shotBtn.addEventListener('click',()=>{try{const c=document.createElement('canvas');c.width=vid.videoWidth;c.height=vid.videoHeight;const ctx=c.getContext('2d');ctx.drawImage(vid,0,0,c.width,c.height);c.toBlob(b=>{const u=URL.createObjectURL(b);const a=document.createElement('a');a.href=u;a.download='snapshot.png';a.click();},'image/png');setStatus('Screenshot saved');}catch(_){setStatus('Cannot capture frame');}});</script></body></html>`;
+                    w.document.write(html);
                 }
             }
         });
