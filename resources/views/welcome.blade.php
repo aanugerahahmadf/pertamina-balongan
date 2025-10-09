@@ -47,7 +47,7 @@
             .container { max-width: 1200px; margin: 0 auto; padding: 0 24px; }
             .btn {
                 appearance:none;
-                border:0;
+                border:2px solid;
                 cursor:pointer;
                 font-weight:700;
                 border-radius:8px;
@@ -62,33 +62,85 @@
                 letter-spacing:0.5px;
                 min-width:100px;
                 height:44px;
+                position: relative;
+                overflow: hidden;
+                transform-style: preserve-3d;
+                perspective: 1000px;
+                box-shadow:
+                    0 4px 8px rgba(0,0,0,0.2),
+                    0 6px 12px rgba(0,0,0,0.15),
+                    inset 0 1px 0 rgba(255,255,255,0.3);
+            }
+            .btn:hover {
+                transform: translateY(-3px) translateZ(10px);
+                box-shadow:
+                    0 8px 16px rgba(0,0,0,0.3),
+                    0 12px 24px rgba(0,0,0,0.2),
+                    inset 0 1px 0 rgba(255,255,255,0.4);
+            }
+            .btn:active {
+                transform: translateY(1px) translateZ(5px);
+                box-shadow:
+                    0 2px 4px rgba(0,0,0,0.2),
+                    0 4px 8px rgba(0,0,0,0.15),
+                    inset 0 1px 0 rgba(255,255,255,0.2);
             }
             .btn-primary {
                 background: linear-gradient(135deg, #FF4433, #FF750F);
                 color:#fff;
-                box-shadow: 0 2px 8px rgba(255, 68, 51, 0.3);
-                border: none;
+                border-color: #CC3700;
+                box-shadow:
+                    0 4px 8px rgba(255, 68, 51, 0.4),
+                    0 6px 12px rgba(255, 68, 51, 0.3),
+                    inset 0 1px 0 rgba(255, 255, 255, 0.3);
                 position: relative;
                 overflow: hidden;
+                transform-style: preserve-3d;
+                perspective: 1000px;
             }
             .btn-primary:hover {
-                transform: translateY(-1px);
-                box-shadow: 0 4px 12px rgba(255, 68, 51, 0.5);
+                transform: translateY(-4px) translateZ(15px);
+                box-shadow:
+                    0 8px 16px rgba(255, 68, 51, 0.5),
+                    0 12px 24px rgba(255, 68, 51, 0.4),
+                    inset 0 1px 0 rgba(255, 255, 255, 0.4);
                 background: linear-gradient(135deg, #FF750F, #FF4433);
+            }
+            .btn-primary:active {
+                transform: translateY(1px) translateZ(5px);
+                box-shadow:
+                    0 2px 4px rgba(255, 68, 51, 0.4),
+                    0 4px 8px rgba(255, 68, 51, 0.3),
+                    inset 0 1px 0 rgba(255, 255, 255, 0.2);
             }
             .btn-outline {
                 background: rgba(255,255,255,0.1);
                 color:#fff;
                 border: 2px solid rgba(255,255,255,0.9);
-                box-shadow: 0 2px 8px rgba(255,255,255,0.1);
+                box-shadow:
+                    0 4px 8px rgba(255,255,255,0.2),
+                    0 6px 12px rgba(255,255,255,0.15),
+                    inset 0 1px 0 rgba(255,255,255,0.3);
                 position: relative;
                 backdrop-filter: blur(10px);
+                transform-style: preserve-3d;
+                perspective: 1000px;
             }
             .btn-outline:hover {
                 background: rgba(255,255,255,0.2);
                 border-color: #fff;
-                transform: translateY(-1px);
-                box-shadow: 0 4px 12px rgba(255,255,255,0.3);
+                transform: translateY(-4px) translateZ(15px);
+                box-shadow:
+                    0 8px 16px rgba(255,255,255,0.3),
+                    0 12px 24px rgba(255,255,255,0.2),
+                    inset 0 1px 0 rgba(255,255,255,0.4);
+            }
+            .btn-outline:active {
+                transform: translateY(1px) translateZ(5px);
+                box-shadow:
+                    0 2px 4px rgba(255,255,255,0.2),
+                    0 4px 8px rgba(255,255,255,0.15),
+                    inset 0 1px 0 rgba(255,255,255,0.2);
             }
 
             /* 3D Icon Styles */
@@ -241,7 +293,7 @@
 
             /* Footer */
             body { padding-bottom: 56px; }
-            .site-footer { position: fixed; left: 0; right: 0; bottom: 0; z-index: 40; background: var(--card); color: var(--muted); text-align: center; padding: 12px 0; box-shadow: 0 -1px 0 var(--ring); }
+            .site-footer { position: fixed; left: 0; right: 0; bottom: 0; z-index: 40; background: var(--card); color: var(--muted); text-align: center; padding: 12px 0; box-shadow: 0 -1px 0 var(--ring); font-weight: bold; }
 
             .overlay-3d { position: fixed; inset: 0; display: none; align-items: center; justify-content: center; z-index: 100; }
             .overlay-3d.active { display: flex; }
@@ -260,12 +312,15 @@
             .overlay-close { position: absolute; right: 14px; top: 12px; border: 0; background: transparent; color: var(--muted); font-weight: 700; cursor: pointer; }
             .overlay-actions { display: flex; gap: 10px; margin-top: 18px; }
             .btn-3d {
-                border: 0;
+                border: 2px solid #CC3700;
                 padding: 12px 24px;
                 border-radius: 8px;
                 background: linear-gradient(135deg, #FF4433, #FF750F);
                 color: #fff;
-                box-shadow: 0 2px 8px rgba(255, 68, 51, 0.3);
+                box-shadow:
+                    0 6px 12px rgba(255, 68, 51, 0.4),
+                    0 8px 16px rgba(255, 68, 51, 0.3),
+                    inset 0 1px 0 rgba(255, 255, 255, 0.3);
                 cursor: pointer;
                 font-weight: 700;
                 text-decoration: none;
@@ -278,13 +333,58 @@
                 font-size: 14px;
                 min-width: 100px;
                 height: 44px;
+                position: relative;
+                overflow: hidden;
+                transform-style: preserve-3d;
+                perspective: 1000px;
             }
             .btn-3d:hover {
-                transform: translateY(-1px);
-                box-shadow: 0 4px 12px rgba(255, 68, 51, 0.5);
+                transform: translateY(-4px) translateZ(15px);
+                box-shadow:
+                    0 10px 20px rgba(255, 68, 51, 0.5),
+                    0 14px 28px rgba(255, 68, 51, 0.4),
+                    inset 0 1px 0 rgba(255, 255, 255, 0.4);
                 background: linear-gradient(135deg, #FF750F, #FF4433);
             }
-            .btn-ghost { border: 0; padding: 10px 16px; border-radius: 12px; background: rgba(255,255,255,.06); color: var(--fg); box-shadow: 0 0 0 1px var(--ring) inset; cursor: pointer; font-weight: 700; }
+            .btn-3d:active {
+                transform: translateY(1px) translateZ(5px);
+                box-shadow:
+                    0 3px 6px rgba(255, 68, 51, 0.4),
+                    0 5px 10px rgba(255, 68, 51, 0.3),
+                    inset 0 1px 0 rgba(255, 255, 255, 0.2);
+            }
+            .btn-ghost {
+                border: 2px solid var(--ring);
+                padding: 10px 16px;
+                border-radius: 12px;
+                background: rgba(255,255,255,.06);
+                color: var(--fg);
+                box-shadow:
+                    0 4px 8px rgba(0,0,0,0.1),
+                    0 6px 12px rgba(0,0,0,0.08),
+                    inset 0 1px 0 rgba(255,255,255,0.1);
+                cursor: pointer;
+                font-weight: 700;
+                position: relative;
+                overflow: hidden;
+                transform-style: preserve-3d;
+                perspective: 1000px;
+            }
+            .btn-ghost:hover {
+                transform: translateY(-3px) translateZ(10px);
+                box-shadow:
+                    0 6px 12px rgba(0,0,0,0.15),
+                    0 8px 16px rgba(0,0,0,0.12),
+                    inset 0 1px 0 rgba(255,255,255,0.2);
+                background: rgba(255,255,255,.1);
+            }
+            .btn-ghost:active {
+                transform: translateY(1px) translateZ(5px);
+                box-shadow:
+                    0 2px 4px rgba(0,0,0,0.1),
+                    0 4px 8px rgba(0,0,0,0.08),
+                    inset 0 1px 0 rgba(255,255,255,0.05);
+            }
 
             /* Features Responsive */
             .kilang-image {
@@ -364,7 +464,7 @@
         <header class="header">
             <div class="container nav">
                 <a href="/" style="display:inline-flex;align-items:center;gap:12px;" class="floating">
-                    <img src="/images/pertamina-font-putih.png" alt="Pertamina" style="height:25px;filter: drop-shadow(0 1px 0 rgba(0,0,0,.25));" class="icon-3d">
+                    <!-- <img src="/images/pertamina-font-putih.png" alt="Pertamina" style="height:25px;filter: drop-shadow(0 1px 0 rgba(0,0,0,.25));" class="icon-3d"> -->
                 </a>
                 <nav class="nav-center">
                     <a href="#" id="open-home" data-overlay="home" class="glow">Home</a>
@@ -389,10 +489,12 @@
                     <h1 class="headline gradient-text floating" style="color:inherit; text-decoration:none;">CCTV MONITORING SYSTEM</h1>
                     <div class="sub">PT KILANG PERTAMINA INTERNASIONAL REFINERY UNIT VI BALONGAN</div>
                     <div class="cta">
-                            <a href="/dashboard" class="inline-flex items-center gap-3 px-8 py-4 rounded-xl bg-gradient-to-r from-blue-600 to-purple-600 hover:from-blue-700 hover:to-purple-700 text-white font-bold text-lg shadow-2xl hover:shadow-blue-500/25 transform hover:scale-105 transition-all duration-300 cursor-pointer border-2 border-blue-400/50 hover:border-blue-300 glow pulse">
-                                <i class="bx bxs-grid-alt text-xl"></i> Access Dashboard
+                            @auth
+                            <a href="/dashboard" class="btn btn-primary glow">
+                                <i class="bx bxs-grid-alt mr-2 icon-3d"></i> Access Dashboard
                         </a>
-                        </div>
+                            @endauth
+                    </div>
                 </div>
             </div>
         </section>
@@ -474,18 +576,9 @@
                         <li>Ekspor data ke XLSX</li>
                     </ul>
                     <div style="margin-top: 20px;">
-                            @auth
-                            <a href="/dashboard" class="inline-flex items-center gap-2 px-6 py-3 rounded-lg bg-gradient-to-r from-blue-600 to-purple-600 hover:from-blue-700 hover:to-purple-700 text-white font-bold shadow-lg hover:shadow-blue-500/25 transform hover:scale-105 transition-all duration-300 cursor-pointer border-2 border-blue-400/50 hover:border-blue-300 glow mr-3">
-                                    <i class="bx bxs-grid-alt text-lg"></i> Akses Dashboard
+                            <a href="/register" class="btn btn-primary glow">
+                                    <i class="bx bxs-user-plus mr-2 icon-3d"></i> Daftar Sekarang
                                 </a>
-                                <a href="/maps" class="inline-flex items-center gap-2 px-6 py-3 rounded-lg bg-gradient-to-r from-green-600 to-green-700 hover:from-green-700 hover:to-green-800 text-white font-bold shadow-lg hover:shadow-green-500/25 transform hover:scale-105 transition-all duration-300 cursor-pointer border-2 border-green-400/50 hover:border-green-300 glow">
-                                    <i class="bx bxs-map text-lg"></i> Lihat Maps
-                                </a>
-                            @else
-                                <a href="/register" class="inline-flex items-center gap-2 px-6 py-3 rounded-lg bg-gradient-to-r from-purple-600 to-pink-600 hover:from-purple-700 hover:to-pink-700 text-white font-bold shadow-lg hover:shadow-purple-500/25 transform hover:scale-105 transition-all duration-300 cursor-pointer border-2 border-purple-400/50 hover:border-purple-300 glow">
-                                    <i class="bx bxs-user-plus text-lg"></i> Daftar Sekarang
-                                </a>
-                            @endauth
                         </div>
                 </div>
                 <a href="/maps" class="img-box" style="display:block;">

@@ -9,10 +9,7 @@
             <main class="flex-1 flex items-center justify-center p-6 md:p-10">
                 <div class="w-full max-w-md">
                     <a href="{{ route('home') }}" class="flex flex-col items-center gap-2 font-medium mb-6" wire:navigate>
-                        <span class="flex h-9 w-9 items-center justify-center rounded-md">
-                            <x-app-logo-icon class="size-9 fill-current text-black dark:text-white" />
-                        </span>
-                        <span class="sr-only">{{ config('app.name', 'Laravel') }}</span>
+                        <span class="sr-only">PT. Kilang Pertamina - Refinery Unit VI Balongan</span>
                     </a>
 
                     <div class="rounded-xl border bg-white dark:bg-stone-950 dark:border-stone-800 text-stone-800 shadow-xs">
@@ -24,7 +21,7 @@
             </main>
 
             <!-- Footer -->
-            <footer class="mt-auto py-3 text-center text-xs text-zinc-500 dark:text-white/60">
+            <footer class="w-full mt-auto py-3 text-center text-xs text-zinc-500 dark:text-white/60">
                 © Kilang Pertamina Internasional
             </footer>
         </div>

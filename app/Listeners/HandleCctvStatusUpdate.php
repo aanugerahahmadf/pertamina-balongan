@@ -23,7 +23,7 @@ class HandleCctvStatusUpdate
         ]);
 
         // If CCTV went offline, create an alert
-        if ($cctv->isOffline()) {
+        if ($cctv->status === Cctv::STATUS_OFFLINE) {
             // Check if there's already an active alert for this CCTV
             $existingAlert = Alert::active()
                 ->where('alertable_type', Cctv::class)
@@ -50,7 +50,7 @@ class HandleCctvStatusUpdate
         }
 
         // If CCTV came back online, resolve any existing alerts
-        if ($cctv->isOnline()) {
+        if ($cctv->status === Cctv::STATUS_ONLINE) {
             // Find and resolve any active alerts for this CCTV
             $alerts = Alert::active()
                 ->where('alertable_type', Cctv::class)

@@ -5,6 +5,7 @@ namespace App\Filament\Resources\Rooms\Schemas;
 use Filament\Forms\Components\Select;
 use Filament\Forms\Components\TextInput;
 use Filament\Forms\Components\Textarea;
+use Filament\Forms\Components\FileUpload;
 use Filament\Schemas\Schema;
 
 class RoomForm
@@ -15,20 +16,29 @@ class RoomForm
             ->components([
                 Select::make('building_id')
                     ->relationship('building', 'name')
+                    ->searchable()
+                    ->preload()
+                    ->native(false)
+                    ->searchPrompt('Cari gedung...')
                     ->required(),
                 TextInput::make('name')
                     ->required(),
-                Textarea::make('description')
-                    ->columnSpanFull(),
-                TextInput::make('floor')
-                    ->numeric(),
-                TextInput::make('capacity')
-                    ->numeric(),
                 TextInput::make('latitude')
                     ->numeric(),
                 TextInput::make('longitude')
                     ->numeric(),
-                TextInput::make('marker_icon_path'),
+                TextInput::make('marker_icon')
+                    ->label('Marker Icon URL (opsional)')
+                    ->placeholder('https://.../icon.png')
+                    ->default('https://cdn.jsdelivr.net/gh/atisawd/boxicons/svg/solid/bxs-cctv.svg')
+                    ->helperText('Kosongkan untuk pakai ikon CCTV bulat bawaan. Jika diisi, gunakan URL ikon kustom.'),
+                FileUpload::make('marker_icon_path')
+                    ->label('Upload Icon (opsional)')
+                    ->image()
+                    ->directory('uploads/icons')
+                    ->disk('public')
+                    ->imageEditor()
+                    ->helperText('Jika diupload, UI Maps akan memakai ikon ini untuk marker Room.'),
             ]);
     }
 }

@@ -25,7 +25,7 @@ class RoomResource extends Resource
 
     protected static string|UnitEnum|null $navigationGroup = 'Infrastructure';
 
-    protected static ?string $navigationLabel = 'Building';
+    protected static ?string $navigationLabel = 'Room';
 
     public static function form(Schema $schema): Schema
     {

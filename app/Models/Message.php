@@ -13,8 +13,12 @@ class Message extends Model
     protected $fillable = [
         'from_user_id',
         'to_user_id',
+        'subject',
+        'message',
         'body',
         'read_at',
+        'priority',
+        'type',
     ];
 
     protected $casts = [
@@ -31,5 +35,3 @@ class Message extends Model
         return $this->belongsTo(User::class, 'to_user_id');
     }
 }
-
-

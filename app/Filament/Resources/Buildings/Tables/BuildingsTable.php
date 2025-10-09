@@ -2,12 +2,15 @@
 
 namespace App\Filament\Resources\Buildings\Tables;
 
+use App\Exports\BuildingExport;
 use Filament\Actions\BulkActionGroup;
 use Filament\Actions\DeleteBulkAction;
 use Filament\Actions\EditAction;
+use Filament\Actions\Action;
 use Filament\Actions\ViewAction;
 use Filament\Tables\Columns\TextColumn;
 use Filament\Tables\Table;
+use Maatwebsite\Excel\Facades\Excel;
 
 class BuildingsTable
 {
@@ -19,18 +22,12 @@ class BuildingsTable
                     ->searchable(),
                 TextColumn::make('address')
                     ->searchable(),
-                TextColumn::make('contact_person')
-                    ->searchable(),
-                TextColumn::make('phone')
-                    ->searchable(),
-                TextColumn::make('email')
-                    ->label('Email address')
-                    ->searchable(),
+
                 TextColumn::make('latitude')
-                    ->numeric()
+                    ->formatStateUsing(fn (string $state): string => number_format((float) $state, 6))
                     ->sortable(),
                 TextColumn::make('longitude')
-                    ->numeric()
+                    ->formatStateUsing(fn (string $state): string => number_format((float) $state, 6))
                     ->sortable(),
                 TextColumn::make('marker_icon_path')
                     ->searchable(),
@@ -47,10 +44,23 @@ class BuildingsTable
                 //
             ])
             ->recordActions([
-                ViewAction::make(),
-                EditAction::make(),
+                ViewAction::make()
+                    ->iconButton()
+                    ->color('info')
+                    ->size('lg'),
+                EditAction::make()
+                    ->iconButton()
+                    ->color('warning')
+                    ->size('lg'),
             ])
             ->toolbarActions([
+                Action::make('export')
+                    ->label('Export to Excel')
+                    ->icon('heroicon-o-arrow-down-tray')
+                    ->action(function () {
+                        $buildings = \App\Models\Building::all();
+                        return Excel::download(new BuildingExport($buildings), 'buildings-' . now()->format('Y-m-d-H-i-s') . '.xlsx');
+                    }),
                 BulkActionGroup::make([
                     DeleteBulkAction::make(),
                 ]),

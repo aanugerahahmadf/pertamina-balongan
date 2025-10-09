@@ -10,6 +10,7 @@ use App\Http\Controllers\Api\AlertApiController;
 use App\Http\Controllers\HealthCheckController;
 use App\Http\Controllers\AnalyticsController;
 use App\Http\Controllers\StreamController;
+use App\Http\Controllers\Api\NotificationApiController;
 
 /*
 |--------------------------------------------------------------------------
@@ -30,6 +31,11 @@ Route::middleware('auth:sanctum')->get('/user', function (Request $request) {
 Route::prefix('health')->group(function () {
     Route::get('/', [HealthCheckController::class, 'index'])->name('api.health.index');
     Route::get('/alerts', [HealthCheckController::class, 'alerts'])->name('api.health.alerts');
+});
+
+// Notification API routes
+Route::prefix('notifications')->middleware(['auth'])->group(function () {
+    Route::get('/', [NotificationApiController::class, 'index'])->name('api.notifications.index');
 });
 
 // CCTV API routes

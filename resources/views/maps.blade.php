@@ -21,10 +21,7 @@
         /* Adjust controls position to account for sidebar on large screens */
         @media (min-width: 1024px) {
             .map-controls {
-                right: calc(12px + 18rem); /* Account for sidebar width */
-            }
-            .statistics-panel {
-                left: calc(1rem + 18rem); /* Account for sidebar width */
+                right: 12px; /* Keep controls within the main content area */
             }
         }
 
@@ -86,6 +83,7 @@
             backdrop-filter: blur(6px);
             box-shadow: 0 16px 40px rgba(0,0,0,.45);
             overflow: hidden;
+            z-index: 1001; /* Ensure suggestions appear above map */
         }
         .suggestion-item {
             padding: 10px 12px;
@@ -108,10 +106,63 @@
             border: 1px solid rgba(255, 255, 255, 0.1);
             box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
         }
+
+        /* Ensure statistics panel doesn't overlap sidebar */
+        .statistics-panel {
+            position: absolute;
+            top: 80px; /* Move below search box and layer control */
+            left: 1rem;
+            z-index: 999;
+            background: rgba(0, 0, 0, 0.8);
+            backdrop-filter: blur(10px);
+            border-radius: 1rem;
+            padding: 1rem;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+            max-width: calc(100% - 2rem); /* Prevent overflow */
+        }
+
+        /* Adjust for large screens with sidebar */
+        @media (min-width: 1024px) {
+            .statistics-panel {
+                left: calc(1rem + 16rem); /* Account for sidebar width */
+                max-width: calc(100% - 2rem - 16rem); /* Adjust for sidebar */
+            }
+        }
+
+        /* Layer control styling */
+        .leaflet-control-layers {
+            background: rgba(0, 0, 0, 0.8) !important;
+            backdrop-filter: blur(10px);
+            border-radius: 8px !important;
+            border: 1px solid rgba(255, 255, 255, 0.1) !important;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3) !important;
+            color: white !important;
+            margin-top: 70px !important; /* Move below search box */
+            margin-right: 10px !important;
+            z-index: 1000 !important;
+            min-width: 180px !important;
+        }
+        .leaflet-control-layers-expanded {
+            padding: 10px !important;
+        }
+        .leaflet-control-layers-selector {
+            margin-right: 8px !important;
+        }
+        .leaflet-control-layers label {
+            color: white !important;
+            font-size: 14px !important;
+            font-weight: 500 !important;
+            display: block !important;
+            margin-bottom: 5px !important;
+        }
+        .leaflet-control-layers-overlays {
+            margin-top: 8px !important;
+        }
     </style>
     @endpush
 
-    <div class="min-h-screen bg-gradient-to-br from-gray-900 via-gray-800 to-black text-white font-sans">
+    <div class="min-h-screen">
         <!-- Enhanced Header Title -->
         <div class="max-w-screen-xl mx-auto px-6 pt-6">
             <h1 class="text-3xl md:text-4xl font-extrabold tracking-tight">Maps</h1>
@@ -124,50 +175,90 @@
                 <span>Data diperbarui</span>
             </div>
 
-            <!-- Enhanced Controls -->
-            <div class="map-controls">
-                <div class="search-container relative">
-                    <i class="bx bx-search absolute left-3 top-1/2 transform -translate-y-1/2 text-gray-400"></i>
-                    <input id="search" class="search pl-10" placeholder="Cari gedung..." />
-                    <div id="search-suggest" class="suggestions hidden"></div>
-                </div>
-                <div id="filter-online" class="chip active bg-gradient-to-r from-green-500 to-green-600 hover:from-green-600 hover:to-green-700 shadow-lg hover:shadow-green-500/25 transform hover:scale-105 transition-all duration-300" style="cursor: pointer;">
-                    <i class="bx bxs-video mr-1"></i> Online
-                </div>
-                <div id="filter-offline" class="chip active bg-gradient-to-r from-red-500 to-red-600 hover:from-red-600 hover:to-red-700 shadow-lg hover:shadow-red-500/25 transform hover:scale-105 transition-all duration-300" style="cursor: pointer;">
-                    <i class="bx bxs-error-circle mr-1"></i> Offline
-                </div>
-                <div id="filter-maint" class="chip active bg-gradient-to-r from-yellow-500 to-yellow-600 hover:from-yellow-600 hover:to-yellow-700 shadow-lg hover:shadow-yellow-500/25 transform hover:scale-105 transition-all duration-300" style="cursor: pointer;">
-                    <i class="bx bxs-wrench mr-1"></i> Maintenance
-                </div>
-                <div class="chip bg-gradient-to-r from-blue-500 to-blue-600 hover:from-blue-600 hover:to-blue-700 shadow-lg hover:shadow-blue-500/25 transform hover:scale-105 transition-all duration-300" onclick="toggleAllFilters()" style="cursor: pointer;">
-                    <i class="bx bxs-refresh mr-1"></i> Reset
+            <!-- Enhanced Compact Search Box - Top Right Position -->
+            <div class="map-controls absolute top-4 right-4 z-[1000]">
+                <div class="relative">
+                    <!-- Compact rectangular search container -->
+                    <div class="bg-black/80 backdrop-blur-lg rounded-lg border border-white/20 shadow-xl overflow-hidden w-64">
+                        <div class="flex items-center">
+                            <!-- Search input - compact size -->
+                            <input
+                                id="search"
+                                class="w-full py-2 px-3 bg-transparent text-white placeholder-gray-400 focus:outline-none focus:ring-0 text-sm"
+                                placeholder="Cari gedung..."
+                                autocomplete="off"
+                            />
+
+                            <!-- Decorative pulse indicator -->
+                            <div class="pr-3">
+                                <div class="w-2 h-2 bg-blue-500 rounded-full animate-pulse"></div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Search suggestions -->
+                    <div id="search-suggest" class="suggestions hidden absolute top-full mt-1 w-full rounded-lg overflow-hidden shadow-xl z-[1001]"></div>
                 </div>
             </div>
 
-            <!-- Statistics Panel -->
-            <div class="absolute top-4 left-4 z-50 bg-black/80 backdrop-blur-md rounded-xl p-4 border border-white/10 card-3d statistics-panel">
-                <div class="grid grid-cols-3 gap-4">
-                    <div class="text-center">
-                        <div class="flex items-center justify-center mb-1">
-                            <i class="bx bxs-video text-green-400 text-lg mr-1"></i>
-                            <div class="text-2xl font-bold text-green-400" id="online-count">0</div>
+            <!-- Enhanced Compact Statistics Panel - Top Left Position -->
+            <div class="statistics-panel absolute top-20 left-4 z-[999]">
+                <div class="flex gap-2">
+                    <!-- Online Status Box -->
+                    <div class="relative bg-gradient-to-br from-green-900/90 to-green-700/90 backdrop-blur-lg rounded-lg p-2 border border-green-500/40 shadow-xl overflow-hidden w-24">
+                        <!-- Shiny Overlay -->
+                        <div class="absolute inset-0 bg-gradient-to-r from-transparent via-white/5 to-transparent transform -skew-x-12 animate-shine"></div>
+
+                        <!-- Content -->
+                        <div class="relative flex items-center justify-between">
+                            <i class="bx bxs-video text-green-300 text-sm"></i>
+                            <div class="text-right">
+                                <div class="text-[10px] text-green-200 font-semibold">ONLINE</div>
+                                <div class="text-base font-bold text-white" id="online-count">0</div>
+                            </div>
                         </div>
-                        <div class="text-xs text-gray-300">Online</div>
+
+                        <!-- Decorative Elements -->
+                        <div class="absolute -top-1 -right-1 w-4 h-4 rounded-full bg-green-500/30"></div>
+                        <div class="absolute -bottom-1 -left-1 w-3 h-3 rounded-full bg-green-400/20"></div>
                     </div>
-                    <div class="text-center">
-                        <div class="flex items-center justify-center mb-1">
-                            <i class="bx bxs-error-circle text-red-400 text-lg mr-1"></i>
-                            <div class="text-2xl font-bold text-red-400" id="offline-count">0</div>
+
+                    <!-- Offline Status Box -->
+                    <div class="relative bg-gradient-to-br from-red-900/90 to-red-700/90 backdrop-blur-lg rounded-lg p-2 border border-red-500/40 shadow-xl overflow-hidden w-24">
+                        <!-- Shiny Overlay -->
+                        <div class="absolute inset-0 bg-gradient-to-r from-transparent via-white/5 to-transparent transform -skew-x-12 animate-shine"></div>
+
+                        <!-- Content -->
+                        <div class="relative flex items-center justify-between">
+                            <i class="bx bxs-error-circle text-red-300 text-sm"></i>
+                            <div class="text-right">
+                                <div class="text-[10px] text-red-200 font-semibold">OFFLINE</div>
+                                <div class="text-base font-bold text-white" id="offline-count">0</div>
+                            </div>
                         </div>
-                        <div class="text-xs text-gray-300">Offline</div>
+
+                        <!-- Decorative Elements -->
+                        <div class="absolute -top-1 -right-1 w-4 h-4 rounded-full bg-red-500/30"></div>
+                        <div class="absolute -bottom-1 -left-1 w-3 h-3 rounded-full bg-red-400/20"></div>
                     </div>
-                    <div class="text-center">
-                        <div class="flex items-center justify-center mb-1">
-                            <i class="bx bxs-wrench text-yellow-400 text-lg mr-1"></i>
-                            <div class="text-2xl font-bold text-yellow-400" id="maintenance-count">0</div>
+
+                    <!-- Maintenance Status Box -->
+                    <div class="relative bg-gradient-to-br from-yellow-900/90 to-yellow-700/90 backdrop-blur-lg rounded-lg p-2 border border-yellow-500/40 shadow-xl overflow-hidden w-24">
+                        <!-- Shiny Overlay -->
+                        <div class="absolute inset-0 bg-gradient-to-r from-transparent via-white/5 to-transparent transform -skew-x-12 animate-shine"></div>
+
+                        <!-- Content -->
+                        <div class="relative flex items-center justify-between">
+                            <i class="bx bxs-wrench text-yellow-300 text-sm"></i>
+                            <div class="text-right">
+                                <div class="text-[10px] text-yellow-200 font-semibold">MAINT</div>
+                                <div class="text-base font-bold text-white" id="maintenance-count">0</div>
+                            </div>
                         </div>
-                        <div class="text-xs text-gray-300">Maintenance</div>
+
+                        <!-- Decorative Elements -->
+                        <div class="absolute -top-1 -right-1 w-4 h-4 rounded-full bg-yellow-500/30"></div>
+                        <div class="absolute -bottom-1 -left-1 w-3 h-3 rounded-full bg-yellow-400/20"></div>
                     </div>
                 </div>
             </div>
@@ -185,10 +276,35 @@
         );
         const map = L.map('map', { maxBounds: bounds, maxBoundsViscosity: 0.9, minZoom: 14, maxZoom: 20 })
             .fitBounds(bounds);
-        const osm = L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', { attribution: '© OpenStreetMap' });
-        const sat = L.tileLayer('https://{s}.google.com/vt/lyrs=s&x={x}&y={y}&z={z}', { maxZoom: 20, subdomains:['mt0','mt1','mt2','mt3'], attribution: '© Google' });
+
+        // Create tile layers with proper attribution
+        const osm = L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+            attribution: '© <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors',
+            maxZoom: 20
+        });
+
+        const sat = L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}', {
+            attribution: 'Tiles © <a href="https://www.esri.com/">Esri</a> & contributors',
+            maxZoom: 20
+        });
+
+        // Add both layers to the map
         osm.addTo(map);
-        L.control.layers({ 'OpenStreetMap': osm, 'Satellite': sat }).addTo(map);
+
+        // Create layer control and add to map
+        const baseLayers = {
+            "OpenStreetMap": osm,
+            "Satellite": sat
+        };
+
+        // Add layer control to the map with proper positioning
+        const layerControl = L.control.layers(baseLayers, {}, {
+            position: 'topright',
+            collapsed: false
+        }).addTo(map);
+
+        // Ensure the layer control is visible by bringing it to front
+        layerControl.getContainer().style.zIndex = "1000";
 
         const statusToColor = { online: 'green', offline: 'red', maintenance: 'yellow' };
         let activeStatuses = new Set(['online','offline','maintenance']);
@@ -214,14 +330,16 @@
                 return makePoint(lat, lng, '#60a5fa', title);
             }
         }
-
-        function resolveIconUrl(entity){
-            return entity?.marker_icon || entity?.icon_url || entity?.icon || null;
+        // Default icons (building: map pin; room: round CCTV)
+        const buildingDefaultIconUrl = 'https://cdn.jsdelivr.net/gh/pointhi/leaflet-color-markers@master/img/marker-icon-blue.png';
+        const roomDefaultIconUrl = 'https://cdn.jsdelivr.net/gh/atisawd/boxicons/svg/solid/bxs-cctv.svg';
+        function resolveIconUrl(entity, fallback){
+            return entity?.marker_icon || entity?.marker_icon_path || entity?.icon_url || entity?.icon || fallback || null;
         }
 
         function addBuilding(b){
             if (b.latitude == null || b.longitude == null) return;
-            const bIcon = resolveIconUrl(b);
+            const bIcon = resolveIconUrl(b, buildingDefaultIconUrl);
             const m = (bIcon ? makeIcon(b.latitude, b.longitude, bIcon, b.name) : makePoint(b.latitude, b.longitude, '#60a5fa', b.name)).addTo(map);
             m.bindPopup(`<div style='min-width:200px'>
                 <b>${b.name}</b>
@@ -244,7 +362,7 @@
             roomMarkers.length = 0;
             rooms.forEach(r => {
                 if (r.latitude == null || r.longitude == null) return;
-                const rIcon = resolveIconUrl(r);
+                const rIcon = resolveIconUrl(r, roomDefaultIconUrl);
                 const m = (rIcon ? makeIcon(r.latitude, r.longitude, rIcon, r.name) : makePoint(r.latitude, r.longitude, '#34d399', r.name)).addTo(map);
                 // Build CCTV list for this room with Live buttons
                 const list = (r.cctvs || [])
@@ -279,7 +397,6 @@
                 m.bindPopup(`<div style='min-width:180px'><b>${c.name||'CCTV'}</b><br>Status: ${c.status}${btn}</div>`);
                 cctvMarkers.push(m);
             });
-            updateStatistics();
         }
 
         async function fetchData(){
@@ -297,8 +414,7 @@
                 const json = await res.json();
                 if (json.hls){
                     const w = window.open('', '_blank');
-                    const html = `<!DOCTYPE html><html><head><meta charset=\"utf-8\"><meta name=\"viewport\" content=\"width=device-width, initial-scale=1\"><title>Live Stream</title><style>body{margin:0;background:#0b0b0b;color:#fff;font-family:ui-sans-serif,system-ui,Segoe UI,Roboto}.wrap{display:flex;flex-direction:column;height:100dvh}.toolbar{display:flex;gap:10px;padding:10px;background:rgba(255,255,255,.06);border-bottom:1px solid rgba(255,255,255,.12);backdrop-filter:blur(8px)}.btn{appearance:none;border:0;border-radius:10px;padding:10px 14px;font-weight:700;cursor:pointer;box-shadow:0 6px 16px rgba(0,0,0,.3)}.btn.rec{background:linear-gradient(135deg,#ef4444,#b91c1c);color:#fff}.btn.stop{background:linear-gradient(135deg,#f59e0b,#b45309);color:#fff}.btn.snap{background:linear-gradient(135deg,#10b981,#059669);color:#fff}video{width:100%;height:100%;background:#000}.stage{flex:1;min-height:0}a.dl{color:#93c5fd;text-decoration:none;margin-left:8px}</style></head><body><div class=\"wrap\"><div class=\"toolbar\"><button class=\"btn rec\" id=\"startRec\">Start Record</button><button class=\"btn stop\" id=\"stopRec\" disabled>Stop Record</button><button class=\"btn snap\" id=\"shot\">Screenshot</button><span id=\"status\" style=\"margin-left:auto;opacity:.8;font-size:12px\">Ready</span></div><div class=\"stage\"><video id=\"v\" src=\"${json.hls}\" controls autoplay playsinline></video></div></div><script>const vid=document.getElementById('v');const startBtn=document.getElementById('startRec');const stopBtn=document.getElementById('stopRec');const shotBtn=document.getElementById('shot');const status=document.getElementById('status');let mediaRecorder;let chunks=[];function setStatus(t){status.textContent=t;}startBtn.addEventListener('click',async()=>{try{const stream=vid.captureStream?vid.captureStream():vid.mozCaptureStream();mediaRecorder=new MediaRecorder(stream,{mimeType:'video/webm;codecs=vp9'});chunks=[];mediaRecorder.ondataavailable=e=>{if(e.data&&e.data.size)chunks.push(e.data);};mediaRecorder.onstop=()=>{const blob=new Blob(chunks,{type:'video/webm'});const url=URL.createObjectURL(blob);const a=document.createElement('a');a.href=url;a.download='recording.webm';a.className='dl';a.textContent='Download recording';status.innerHTML='Recorded '+(blob.size/1024/1024).toFixed(2)+' MB';status.appendChild(a);};mediaRecorder.start();startBtn.disabled=true;stopBtn.disabled=false;setStatus('Recording...');}catch(err){setStatus('Recorder not supported');}});stopBtn.addEventListener('click',()=>{try{mediaRecorder?.stop();}catch(_){}startBtn.disabled=false;stopBtn.disabled=true;});shotBtn.addEventListener('click',()=>{try{const c=document.createElement('canvas');c.width=vid.videoWidth;c.height=vid.videoHeight;const ctx=c.getContext('2d');ctx.drawImage(vid,0,0,c.width,c.height);c.toBlob(b=>{const u=URL.createObjectURL(b);const a=document.createElement('a');a.href=u;a.download='snapshot.png';a.click();},'image/png');setStatus('Screenshot saved');}catch(_){setStatus('Cannot capture frame');}});</script></body></html>`;
-                    w.document.write(html);
+                    w.document.write(`<video src='${json.hls}' controls autoplay style='width:100%;height:100dvh;background:#000'></video>`);
                 }
             }
         });
@@ -393,7 +509,6 @@
             const onlineCount = document.getElementById('online-count');
             const offlineCount = document.getElementById('offline-count');
             const maintenanceCount = document.getElementById('maintenance-count');
-            if (!(onlineCount && offlineCount && maintenanceCount)) return;
 
             let on = 0, off = 0, maint = 0;
             cctvMarkers.forEach(m => {
@@ -402,41 +517,15 @@
                 else if (st === 'offline') off++;
                 else if (st === 'maintenance') maint++;
             });
-            onlineCount.textContent = on;
-            offlineCount.textContent = off;
-            maintenanceCount.textContent = maint;
+
+            // Update counts if elements exist
+            if (onlineCount) onlineCount.textContent = on;
+            if (offlineCount) offlineCount.textContent = off;
+            if (maintenanceCount) maintenanceCount.textContent = maint;
         }
 
-        // Enhanced toggle filters function
-        function toggleAllFilters() {
-            const filters = ['filter-online', 'filter-offline', 'filter-maint'];
-            const allActive = filters.every(id => document.getElementById(id).classList.contains('active'));
-
-            filters.forEach(id => {
-                const element = document.getElementById(id);
-                if (allActive) {
-                    element.classList.remove('active');
-                } else {
-                    element.classList.add('active');
-                }
-            });
-
-            updateActiveStatuses();
-        }
-
-        function updateActiveStatuses(){
-            const next = new Set();
-            if (document.getElementById('filter-online').classList.contains('active')) next.add('online');
-            if (document.getElementById('filter-offline').classList.contains('active')) next.add('offline');
-            if (document.getElementById('filter-maint').classList.contains('active')) next.add('maintenance');
-            activeStatuses = next.size ? next : new Set(['online','offline','maintenance']);
-            // Refresh markers to reflect new statuses
-            fetch('/map-data').then(r=>r.json()).then(data=>{
-                cctvMarkers.forEach(m => map.removeLayer(m));
-                cctvMarkers.length = 0;
-                (data.buildings||[]).forEach(b=> addCctvs(b.cctvs||[]));
-            });
-        }
+        // Initialize statistics
+        updateStatistics();
 
         // Add search functionality
         document.getElementById('search').addEventListener('input', function(e) {
@@ -463,8 +552,6 @@
             }
         });
 
-        // Initialize statistics
-        updateStatistics();
     </script>
     @endpush
 </x-layouts.app>

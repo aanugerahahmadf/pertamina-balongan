@@ -44,8 +44,14 @@ class MessagesTable
                 //
             ])
             ->recordActions([
-                ViewAction::make(),
-                EditAction::make(),
+                ViewAction::make()
+                    ->iconButton()
+                    ->color('info')
+                    ->size('lg'),
+                EditAction::make()
+                    ->iconButton()
+                    ->color('warning')
+                    ->size('lg'),
             ])
             ->toolbarActions([
                 BulkActionGroup::make([

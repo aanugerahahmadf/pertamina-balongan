@@ -1,4 +1,4 @@
-<x-layouts.app :title="__('ATCS - CCTV Management')">
+<x-layouts.app :title="__('CCTV')">
     <!--
         ATCS - CCTV Management System
         Organized Structure:
@@ -20,6 +20,7 @@
             min-height: calc(100vh - 200px);
             flex-direction: column;
             margin-top: 1rem;
+            width: 100%; /* Ensure it takes full width of the content area */
         }
 
         /* === HEADER STYLES === */
@@ -32,6 +33,7 @@
             align-items: center;
             border-bottom: 2px solid #2a5a9c;
             border-radius: 8px;
+            width: 100%; /* Ensure it takes full width */
         }
 
         .atcs-title {

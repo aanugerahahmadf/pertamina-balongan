@@ -8,6 +8,10 @@
             cursor: pointer;
             position: relative;
             overflow: hidden;
+            min-height: 200px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
         }
 
         .contact-card::before {
@@ -26,8 +30,8 @@
         }
 
         .contact-card:hover {
-            transform: translateY(-8px) rotateX(5deg) rotateY(5deg);
-            box-shadow: 0 20px 40px rgba(255,68,51,0.3), 0 0 0 1px rgba(255,255,255,0.1), inset 0 1px 0 rgba(255,255,255,0.2);
+            transform: translateY(-4px);
+            box-shadow: 0 12px 24px rgba(0,0,0,0.15), 0 0 0 1px rgba(255,255,255,0.08), inset 0 1px 0 rgba(255,255,255,0.15);
         }
 
         .contact-icon {
@@ -63,14 +67,14 @@
     <div class="relative overflow-hidden rounded-2xl bg-gradient-to-r from-red-600 via-red-500 to-orange-500 p-8 text-white card-3d fade-in mb-8">
         <div class="absolute inset-0 bg-black/20"></div>
         <div class="relative z-10 text-center">
-            <h1 class="text-4xl font-bold mb-2 gradient-text-outline floating">Contact</h1>
+            <h1 class="text-3xl md:text-4xl font-extrabold tracking-tight">Contact</h1>
         </div>
     </div>
 
-    <!-- Contact Cards Grid -->
-    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+    <!-- Original Contact Cards Grid -->
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
         <!-- Gmail Card -->
-        <a href="mailto:aanugerahahmad27@gmail.com" class="contact-card group bg-gradient-to-br from-red-500 to-red-600 hover:from-red-600 hover:to-red-700 backdrop-blur-sm border-2 border-red-400/50 hover:border-red-300 rounded-2xl p-6 text-center fade-in shadow-lg hover:shadow-red-500/25 transform hover:scale-105 transition-all duration-300 cursor-pointer">
+        <a href="mailto:aanugerahahmad27@gmail.com" class="contact-card group bg-gradient-to-br from-red-500 to-red-600 hover:from-red-600 hover:to-red-700 backdrop-blur-sm border-2 border-red-400/50 hover:border-red-300 rounded-2xl p-6 text-center fade-in shadow-lg hover:shadow-red-500/25 transition-all duration-300 cursor-pointer h-full">
             <div class="flex items-center justify-center w-16 h-16 bg-white/20 rounded-2xl mb-4 mx-auto group-hover:bg-white/30 transition-colors group-hover:scale-110">
                 <i class="bx bxs-envelope contact-icon text-3xl text-white"></i>
             </div>
@@ -80,7 +84,7 @@
         </a>
 
         <!-- Phone Card -->
-        <a href="tel:+62" class="contact-card group bg-gradient-to-br from-blue-500 to-blue-600 hover:from-blue-600 hover:to-blue-700 backdrop-blur-sm border-2 border-blue-400/50 hover:border-blue-300 rounded-2xl p-6 text-center fade-in shadow-lg hover:shadow-blue-500/25 transform hover:scale-105 transition-all duration-300 cursor-pointer">
+        <a href="tel:+62" class="contact-card group bg-gradient-to-br from-blue-500 to-blue-600 hover:from-blue-600 hover:to-blue-700 backdrop-blur-sm border-2 border-blue-400/50 hover:border-blue-300 rounded-2xl p-6 text-center fade-in shadow-lg hover:shadow-blue-500/25 transition-all duration-300 cursor-pointer h-full">
             <div class="flex items-center justify-center w-16 h-16 bg-white/20 rounded-2xl mb-4 mx-auto group-hover:bg-white/30 transition-colors group-hover:scale-110">
                 <i class="bx bxs-phone contact-icon text-3xl text-white"></i>
             </div>
@@ -90,7 +94,7 @@
         </a>
 
         <!-- Address Card -->
-        <div class="contact-card group bg-gradient-to-br from-green-500 to-green-600 hover:from-green-600 hover:to-green-700 backdrop-blur-sm border-2 border-green-400/50 hover:border-green-300 rounded-2xl p-6 text-center fade-in shadow-lg hover:shadow-green-500/25 transform hover:scale-105 transition-all duration-300 cursor-pointer">
+        <div class="contact-card group bg-gradient-to-br from-green-500 to-green-600 hover:from-green-600 hover:to-green-700 backdrop-blur-sm border-2 border-green-400/50 hover:border-green-300 rounded-2xl p-6 text-center fade-in shadow-lg hover:shadow-green-500/25 transition-all duration-300 cursor-pointer h-full">
             <div class="flex items-center justify-center w-16 h-16 bg-white/20 rounded-2xl mb-4 mx-auto group-hover:bg-white/30 transition-colors group-hover:scale-110">
                 <i class="bx bxs-map contact-icon text-3xl text-white"></i>
             </div>
@@ -100,7 +104,7 @@
         </div>
 
         <!-- WhatsApp Card -->
-        <a href="https://wa.me/" target="_blank" class="contact-card group bg-gradient-to-br from-emerald-500 to-emerald-600 hover:from-emerald-600 hover:to-emerald-700 backdrop-blur-sm border-2 border-emerald-400/50 hover:border-emerald-300 rounded-2xl p-6 text-center fade-in shadow-lg hover:shadow-emerald-500/25 transform hover:scale-105 transition-all duration-300 cursor-pointer">
+        <a href="https://wa.me/" target="_blank" class="contact-card group bg-gradient-to-br from-emerald-500 to-emerald-600 hover:from-emerald-600 hover:to-emerald-700 backdrop-blur-sm border-2 border-emerald-400/50 hover:border-emerald-300 rounded-2xl p-6 text-center fade-in shadow-lg hover:shadow-emerald-500/25 transition-all duration-300 cursor-pointer h-full">
             <div class="flex items-center justify-center w-16 h-16 bg-white/20 rounded-2xl mb-4 mx-auto group-hover:bg-white/30 transition-colors group-hover:scale-110">
                 <i class="bx bxl-whatsapp contact-icon text-3xl text-white"></i>
             </div>
@@ -110,7 +114,7 @@
         </a>
 
         <!-- Instagram Card -->
-        <a href="https://instagram.com/" target="_blank" class="contact-card group bg-gradient-to-br from-pink-500 to-pink-600 hover:from-pink-600 hover:to-pink-700 backdrop-blur-sm border-2 border-pink-400/50 hover:border-pink-300 rounded-2xl p-6 text-center fade-in shadow-lg hover:shadow-pink-500/25 transform hover:scale-105 transition-all duration-300 cursor-pointer">
+        <a href="https://instagram.com/" target="_blank" class="contact-card group bg-gradient-to-br from-pink-500 to-pink-600 hover:from-pink-600 hover:to-pink-700 backdrop-blur-sm border-2 border-pink-400/50 hover:border-pink-300 rounded-2xl p-6 text-center fade-in shadow-lg hover:shadow-pink-500/25 transition-all duration-300 cursor-pointer h-full">
             <div class="flex items-center justify-center w-16 h-16 bg-white/20 rounded-2xl mb-4 mx-auto group-hover:bg-white/30 transition-colors group-hover:scale-110">
                 <i class="bx bxl-instagram contact-icon text-3xl text-white"></i>
             </div>
@@ -120,7 +124,7 @@
         </a>
 
         <!-- Emergency Card -->
-        <div class="contact-card group bg-gradient-to-br from-yellow-500 to-orange-600 hover:from-yellow-600 hover:to-orange-700 backdrop-blur-sm border-2 border-yellow-400/50 hover:border-yellow-300 rounded-2xl p-6 text-center fade-in shadow-lg hover:shadow-yellow-500/25 transform hover:scale-105 transition-all duration-300 cursor-pointer">
+        <div class="contact-card group bg-gradient-to-br from-yellow-500 to-orange-600 hover:from-yellow-600 hover:to-orange-700 backdrop-blur-sm border-2 border-yellow-400/50 hover:border-yellow-300 rounded-2xl p-6 text-center fade-in shadow-lg hover:shadow-yellow-500/25 transition-all duration-300 cursor-pointer h-full">
             <div class="flex items-center justify-center w-16 h-16 bg-white/20 rounded-2xl mb-4 mx-auto group-hover:bg-white/30 transition-colors group-hover:scale-110">
                 <i class="bx bxs-shield-alt-2 contact-icon text-3xl text-white"></i>
             </div>

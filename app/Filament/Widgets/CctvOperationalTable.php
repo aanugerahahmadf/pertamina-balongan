@@ -2,11 +2,13 @@
 
 namespace App\Filament\Widgets;
 
+use App\Filament\Resources\Cctvs\CctvResource;
 use App\Models\Cctv;
 use App\Services\FfmpegStreamService;
+use Filament\Actions\Action;
 use Filament\Tables;
-use Filament\Tables\Action;
 use Filament\Tables\Columns\TextColumn;
+use Filament\Tables\Filters\SelectFilter;
 use Filament\Widgets\TableWidget as BaseWidget;
 
 class CctvOperationalTable extends BaseWidget
@@ -58,12 +60,10 @@ class CctvOperationalTable extends BaseWidget
                 Action::make('open')
                     ->label('Open HLS')
                     ->color('info')
-                    ->url(fn (Cctv $record) => $record->hls_path ?: null, true)
+                    ->url(fn (Cctv $record) => CctvResource::getUrl('live-stream', ['record' => $record]), true)
                     ->disabled(fn (Cctv $record) => empty($record->hls_path)),
             ])
             ->defaultSort('updated_at', 'desc')
             ->paginated([10, 25, 50]);
     }
 }
-
-

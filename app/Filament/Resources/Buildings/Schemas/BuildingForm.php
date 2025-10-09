@@ -3,7 +3,7 @@
 namespace App\Filament\Resources\Buildings\Schemas;
 
 use Filament\Forms\Components\TextInput;
-use Filament\Forms\Components\Textarea;
+use Filament\Forms\Components\FileUpload;
 use Filament\Schemas\Schema;
 
 class BuildingForm
@@ -14,20 +14,23 @@ class BuildingForm
             ->components([
                 TextInput::make('name')
                     ->required(),
-                Textarea::make('description')
-                    ->columnSpanFull(),
                 TextInput::make('address'),
-                TextInput::make('contact_person'),
-                TextInput::make('phone')
-                    ->tel(),
-                TextInput::make('email')
-                    ->label('Email address')
-                    ->email(),
                 TextInput::make('latitude')
                     ->numeric(),
                 TextInput::make('longitude')
                     ->numeric(),
-                TextInput::make('marker_icon_path'),
+                TextInput::make('marker_icon')
+                    ->label('Marker Icon URL (opsional)')
+                    ->placeholder('https://.../icon.png')
+                    ->default('https://cdn.jsdelivr.net/gh/pointhi/leaflet-color-markers@master/img/marker-icon-blue.png')
+                    ->helperText('Kosongkan untuk pakai default pin peta. Jika diisi, gunakan URL ikon kustom.'),
+                FileUpload::make('marker_icon_path')
+                    ->label('Upload Icon (opsional)')
+                    ->image()
+                    ->directory('uploads/icons')
+                    ->disk('public')
+                    ->imageEditor()
+                    ->helperText('Jika diupload, UI Maps akan memakai ikon ini untuk marker Building.'),
             ]);
     }
 }

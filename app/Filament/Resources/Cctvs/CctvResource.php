@@ -5,6 +5,7 @@ namespace App\Filament\Resources\Cctvs;
 use App\Filament\Resources\Cctvs\Pages\CreateCctv;
 use App\Filament\Resources\Cctvs\Pages\EditCctv;
 use App\Filament\Resources\Cctvs\Pages\ListCctvs;
+use App\Filament\Resources\Cctvs\Pages\LiveStream;
 use App\Filament\Resources\Cctvs\Pages\ViewCctv;
 use App\Filament\Resources\Cctvs\Schemas\CctvForm;
 use App\Filament\Resources\Cctvs\Schemas\CctvInfolist;
@@ -56,6 +57,7 @@ class CctvResource extends Resource
             'create' => CreateCctv::route('/create'),
             'view' => ViewCctv::route('/{record}'),
             'edit' => EditCctv::route('/{record}/edit'),
+            'live-stream' => LiveStream::route('/{record}/live-stream'),
         ];
     }
 }

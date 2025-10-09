@@ -113,15 +113,19 @@ class SearchService
 
     public function globalSearch(string $query, int $perPage = 10): array
     {
+        if (empty($query)) {
+            return [];
+        }
+
         $results = [
-            'buildings' => Building::search($query)->take($perPage)->get(),
-            'rooms' => Room::search($query)->take($perPage)->get(),
-            'cctvs' => Cctv::search($query)->take($perPage)->get(),
-            'users' => User::search($query)->take($perPage)->get(),
-            'contacts' => Contact::search($query)->take($perPage)->get(),
+            'buildings' => $this->searchBuildings($query, $perPage)->items(),
+            'rooms' => $this->searchRooms($query, $perPage)->items(),
+            'cctvs' => $this->searchCctvs($query, $perPage)->items(),
+            'users' => $this->searchUsers($query, $perPage)->items(),
+            'contacts' => $this->searchContacts($query, $perPage)->items(),
         ];
 
         // Filter out empty results
-        return array_filter($results, fn($items) => $items->isNotEmpty());
+        return array_filter($results, fn($items) => !empty($items));
     }
 }

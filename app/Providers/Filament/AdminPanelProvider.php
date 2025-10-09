@@ -25,34 +25,13 @@ use Illuminate\Routing\Middleware\SubstituteBindings;
 use Illuminate\Session\Middleware\StartSession;
 use Illuminate\View\Middleware\ShareErrorsFromSession;
 use App\Http\Middleware\EnsureSuperAdmin;
+use Illuminate\Support\Facades\Schema;
+use Illuminate\Support\Facades\Auth;
 
 class AdminPanelProvider extends PanelProvider
 {
     public function panel(Panel $panel): Panel
     {
-        $unread = 0;
-        try {
-            if (auth()->check()) {
-                $unread = UiNotification::where('user_id', auth()->id())->whereNull('read_at')->count();
-            }
-        } catch (\Throwable $e) {
-            $unread = 0;
-        }
-
-        // Resolve URLs safely even during CLI (when routes may not be available)
-        $messagesUrl = url('/messages');
-        $notificationsUrl = url('/notifications');
-        try {
-            $messagesUrl = route('messages');
-        } catch (\Throwable $e) {
-            // ignore
-        }
-        try {
-            $notificationsUrl = route('notifications');
-        } catch (\Throwable $e) {
-            // ignore
-        }
-
         return $panel
             ->default()
             ->id('admin')
@@ -83,16 +62,6 @@ class AdminPanelProvider extends PanelProvider
                 CctvStatusChart::class,
                 CctvOperationalTable::class,
                 OfflineAlerts::class,
-            ])
-            ->userMenuItems([
-                MenuItem::make()
-                    ->label('Messages')
-                    ->icon('heroicon-o-chat-bubble-oval-left')
-                    ->url($messagesUrl),
-                MenuItem::make()
-                    ->label('Notifications' . ($unread > 0 ? " ({$unread})" : ''))
-                    ->icon('heroicon-o-bell')
-                    ->url($notificationsUrl),
             ])
             ->navigationGroups([
                 'Infrastructure',

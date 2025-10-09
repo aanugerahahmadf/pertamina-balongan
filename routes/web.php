@@ -6,6 +6,8 @@ use App\Http\Controllers\MessageController;
 use App\Http\Controllers\ExportController;
 use App\Http\Controllers\MapController;
 use App\Http\Controllers\StreamController;
+use App\Http\Controllers\SearchController;
+use Livewire\Volt\Volt;
 
 // Web routes (Livewire / Volt Starter Kit style)
 Route::get('/', function () { return view('welcome'); })->name('home');
@@ -14,8 +16,12 @@ Route::view('/maps', 'maps')->middleware(['auth'])->name('maps');
 Route::view('/locations', 'location')->middleware(['auth'])->name('locations');
 Route::view('/contact', 'contact')->middleware(['auth'])->name('contact');
 Route::view('/notifications', 'notifications')->middleware(['auth'])->name('notifications');
+Route::view('/livestream', 'livestream')->middleware(['auth'])->name('livestream');
 Route::get('/messages', [MessageController::class, 'index'])->middleware(['auth'])->name('messages');
 Route::post('/messages', [MessageController::class, 'store'])->middleware(['auth'])->name('messages.store');
+
+// Search route
+Route::get('/search', [SearchController::class, 'index'])->middleware(['auth'])->name('search.index');
 
 // Map data endpoints (consumed by UI)
 Route::middleware(['auth'])->group(function () {
@@ -24,6 +30,8 @@ Route::middleware(['auth'])->group(function () {
     // Streaming controls used by UI (maps/location)
     Route::post('/stream/{cctv}/start', [StreamController::class, 'start'])->name('stream.start');
     Route::post('/stream/{cctv}/stop', [StreamController::class, 'stop'])->name('stream.stop');
+    Route::post('/stream/{cctv}/snapshot', [StreamController::class, 'snapshot'])->name('stream.snapshot');
+    Route::post('/stream/{cctv}/record', [StreamController::class, 'record'])->name('stream.record');
 });
 
 // Exports
@@ -37,3 +45,13 @@ Route::middleware(['auth'])->group(function () {
 });
 
 require __DIR__ . '/auth.php';
+
+// Settings (Volt) - authenticated
+Route::middleware(['auth'])->group(function () {
+    Route::redirect('settings', 'settings/profile');
+
+    Volt::route('settings/profile', 'settings.profile')->name('settings.profile');
+    Volt::route('settings/password', 'settings.password')->name('settings.password');
+    Volt::route('settings/appearance', 'settings.appearance')->name('settings.appearance');
+    Volt::route('settings/otp', 'settings/otp.index')->name('settings.otp');
+});
