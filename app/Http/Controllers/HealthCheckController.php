@@ -21,7 +21,7 @@ class HealthCheckController extends Controller
     {
         $health = $this->healthCheckService->getSystemHealth();
 
-        $status = collect($health)->contains(fn($service) => $service['status'] === 'unhealthy')
+        $status = collect($health)->contains(fn ($service) => $service['status'] === 'unhealthy')
             ? 'unhealthy'
             : 'healthy';
 

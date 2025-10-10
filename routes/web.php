@@ -16,7 +16,11 @@ Route::view('/maps', 'maps')->middleware(['auth'])->name('maps');
 Route::view('/locations', 'location')->middleware(['auth'])->name('locations');
 Route::view('/contact', 'contact')->middleware(['auth'])->name('contact');
 Route::view('/notifications', 'notifications')->middleware(['auth'])->name('notifications');
-Route::view('/livestream', 'livestream')->middleware(['auth'])->name('livestream');
+
+// New UI pages for Rooms & CCTV lists
+Route::view('/rooms', 'rooms')->middleware(['auth'])->name('rooms');
+Route::view('/cctv', 'cctv-list')->middleware(['auth'])->name('cctv.list');
+
 Route::get('/messages', [MessageController::class, 'index'])->middleware(['auth'])->name('messages');
 Route::post('/messages', [MessageController::class, 'store'])->middleware(['auth'])->name('messages.store');
 
@@ -53,5 +57,5 @@ Route::middleware(['auth'])->group(function () {
     Volt::route('settings/profile', 'settings.profile')->name('settings.profile');
     Volt::route('settings/password', 'settings.password')->name('settings.password');
     Volt::route('settings/appearance', 'settings.appearance')->name('settings.appearance');
-    Volt::route('settings/otp', 'settings/otp.index')->name('settings.otp');
+    Volt::route('settings/otp', 'settings.otp.index')->name('settings.otp');
 });

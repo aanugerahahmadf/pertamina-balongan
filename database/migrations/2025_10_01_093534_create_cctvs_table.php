@@ -17,7 +17,7 @@ return new class extends Migration
             $table->foreignId('room_id')->nullable()->constrained()->nullOnDelete();
             $table->string('name');
             $table->string('ip_rtsp');
-            $table->enum('status', ['online','offline','maintenance'])->default('offline');
+            $table->enum('status', ['online', 'offline', 'maintenance'])->default('offline');
             $table->decimal('latitude', 10, 7)->nullable();
             $table->decimal('longitude', 10, 7)->nullable();
             $table->string('hls_path')->nullable();

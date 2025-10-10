@@ -15,7 +15,7 @@ class OfflineAlerts extends BaseWidget
     {
         return $table
             ->query(
-                Cctv::query()->with(['building:id,name','room:id,name'])
+                Cctv::query()->with(['building:id,name', 'room:id,name'])
                     ->where('status', 'offline')
                     ->latest('updated_at')
             )
@@ -28,5 +28,3 @@ class OfflineAlerts extends BaseWidget
             ->paginated([5, 10]);
     }
 }
-
-

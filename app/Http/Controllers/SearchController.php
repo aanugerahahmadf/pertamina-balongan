@@ -3,9 +3,9 @@
 namespace App\Http\Controllers;
 
 use App\Services\SearchService;
+use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 use Illuminate\View\View;
-use Illuminate\Http\JsonResponse;
 
 class SearchController extends Controller
 {

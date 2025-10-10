@@ -27,5 +27,3 @@ class Building extends Model
         return $this->hasMany(Cctv::class);
     }
 }
-
-

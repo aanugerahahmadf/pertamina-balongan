@@ -2,13 +2,13 @@
 
 namespace App\Http\Controllers;
 
-use App\Models\Cctv;
 use App\Models\Building;
+use App\Models\Cctv;
 use App\Models\Room;
 use App\Services\CctvService;
-use Illuminate\Http\Request;
+use Illuminate\Contracts\View\View;
 use Illuminate\Http\JsonResponse;
-use Illuminate\View\View;
+use Illuminate\Http\Request;
 
 class CctvController extends Controller
 {
@@ -68,7 +68,7 @@ class CctvController extends Controller
 
         return response()->json([
             'message' => 'CCTV created successfully',
-            'cctv' => $cctv
+            'cctv' => $cctv,
         ], 201);
     }
 
@@ -120,7 +120,7 @@ class CctvController extends Controller
 
         return response()->json([
             'message' => 'CCTV updated successfully',
-            'cctv' => $cctv
+            'cctv' => $cctv,
         ]);
     }
 
@@ -148,12 +148,17 @@ class CctvController extends Controller
 
         if ($success) {
             return response()->json([
+                'success' => true,
                 'message' => 'Stream started successfully',
-                'hls_path' => $cctv->hls_path
+                'data' => [
+                    'hls_path' => $cctv->hls_path,
+                    'status' => $cctv->fresh()->status,
+                ],
             ]);
         } else {
             return response()->json([
-                'message' => 'Failed to start stream'
+                'success' => false,
+                'message' => 'Failed to start stream',
             ], 500);
         }
     }
@@ -165,7 +170,13 @@ class CctvController extends Controller
     {
         $this->cctvService->stopStream($cctv);
 
-        return response()->json(['message' => 'Stream stopped successfully']);
+        return response()->json([
+            'success' => true,
+            'message' => 'Stream stopped successfully',
+            'data' => [
+                'status' => $cctv->fresh()->status,
+            ],
+        ]);
     }
 
     /**
@@ -178,7 +189,7 @@ class CctvController extends Controller
         return response()->json([
             'message' => 'Status checked successfully',
             'is_online' => $isOnline,
-            'status' => $cctv->fresh()->status
+            'status' => $cctv->fresh()->status,
         ]);
     }
 

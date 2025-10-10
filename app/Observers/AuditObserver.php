@@ -34,7 +34,7 @@ class AuditObserver
         unset($changes['created_at'], $changes['updated_at']);
 
         // If there are actual changes, log them
-        if (!empty($changes)) {
+        if (! empty($changes)) {
             $this->auditService->logUpdate(
                 $this->getModelName($model),
                 $model->id,

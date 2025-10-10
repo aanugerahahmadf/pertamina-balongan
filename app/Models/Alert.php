@@ -12,13 +12,19 @@ class Alert extends Model
     use HasFactory;
 
     public const SEVERITY_CRITICAL = 'critical';
+
     public const SEVERITY_HIGH = 'high';
+
     public const SEVERITY_MEDIUM = 'medium';
+
     public const SEVERITY_LOW = 'low';
 
     public const STATUS_ACTIVE = 'active';
+
     public const STATUS_ACKNOWLEDGED = 'acknowledged';
+
     public const STATUS_RESOLVED = 'resolved';
+
     public const STATUS_SUPPRESSED = 'suppressed';
 
     protected $fillable = [
@@ -117,9 +123,9 @@ class Alert extends Model
     }
 
     // Acknowledge the alert
-    public function acknowledge(User $user = null): void
+    public function acknowledge(?User $user = null): void
     {
-        if (!$this->isAcknowledged()) {
+        if (! $this->isAcknowledged()) {
             $this->update([
                 'status' => self::STATUS_ACKNOWLEDGED,
                 'acknowledged_at' => now(),
@@ -129,9 +135,9 @@ class Alert extends Model
     }
 
     // Resolve the alert
-    public function resolve(User $user = null): void
+    public function resolve(?User $user = null): void
     {
-        if (!$this->isResolved()) {
+        if (! $this->isResolved()) {
             $this->update([
                 'status' => self::STATUS_RESOLVED,
                 'resolved_at' => now(),
@@ -141,9 +147,9 @@ class Alert extends Model
     }
 
     // Suppress the alert
-    public function suppress(User $user = null): void
+    public function suppress(?User $user = null): void
     {
-        if (!$this->isSuppressed()) {
+        if (! $this->isSuppressed()) {
             $this->update([
                 'status' => self::STATUS_SUPPRESSED,
                 'suppressed_at' => now(),

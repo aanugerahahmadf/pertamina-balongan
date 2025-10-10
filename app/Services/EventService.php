@@ -2,11 +2,11 @@
 
 namespace App\Services;
 
-use Illuminate\Support\Facades\Event;
 use App\Events\CctvStatusUpdated;
+use App\Models\Alert;
 use App\Models\Cctv;
 use App\Models\Maintenance;
-use App\Models\Alert;
+use Illuminate\Support\Facades\Event;
 
 class EventService
 {

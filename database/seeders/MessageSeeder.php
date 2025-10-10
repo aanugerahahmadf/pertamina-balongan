@@ -2,10 +2,9 @@
 
 namespace Database\Seeders;
 
-use Illuminate\Database\Console\Seeds\WithoutModelEvents;
-use Illuminate\Database\Seeder;
 use App\Models\Message;
 use App\Models\User;
+use Illuminate\Database\Seeder;
 
 class MessageSeeder extends Seeder
 {
@@ -19,6 +18,7 @@ class MessageSeeder extends Seeder
 
         if ($users->count() < 2) {
             echo "Need at least 2 users to create messages\n";
+
             return;
         }
 
@@ -31,7 +31,7 @@ class MessageSeeder extends Seeder
                 'message' => 'Hello! Welcome to our CCTV monitoring system. If you have any questions, feel free to reach out.',
                 'body' => 'Hello! Welcome to our CCTV monitoring system. If you have any questions, feel free to reach out.',
                 'priority' => 'normal',
-                'type' => 'notification'
+                'type' => 'notification',
             ],
             [
                 'from_user_id' => $users[1]->id,
@@ -40,7 +40,7 @@ class MessageSeeder extends Seeder
                 'message' => 'Thank you for the welcome! I\'m excited to be part of this system.',
                 'body' => 'Thank you for the welcome! I\'m excited to be part of this system.',
                 'priority' => 'normal',
-                'type' => 'response'
+                'type' => 'response',
             ],
             [
                 'from_user_id' => $users[2]->id,
@@ -49,7 +49,7 @@ class MessageSeeder extends Seeder
                 'message' => 'We\'ll be performing system maintenance this weekend. Please save your work before 6 PM.',
                 'body' => 'We\'ll be performing system maintenance this weekend. Please save your work before 6 PM.',
                 'priority' => 'high',
-                'type' => 'notification'
+                'type' => 'notification',
             ],
             [
                 'from_user_id' => $users[0]->id,
@@ -58,7 +58,7 @@ class MessageSeeder extends Seeder
                 'message' => 'Camera #15 in Building A seems to be offline. Please check when possible.',
                 'body' => 'Camera #15 in Building A seems to be offline. Please check when possible.',
                 'priority' => 'high',
-                'type' => 'alert'
+                'type' => 'alert',
             ],
             [
                 'from_user_id' => $users[3]->id,
@@ -67,8 +67,8 @@ class MessageSeeder extends Seeder
                 'message' => 'I\'ve checked Camera #15 and it\'s back online now. The issue was a loose connection.',
                 'body' => 'I\'ve checked Camera #15 and it\'s back online now. The issue was a loose connection.',
                 'priority' => 'normal',
-                'type' => 'response'
-            ]
+                'type' => 'response',
+            ],
         ];
 
         // Insert the messages
@@ -76,6 +76,6 @@ class MessageSeeder extends Seeder
             Message::create($messageData);
         }
 
-        echo "Created " . count($messages) . " sample messages\n";
+        echo 'Created '.count($messages)." sample messages\n";
     }
 }

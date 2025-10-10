@@ -11,22 +11,22 @@ class CacheService
 
     public function remember(string $key, int $minutes, callable $callback)
     {
-        return Cache::remember($this->prefix . $key, $minutes, $callback);
+        return Cache::remember($this->prefix.$key, $minutes, $callback);
     }
 
     public function get(string $key, $default = null)
     {
-        return Cache::get($this->prefix . $key, $default);
+        return Cache::get($this->prefix.$key, $default);
     }
 
     public function put(string $key, $value, int $minutes = 60): void
     {
-        Cache::put($this->prefix . $key, $value, $minutes);
+        Cache::put($this->prefix.$key, $value, $minutes);
     }
 
     public function forget(string $key): void
     {
-        Cache::forget($this->prefix . $key);
+        Cache::forget($this->prefix.$key);
     }
 
     public function flush(): void
@@ -36,17 +36,17 @@ class CacheService
 
     public function has(string $key): bool
     {
-        return Cache::has($this->prefix . $key);
+        return Cache::has($this->prefix.$key);
     }
 
     public function increment(string $key, int $value = 1)
     {
-        return Cache::increment($this->prefix . $key, $value);
+        return Cache::increment($this->prefix.$key, $value);
     }
 
     public function decrement(string $key, int $value = 1)
     {
-        return Cache::decrement($this->prefix . $key, $value);
+        return Cache::decrement($this->prefix.$key, $value);
     }
 
     public function getCctvStatus(int $cctvId)
@@ -102,8 +102,8 @@ class CacheService
     public function clearAllCctvCache(): void
     {
         // Clear all CCTV-related cache
-        $keys = Redis::keys($this->prefix . 'cctv_*');
-        if (!empty($keys)) {
+        $keys = Redis::keys($this->prefix.'cctv_*');
+        if (! empty($keys)) {
             Redis::del($keys);
         }
     }
@@ -111,8 +111,8 @@ class CacheService
     public function clearUserCache(int $userId): void
     {
         // Clear user-specific cache
-        $keys = Redis::keys($this->prefix . "user_{$userId}_*");
-        if (!empty($keys)) {
+        $keys = Redis::keys($this->prefix."user_{$userId}_*");
+        if (! empty($keys)) {
             Redis::del($keys);
         }
     }

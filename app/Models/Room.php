@@ -29,5 +29,3 @@ class Room extends Model
         return $this->hasMany(Cctv::class);
     }
 }
-
-

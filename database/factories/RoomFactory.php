@@ -2,9 +2,9 @@
 
 namespace Database\Factories;
 
-use Illuminate\Database\Eloquent\Factories\Factory;
-use App\Models\Room;
 use App\Models\Building;
+use App\Models\Room;
+use Illuminate\Database\Eloquent\Factories\Factory;
 
 class RoomFactory extends Factory
 {

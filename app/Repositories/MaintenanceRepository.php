@@ -2,8 +2,8 @@
 
 namespace App\Repositories;
 
-use App\Models\Maintenance;
 use App\Models\Cctv;
+use App\Models\Maintenance;
 use Illuminate\Pagination\LengthAwarePaginator;
 
 class MaintenanceRepository extends BaseRepository

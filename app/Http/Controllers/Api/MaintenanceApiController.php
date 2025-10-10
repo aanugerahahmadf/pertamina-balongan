@@ -4,8 +4,8 @@ namespace App\Http\Controllers\Api;
 
 use App\Http\Controllers\Controller;
 use App\Models\Maintenance;
-use Illuminate\Http\Request;
 use Illuminate\Http\JsonResponse;
+use Illuminate\Http\Request;
 
 class MaintenanceApiController extends Controller
 {
@@ -39,7 +39,7 @@ class MaintenanceApiController extends Controller
 
         return response()->json([
             'success' => true,
-            'data' => $maintenances
+            'data' => $maintenances,
         ]);
     }
 
@@ -52,7 +52,7 @@ class MaintenanceApiController extends Controller
 
         return response()->json([
             'success' => true,
-            'data' => $maintenance
+            'data' => $maintenance,
         ]);
     }
 
@@ -78,7 +78,7 @@ class MaintenanceApiController extends Controller
                 'completed' => $completed,
                 'cancelled' => $cancelled,
                 'total_cost' => $costSum,
-            ]
+            ],
         ]);
     }
 }

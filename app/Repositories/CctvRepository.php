@@ -2,8 +2,8 @@
 
 namespace App\Repositories;
 
-use App\Models\Cctv;
 use App\Models\Building;
+use App\Models\Cctv;
 use App\Models\Room;
 use Illuminate\Pagination\LengthAwarePaginator;
 

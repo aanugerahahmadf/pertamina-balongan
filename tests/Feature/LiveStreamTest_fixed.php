@@ -1,7 +1,7 @@
 <?php
 
-use App\Models\User;
 use App\Models\Cctv;
+use App\Models\User;
 
 test('guests are redirected to the login page', function () {
     $response = $this->get('/livestream');
@@ -21,7 +21,7 @@ test('authenticated users can see cctv list', function () {
     $user = User::factory()->create();
     $cctv = Cctv::factory()->create([
         'name' => 'Test CCTV',
-        'status' => 'online'
+        'status' => 'online',
     ]);
     $this->actingAs($user);
 

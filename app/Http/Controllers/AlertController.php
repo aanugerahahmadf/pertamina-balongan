@@ -3,10 +3,10 @@
 namespace App\Http\Controllers;
 
 use App\Models\Alert;
-use Illuminate\Http\Request;
 use Illuminate\Http\JsonResponse;
-use Illuminate\View\View;
+use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
+use Illuminate\View\View;
 
 class AlertController extends Controller
 {
@@ -65,7 +65,7 @@ class AlertController extends Controller
 
         return response()->json([
             'message' => 'Alert acknowledged successfully',
-            'alert' => $alert->fresh()
+            'alert' => $alert->fresh(),
         ]);
     }
 
@@ -78,7 +78,7 @@ class AlertController extends Controller
 
         return response()->json([
             'message' => 'Alert resolved successfully',
-            'alert' => $alert->fresh()
+            'alert' => $alert->fresh(),
         ]);
     }
 
@@ -91,7 +91,7 @@ class AlertController extends Controller
 
         return response()->json([
             'message' => 'Alert suppressed successfully',
-            'alert' => $alert->fresh()
+            'alert' => $alert->fresh(),
         ]);
     }
 

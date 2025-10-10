@@ -4,7 +4,6 @@ namespace App\Http\Controllers\Api;
 
 use App\Http\Controllers\Controller;
 use App\Models\Building;
-use Illuminate\Http\Request;
 use Illuminate\Http\JsonResponse;
 
 class BuildingApiController extends Controller
@@ -20,7 +19,7 @@ class BuildingApiController extends Controller
 
         return response()->json([
             'success' => true,
-            'data' => $buildings
+            'data' => $buildings,
         ]);
     }
 
@@ -33,7 +32,7 @@ class BuildingApiController extends Controller
 
         return response()->json([
             'success' => true,
-            'data' => $building
+            'data' => $building,
         ]);
     }
 
@@ -53,7 +52,7 @@ class BuildingApiController extends Controller
 
         return response()->json([
             'success' => true,
-            'data' => $statistics
+            'data' => $statistics,
         ]);
     }
 }

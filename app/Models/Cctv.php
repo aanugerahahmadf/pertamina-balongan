@@ -11,7 +11,9 @@ class Cctv extends Model
     use HasFactory;
 
     public const STATUS_ONLINE = 'online';
+
     public const STATUS_OFFLINE = 'offline';
+
     public const STATUS_MAINTENANCE = 'maintenance';
 
     protected $fillable = [
@@ -69,7 +71,7 @@ class Cctv extends Model
      */
     public function getStatusBadgeClassAttribute(): string
     {
-        return match($this->status) {
+        return match ($this->status) {
             self::STATUS_ONLINE => 'bg-green-500',
             self::STATUS_OFFLINE => 'bg-red-500',
             self::STATUS_MAINTENANCE => 'bg-yellow-500',

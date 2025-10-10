@@ -8,8 +8,6 @@ class ContactExport extends BaseExport
 {
     /**
      * Get the headings for the export
-     *
-     * @return array
      */
     protected function getHeadings(): array
     {
@@ -33,8 +31,7 @@ class ContactExport extends BaseExport
     /**
      * Map a row to an array for export
      *
-     * @param Contact $contact
-     * @return array
+     * @param  Contact  $contact
      */
     protected function mapRow($contact): array
     {

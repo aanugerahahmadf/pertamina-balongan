@@ -2,11 +2,10 @@
 
 namespace App\Services;
 
-use App\Models\Cctv;
 use App\Models\Alert;
+use App\Models\Cctv;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Storage;
-use Illuminate\Support\Facades\Artisan;
 
 class HealthCheckService
 {
@@ -103,7 +102,7 @@ class HealthCheckService
             'redis' => $this->checkRedis(),
         ];
 
-        $unhealthyCount = collect($services)->filter(fn($service) => $service['status'] === 'unhealthy')->count();
+        $unhealthyCount = collect($services)->filter(fn ($service) => $service['status'] === 'unhealthy')->count();
 
         $status = 'healthy';
         if ($unhealthyCount > 0) {
@@ -182,6 +181,7 @@ class HealthCheckService
             if (config('queue.default') === 'redis') {
                 $redis = app()->make('redis');
                 $redis->ping();
+
                 return [
                     'status' => 'healthy',
                 ];

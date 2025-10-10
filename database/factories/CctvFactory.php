@@ -2,9 +2,9 @@
 
 namespace Database\Factories;
 
-use Illuminate\Database\Eloquent\Factories\Factory;
-use App\Models\Cctv;
 use App\Models\Building;
+use App\Models\Cctv;
+use Illuminate\Database\Eloquent\Factories\Factory;
 
 class CctvFactory extends Factory
 {

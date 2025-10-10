@@ -2,10 +2,10 @@
 
 namespace App\Console\Commands;
 
-use Illuminate\Console\Command;
 use App\Services\HealthCheckService;
-use App\Services\SystemMonitoringService;
 use App\Services\NotificationService;
+use App\Services\SystemMonitoringService;
+use Illuminate\Console\Command;
 
 class SystemHealthCheckCommand extends Command
 {
@@ -37,32 +37,32 @@ class SystemHealthCheckCommand extends Command
         $alertSummary = $monitoringService->getAlertSummary();
 
         // Display health status
-        $this->line('System Health Status: ' . $health['application']['status']);
-        $this->line('Database Status: ' . $health['database']['status']);
-        $this->line('Storage Status: ' . $health['storage']['status']);
-        $this->line('CCTV Status: ' . $health['cctvs']['status']);
-        $this->line('Services Status: ' . $health['services']['status']);
+        $this->line('System Health Status: '.$health['application']['status']);
+        $this->line('Database Status: '.$health['database']['status']);
+        $this->line('Storage Status: '.$health['storage']['status']);
+        $this->line('CCTV Status: '.$health['cctvs']['status']);
+        $this->line('Services Status: '.$health['services']['status']);
 
         // Display system metrics
         $this->line("\nSystem Metrics:");
-        $this->line('CPU Usage: ' . $systemMetrics['cpu_usage'] . '%');
-        $this->line('Memory Usage: ' . $systemMetrics['memory_usage']['percentage'] . '%');
-        $this->line('Disk Usage: ' . $systemMetrics['disk_usage']['percentage'] . '%');
+        $this->line('CPU Usage: '.$systemMetrics['cpu_usage'].'%');
+        $this->line('Memory Usage: '.$systemMetrics['memory_usage']['percentage'].'%');
+        $this->line('Disk Usage: '.$systemMetrics['disk_usage']['percentage'].'%');
 
         // Display CCTV health
         $this->line("\nCCTV Health:");
-        $this->line('Total CCTVs: ' . $cctvHealth['total']);
-        $this->line('Online CCTVs: ' . $cctvHealth['online']);
-        $this->line('Offline CCTVs: ' . $cctvHealth['offline']);
-        $this->line('Maintenance CCTVs: ' . $cctvHealth['maintenance']);
-        $this->line('Online Percentage: ' . $cctvHealth['online_percentage'] . '%');
+        $this->line('Total CCTVs: '.$cctvHealth['total']);
+        $this->line('Online CCTVs: '.$cctvHealth['online']);
+        $this->line('Offline CCTVs: '.$cctvHealth['offline']);
+        $this->line('Maintenance CCTVs: '.$cctvHealth['maintenance']);
+        $this->line('Online Percentage: '.$cctvHealth['online_percentage'].'%');
 
         // Display alert summary
         $this->line("\nAlert Summary:");
-        $this->line('Total Alerts: ' . $alertSummary['total']);
-        $this->line('Active Alerts: ' . $alertSummary['active']);
-        $this->line('Critical Alerts: ' . $alertSummary['critical']);
-        $this->line('High Alerts: ' . $alertSummary['high']);
+        $this->line('Total Alerts: '.$alertSummary['total']);
+        $this->line('Active Alerts: '.$alertSummary['active']);
+        $this->line('Critical Alerts: '.$alertSummary['critical']);
+        $this->line('High Alerts: '.$alertSummary['high']);
 
         // Check for critical issues
         $criticalIssues = [];
@@ -75,7 +75,7 @@ class SystemHealthCheckCommand extends Command
             $criticalIssues[] = "There are {$alertSummary['critical']} critical alerts that need immediate attention";
         }
 
-        if (!empty($criticalIssues) && $this->option('notify')) {
+        if (! empty($criticalIssues) && $this->option('notify')) {
             $this->line("\nSending notifications for critical issues...");
 
             foreach ($criticalIssues as $issue) {
@@ -86,11 +86,11 @@ class SystemHealthCheckCommand extends Command
 
         // Overall status
         $overallStatus = 'healthy';
-        if (!empty($criticalIssues)) {
+        if (! empty($criticalIssues)) {
             $overallStatus = 'critical';
-            $this->error("System health check completed with critical issues!");
+            $this->error('System health check completed with critical issues!');
         } else {
-            $this->info("System health check completed successfully. System is healthy.");
+            $this->info('System health check completed successfully. System is healthy.');
         }
 
         return $overallStatus === 'healthy' ? Command::SUCCESS : Command::FAILURE;

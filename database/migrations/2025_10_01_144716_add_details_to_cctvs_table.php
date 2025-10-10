@@ -41,7 +41,7 @@ return new class extends Migration
                 'port',
                 'resolution',
                 'fps',
-                'recording_schedule'
+                'recording_schedule',
             ]);
         });
     }

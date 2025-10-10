@@ -2,10 +2,10 @@
 
 namespace App\Providers;
 
-use Illuminate\Support\ServiceProvider;
-use Illuminate\Console\Scheduling\Schedule;
-use App\Services\CctvService;
 use App\Models\Cctv;
+use App\Services\CctvService;
+use Illuminate\Console\Scheduling\Schedule;
+use Illuminate\Support\ServiceProvider;
 
 class CctvStatusServiceProvider extends ServiceProvider
 {

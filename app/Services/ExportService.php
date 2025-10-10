@@ -3,13 +3,13 @@
 namespace App\Services;
 
 use App\Models\Building;
-use App\Models\Room;
 use App\Models\Cctv;
-use App\Models\User;
 use App\Models\Contact;
+use App\Models\Room;
+use App\Models\User;
 use App\Repositories\CctvRepository;
-use Maatwebsite\Excel\Excel;
 use Illuminate\Support\Facades\Storage;
+use Maatwebsite\Excel\Excel;
 
 class ExportService
 {
@@ -168,15 +168,15 @@ class ExportService
             ],
             [
                 'Metric' => 'Online Percentage',
-                'Value' => $cctvStats['online_percentage'] . '%',
+                'Value' => $cctvStats['online_percentage'].'%',
             ],
             [
                 'Metric' => 'Offline Percentage',
-                'Value' => $cctvStats['offline_percentage'] . '%',
+                'Value' => $cctvStats['offline_percentage'].'%',
             ],
             [
                 'Metric' => 'Maintenance Percentage',
-                'Value' => $cctvStats['maintenance_percentage'] . '%',
+                'Value' => $cctvStats['maintenance_percentage'].'%',
             ],
         ];
 
@@ -204,7 +204,7 @@ class ExportService
         }
 
         // Move file to storage
-        $storagePath = 'exports/' . $filename;
+        $storagePath = 'exports/'.$filename;
         Storage::put($storagePath, file_get_contents($tempFile));
 
         // Delete temporary file

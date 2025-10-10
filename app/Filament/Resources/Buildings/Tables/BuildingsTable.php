@@ -3,10 +3,10 @@
 namespace App\Filament\Resources\Buildings\Tables;
 
 use App\Exports\BuildingExport;
+use Filament\Actions\Action;
 use Filament\Actions\BulkActionGroup;
 use Filament\Actions\DeleteBulkAction;
 use Filament\Actions\EditAction;
-use Filament\Actions\Action;
 use Filament\Actions\ViewAction;
 use Filament\Tables\Columns\TextColumn;
 use Filament\Tables\Table;
@@ -59,7 +59,8 @@ class BuildingsTable
                     ->icon('heroicon-o-arrow-down-tray')
                     ->action(function () {
                         $buildings = \App\Models\Building::all();
-                        return Excel::download(new BuildingExport($buildings), 'buildings-' . now()->format('Y-m-d-H-i-s') . '.xlsx');
+
+                        return Excel::download(new BuildingExport($buildings), 'buildings-'.now()->format('Y-m-d-H-i-s').'.xlsx');
                     }),
                 BulkActionGroup::make([
                     DeleteBulkAction::make(),

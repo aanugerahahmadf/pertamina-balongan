@@ -2,21 +2,23 @@
 
 namespace App\Services;
 
-use Illuminate\Support\Facades\Storage;
-use Illuminate\Support\Facades\Log;
-use Illuminate\Http\UploadedFile;
 use Exception;
+use Illuminate\Http\UploadedFile;
+use Illuminate\Support\Facades\Log;
+use Illuminate\Support\Facades\Storage;
 
 class FileStorageService
 {
     public function storeRecording(string $filename, string $content, string $disk = 'local'): bool
     {
         try {
-            $path = 'recordings/' . $filename;
+            $path = 'recordings/'.$filename;
             Storage::disk($disk)->put($path, $content);
+
             return true;
         } catch (Exception $e) {
-            Log::error('Failed to store recording: ' . $e->getMessage());
+            Log::error('Failed to store recording: '.$e->getMessage());
+
             return false;
         }
     }
@@ -24,13 +26,15 @@ class FileStorageService
     public function getRecording(string $filename, string $disk = 'local'): ?string
     {
         try {
-            $path = 'recordings/' . $filename;
+            $path = 'recordings/'.$filename;
             if (Storage::disk($disk)->exists($path)) {
                 return Storage::disk($disk)->get($path);
             }
+
             return null;
         } catch (Exception $e) {
-            Log::error('Failed to retrieve recording: ' . $e->getMessage());
+            Log::error('Failed to retrieve recording: '.$e->getMessage());
+
             return null;
         }
     }
@@ -38,13 +42,15 @@ class FileStorageService
     public function deleteRecording(string $filename, string $disk = 'local'): bool
     {
         try {
-            $path = 'recordings/' . $filename;
+            $path = 'recordings/'.$filename;
             if (Storage::disk($disk)->exists($path)) {
                 return Storage::disk($disk)->delete($path);
             }
+
             return false;
         } catch (Exception $e) {
-            Log::error('Failed to delete recording: ' . $e->getMessage());
+            Log::error('Failed to delete recording: '.$e->getMessage());
+
             return false;
         }
     }
@@ -54,7 +60,7 @@ class FileStorageService
         try {
             return $file->store($directory, $disk);
         } catch (Exception $e) {
-            Log::error('Failed to store image: ' . $e->getMessage());
+            Log::error('Failed to store image: '.$e->getMessage());
             throw $e;
         }
     }
@@ -64,7 +70,7 @@ class FileStorageService
         try {
             return $file->store($directory, $disk);
         } catch (Exception $e) {
-            Log::error('Failed to store document: ' . $e->getMessage());
+            Log::error('Failed to store document: '.$e->getMessage());
             throw $e;
         }
     }
@@ -75,9 +81,11 @@ class FileStorageService
             if (Storage::disk($disk)->exists($path)) {
                 return Storage::disk($disk)->delete($path);
             }
+
             return false;
         } catch (Exception $e) {
-            Log::error('Failed to delete file: ' . $e->getMessage());
+            Log::error('Failed to delete file: '.$e->getMessage());
+
             return false;
         }
     }
@@ -90,7 +98,7 @@ class FileStorageService
         }
 
         // For other disks, return a fallback
-        return '/storage/' . $path;
+        return '/storage/'.$path;
     }
 
     public function getStorageUsage(string $disk = 'local'): array
@@ -109,7 +117,8 @@ class FileStorageService
                 'total_size_formatted' => $this->formatBytes($totalSize),
             ];
         } catch (Exception $e) {
-            Log::error('Failed to get storage usage: ' . $e->getMessage());
+            Log::error('Failed to get storage usage: '.$e->getMessage());
+
             return [
                 'total_files' => 0,
                 'total_size' => 0,
@@ -138,7 +147,8 @@ class FileStorageService
 
             return $deletedCount;
         } catch (Exception $e) {
-            Log::error('Failed to cleanup old recordings: ' . $e->getMessage());
+            Log::error('Failed to cleanup old recordings: '.$e->getMessage());
+
             return 0;
         }
     }
@@ -151,6 +161,6 @@ class FileStorageService
             $size /= 1024;
         }
 
-        return round($size, $precision) . ' ' . $units[$i];
+        return round($size, $precision).' '.$units[$i];
     }
 }

@@ -3,13 +3,13 @@
 namespace App\Exports;
 
 use Maatwebsite\Excel\Concerns\FromCollection;
+use Maatwebsite\Excel\Concerns\ShouldAutoSize;
 use Maatwebsite\Excel\Concerns\WithHeadings;
 use Maatwebsite\Excel\Concerns\WithMapping;
 use Maatwebsite\Excel\Concerns\WithStyles;
-use Maatwebsite\Excel\Concerns\ShouldAutoSize;
 use PhpOffice\PhpSpreadsheet\Worksheet\Worksheet;
 
-abstract class BaseExport implements FromCollection, WithHeadings, WithMapping, WithStyles, ShouldAutoSize
+abstract class BaseExport implements FromCollection, ShouldAutoSize, WithHeadings, WithMapping, WithStyles
 {
     protected $records;
 
@@ -26,27 +26,19 @@ abstract class BaseExport implements FromCollection, WithHeadings, WithMapping, 
         return $this->records;
     }
 
-    /**
-     * @return array
-     */
     public function headings(): array
     {
         return $this->getHeadings();
     }
 
     /**
-     * @param mixed $row
-     * @return array
+     * @param  mixed  $row
      */
     public function map($row): array
     {
         return $this->mapRow($row);
     }
 
-    /**
-     * @param Worksheet $sheet
-     * @return array
-     */
     public function styles(Worksheet $sheet): array
     {
         return [
@@ -57,16 +49,13 @@ abstract class BaseExport implements FromCollection, WithHeadings, WithMapping, 
 
     /**
      * Get the headings for the export
-     *
-     * @return array
      */
     abstract protected function getHeadings(): array;
 
     /**
      * Map a row to an array for export
      *
-     * @param mixed $row
-     * @return array
+     * @param  mixed  $row
      */
     abstract protected function mapRow($row): array;
 }

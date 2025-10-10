@@ -2,9 +2,9 @@
 
 namespace App\Repositories;
 
+use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Pagination\LengthAwarePaginator;
-use Illuminate\Database\Eloquent\Builder;
 
 abstract class BaseRepository
 {
@@ -50,12 +50,14 @@ abstract class BaseRepository
     public function update(int $id, array $data): bool
     {
         $model = $this->findOrFail($id);
+
         return $model->update($data);
     }
 
     public function delete(int $id): bool
     {
         $model = $this->findOrFail($id);
+
         return $model->delete();
     }
 

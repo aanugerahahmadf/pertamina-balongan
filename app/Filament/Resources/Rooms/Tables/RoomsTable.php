@@ -3,10 +3,10 @@
 namespace App\Filament\Resources\Rooms\Tables;
 
 use App\Exports\RoomExport;
+use Filament\Actions\Action;
 use Filament\Actions\BulkActionGroup;
 use Filament\Actions\DeleteBulkAction;
 use Filament\Actions\EditAction;
-use Filament\Actions\Action;
 use Filament\Actions\ViewAction;
 use Filament\Tables\Columns\TextColumn;
 use Filament\Tables\Table;
@@ -64,7 +64,8 @@ class RoomsTable
                     ->icon('heroicon-o-arrow-down-tray')
                     ->action(function () {
                         $rooms = \App\Models\Room::with('building')->get();
-                        return Excel::download(new RoomExport($rooms), 'rooms-' . now()->format('Y-m-d-H-i-s') . '.xlsx');
+
+                        return Excel::download(new RoomExport($rooms), 'rooms-'.now()->format('Y-m-d-H-i-s').'.xlsx');
                     }),
                 BulkActionGroup::make([
                     DeleteBulkAction::make(),

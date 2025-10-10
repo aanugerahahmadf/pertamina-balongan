@@ -31,12 +31,12 @@ class HandleCctvStatusUpdate
                 ->first();
 
             // Only create a new alert if there isn't already an active one
-            if (!$existingAlert) {
+            if (! $existingAlert) {
                 Alert::create([
                     'alertable_type' => Cctv::class,
                     'alertable_id' => $cctv->id,
                     'title' => 'CCTV Offline',
-                    'message' => 'CCTV camera went offline: ' . $cctv->name,
+                    'message' => 'CCTV camera went offline: '.$cctv->name,
                     'severity' => Alert::SEVERITY_HIGH,
                     'category' => 'hardware',
                     'source' => 'cctv_status_listener',
@@ -44,7 +44,7 @@ class HandleCctvStatusUpdate
                     'data' => [
                         'cctv_id' => $cctv->id,
                         'cctv_name' => $cctv->name,
-                    ]
+                    ],
                 ]);
             }
         }

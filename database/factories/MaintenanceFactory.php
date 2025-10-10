@@ -2,10 +2,10 @@
 
 namespace Database\Factories;
 
-use Illuminate\Database\Eloquent\Factories\Factory;
-use App\Models\Maintenance;
 use App\Models\Cctv;
+use App\Models\Maintenance;
 use App\Models\User;
+use Illuminate\Database\Eloquent\Factories\Factory;
 
 class MaintenanceFactory extends Factory
 {

@@ -2,9 +2,9 @@
 
 namespace Database\Factories;
 
-use Illuminate\Database\Eloquent\Factories\Factory;
-use App\Models\Recording;
 use App\Models\Cctv;
+use App\Models\Recording;
+use Illuminate\Database\Eloquent\Factories\Factory;
 
 class RecordingFactory extends Factory
 {
@@ -14,8 +14,8 @@ class RecordingFactory extends Factory
     {
         return [
             'cctv_id' => Cctv::factory(),
-            'filename' => 'recording_' . $this->faker->uuid . '.mp4',
-            'filepath' => 'recordings/recording_' . $this->faker->uuid . '.mp4',
+            'filename' => 'recording_'.$this->faker->uuid.'.mp4',
+            'filepath' => 'recordings/recording_'.$this->faker->uuid.'.mp4',
             'size' => $this->faker->numberBetween(1000000, 100000000),
             'duration' => $this->faker->numberBetween(60, 7200),
             'started_at' => $this->faker->dateTime,

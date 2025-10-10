@@ -2,12 +2,12 @@
 
 namespace App\Http\Controllers;
 
-use App\Models\Maintenance;
 use App\Models\Cctv;
+use App\Models\Maintenance;
 use App\Models\User;
 use App\Services\CctvService;
-use Illuminate\Http\Request;
 use Illuminate\Http\JsonResponse;
+use Illuminate\Http\Request;
 use Illuminate\View\View;
 
 class MaintenanceController extends Controller
@@ -80,7 +80,7 @@ class MaintenanceController extends Controller
 
         return response()->json([
             'message' => 'Maintenance scheduled successfully',
-            'maintenance' => $maintenance
+            'maintenance' => $maintenance,
         ], 201);
     }
 
@@ -128,7 +128,7 @@ class MaintenanceController extends Controller
 
         return response()->json([
             'message' => 'Maintenance updated successfully',
-            'maintenance' => $maintenance
+            'maintenance' => $maintenance,
         ]);
     }
 
@@ -154,7 +154,7 @@ class MaintenanceController extends Controller
 
         return response()->json([
             'message' => 'Maintenance started successfully',
-            'maintenance' => $maintenance->fresh()
+            'maintenance' => $maintenance->fresh(),
         ]);
     }
 
@@ -182,7 +182,7 @@ class MaintenanceController extends Controller
 
         return response()->json([
             'message' => 'Maintenance completed successfully',
-            'maintenance' => $maintenance->fresh()
+            'maintenance' => $maintenance->fresh(),
         ]);
     }
 
@@ -203,7 +203,7 @@ class MaintenanceController extends Controller
 
         return response()->json([
             'message' => 'Maintenance cancelled successfully',
-            'maintenance' => $maintenance->fresh()
+            'maintenance' => $maintenance->fresh(),
         ]);
     }
 

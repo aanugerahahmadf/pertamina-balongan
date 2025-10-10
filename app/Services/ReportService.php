@@ -2,13 +2,12 @@
 
 namespace App\Services;
 
-use App\Models\Cctv;
-use App\Models\Building;
-use App\Models\Room;
-use App\Models\Maintenance;
 use App\Models\Alert;
+use App\Models\Building;
+use App\Models\Cctv;
+use App\Models\Maintenance;
+use App\Models\Room;
 use Illuminate\Support\Facades\Storage;
-use Illuminate\Support\Facades\DB;
 
 class ReportService
 {
@@ -87,7 +86,7 @@ class ReportService
 
     protected function generateReport(string $reportType, array $data, string $format): string
     {
-        $filename = "reports/{$reportType}_" . now()->format('Y-m-d_H-i-s');
+        $filename = "reports/{$reportType}_".now()->format('Y-m-d_H-i-s');
 
         switch ($format) {
             case 'pdf':
@@ -103,8 +102,9 @@ class ReportService
     protected function generateHtmlReport(string $filename, array $data): string
     {
         $content = view('reports.html', $data)->render();
-        $filepath = $filename . '.html';
+        $filepath = $filename.'.html';
         Storage::put($filepath, $content);
+
         return Storage::path($filepath);
     }
 
@@ -113,8 +113,9 @@ class ReportService
         // For PDF generation, you would typically use a library like DomPDF or TCPDF
         // For now, we'll just generate HTML and change the extension
         $content = view('reports.html', $data)->render();
-        $filepath = $filename . '.pdf';
+        $filepath = $filename.'.pdf';
         Storage::put($filepath, $content);
+
         return Storage::path($filepath);
     }
 
@@ -122,8 +123,9 @@ class ReportService
     {
         // For CSV reports, we would need to flatten the data structure
         // For now, we'll just generate a simple CSV with basic data
-        $filepath = $filename . '.csv';
-        Storage::put($filepath, "Report generated at: " . now()->toISOString());
+        $filepath = $filename.'.csv';
+        Storage::put($filepath, 'Report generated at: '.now()->toISOString());
+
         return Storage::path($filepath);
     }
 

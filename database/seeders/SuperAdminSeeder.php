@@ -2,9 +2,8 @@
 
 namespace Database\Seeders;
 
-use Illuminate\Database\Console\Seeds\WithoutModelEvents;
-use Illuminate\Database\Seeder;
 use App\Models\User;
+use Illuminate\Database\Seeder;
 use Spatie\Permission\Models\Role;
 
 class SuperAdminSeeder extends Seeder
@@ -19,6 +18,7 @@ class SuperAdminSeeder extends Seeder
             'email' => 'admin@pertamina.com',
         ], [
             'name' => 'Super Admin',
+            'username' => 'admin',
             'password' => bcrypt('password'),
         ]);
 

@@ -2,8 +2,8 @@
 
 namespace App\Services;
 
-use App\Models\Cctv;
 use App\Events\CctvStatusUpdated;
+use App\Models\Cctv;
 use Illuminate\Support\Facades\Log;
 use Symfony\Component\Process\Process;
 
@@ -161,5 +161,3 @@ class FfmpegStreamService
         return '/recordings/'.$filename;
     }
 }
-
-

@@ -1,10 +1,10 @@
 <?php
+
 // Simple test script to verify streaming functionality
 
 require_once 'vendor/autoload.php';
 
 use App\Models\Cctv;
-use App\Services\FfmpegStreamService;
 
 // Check if we have CCTVs
 echo "Checking CCTV database...\n";
@@ -20,7 +20,7 @@ if ($cctvCount > 0) {
     $dirs = ['live', 'screenshots', 'recordings'];
     foreach ($dirs as $dir) {
         $path = "public/{$dir}";
-        if (!is_dir($path)) {
+        if (! is_dir($path)) {
             echo "Creating directory: {$path}\n";
             mkdir($path, 0755, true);
         } else {

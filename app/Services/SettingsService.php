@@ -12,6 +12,7 @@ class SettingsService
     public function get(string $key, $default = null)
     {
         $settings = $this->getAll();
+
         return $settings[$key] ?? $default;
     }
 
@@ -99,7 +100,7 @@ class SettingsService
         $groupSettings = [];
 
         foreach ($allSettings as $key => $value) {
-            if (str_starts_with($key, $group . '_')) {
+            if (str_starts_with($key, $group.'_')) {
                 $groupSettings[$key] = $value;
             }
         }

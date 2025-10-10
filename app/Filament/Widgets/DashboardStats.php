@@ -2,7 +2,10 @@
 
 namespace App\Filament\Widgets;
 
-use App\Models\{Building, Room, Cctv, User};
+use App\Models\Building;
+use App\Models\Cctv;
+use App\Models\Room;
+use App\Models\User;
 use Filament\Widgets\StatsOverviewWidget;
 use Filament\Widgets\StatsOverviewWidget\Stat;
 
@@ -12,9 +15,9 @@ class DashboardStats extends StatsOverviewWidget
     {
         $totalBuildings = Building::count();
         $totalRooms = Room::count();
-        $online = Cctv::where('status','online')->count();
-        $offline = Cctv::where('status','offline')->count();
-        $maintenance = Cctv::where('status','maintenance')->count();
+        $online = Cctv::where('status', 'online')->count();
+        $offline = Cctv::where('status', 'offline')->count();
+        $maintenance = Cctv::where('status', 'maintenance')->count();
         $users = User::count();
 
         return [

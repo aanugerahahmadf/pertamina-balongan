@@ -2,34 +2,35 @@
 
 namespace App\Services;
 
-use Illuminate\Support\Facades\Artisan;
-use Illuminate\Support\Facades\Storage;
-use Illuminate\Support\Facades\Log;
-use Illuminate\Support\Facades\File;
 use Exception;
+use Illuminate\Support\Facades\File;
+use Illuminate\Support\Facades\Log;
+use Illuminate\Support\Facades\Storage;
 
 class BackupService
 {
     protected string $backupPath;
+
     protected string $databaseBackupPath;
+
     protected string $filesBackupPath;
 
     public function __construct()
     {
         $this->backupPath = storage_path('app/backups');
-        $this->databaseBackupPath = $this->backupPath . '/database';
-        $this->filesBackupPath = $this->backupPath . '/files';
+        $this->databaseBackupPath = $this->backupPath.'/database';
+        $this->filesBackupPath = $this->backupPath.'/files';
 
         // Create backup directories if they don't exist
-        if (!File::exists($this->backupPath)) {
+        if (! File::exists($this->backupPath)) {
             File::makeDirectory($this->backupPath, 0755, true);
         }
 
-        if (!File::exists($this->databaseBackupPath)) {
+        if (! File::exists($this->databaseBackupPath)) {
             File::makeDirectory($this->databaseBackupPath, 0755, true);
         }
 
-        if (!File::exists($this->filesBackupPath)) {
+        if (! File::exists($this->filesBackupPath)) {
             File::makeDirectory($this->filesBackupPath, 0755, true);
         }
     }
@@ -37,8 +38,8 @@ class BackupService
     public function backupDatabase(): bool
     {
         try {
-            $filename = 'database_backup_' . now()->format('Y-m-d_H-i-s') . '.sql';
-            $filepath = $this->databaseBackupPath . '/' . $filename;
+            $filename = 'database_backup_'.now()->format('Y-m-d_H-i-s').'.sql';
+            $filepath = $this->databaseBackupPath.'/'.$filename;
 
             // For SQLite, we can just copy the database file
             if (config('database.default') === 'sqlite') {
@@ -46,6 +47,7 @@ class BackupService
                 if (File::exists($databasePath)) {
                     File::copy($databasePath, $filepath);
                     Log::info("Database backup created: {$filepath}");
+
                     return true;
                 }
             }
@@ -54,10 +56,12 @@ class BackupService
             // For example, for MySQL:
             // mysqldump -u username -p password database_name > $filepath
 
-            Log::warning("Database backup not implemented for current database driver");
+            Log::warning('Database backup not implemented for current database driver');
+
             return false;
         } catch (Exception $e) {
-            Log::error("Database backup failed: " . $e->getMessage());
+            Log::error('Database backup failed: '.$e->getMessage());
+
             return false;
         }
     }
@@ -65,22 +69,25 @@ class BackupService
     public function backupFiles(): bool
     {
         try {
-            $filename = 'files_backup_' . now()->format('Y-m-d_H-i-s') . '.zip';
-            $filepath = $this->filesBackupPath . '/' . $filename;
+            $filename = 'files_backup_'.now()->format('Y-m-d_H-i-s').'.zip';
+            $filepath = $this->filesBackupPath.'/'.$filename;
 
             // Create a zip archive of the storage directory
-            $zip = new \ZipArchive();
-            if ($zip->open($filepath, \ZipArchive::CREATE) === TRUE) {
+            $zip = new \ZipArchive;
+            if ($zip->open($filepath, \ZipArchive::CREATE) === true) {
                 $this->addFilesToZip($zip, storage_path('app'), 'app');
                 $zip->close();
                 Log::info("Files backup created: {$filepath}");
+
                 return true;
             }
 
-            Log::error("Failed to create zip archive for files backup");
+            Log::error('Failed to create zip archive for files backup');
+
             return false;
         } catch (Exception $e) {
-            Log::error("Files backup failed: " . $e->getMessage());
+            Log::error('Files backup failed: '.$e->getMessage());
+
             return false;
         }
     }
@@ -91,7 +98,7 @@ class BackupService
 
         foreach ($files as $file) {
             $relativePath = str_replace($folder, '', $file->getPathname());
-            $zip->addFile($file->getPathname(), $localName . $relativePath);
+            $zip->addFile($file->getPathname(), $localName.$relativePath);
         }
     }
 
@@ -148,18 +155,21 @@ class BackupService
     public function deleteBackup(string $filename, string $type): bool
     {
         try {
-            $path = $this->backupPath . '/' . $type . '/' . $filename;
+            $path = $this->backupPath.'/'.$type.'/'.$filename;
 
             if (File::exists($path)) {
                 File::delete($path);
                 Log::info("Backup deleted: {$path}");
+
                 return true;
             }
 
             Log::warning("Backup not found: {$path}");
+
             return false;
         } catch (Exception $e) {
-            Log::error("Failed to delete backup: " . $e->getMessage());
+            Log::error('Failed to delete backup: '.$e->getMessage());
+
             return false;
         }
     }
@@ -184,7 +194,8 @@ class BackupService
 
             return $deletedCount;
         } catch (Exception $e) {
-            Log::error("Failed to cleanup old backups: " . $e->getMessage());
+            Log::error('Failed to cleanup old backups: '.$e->getMessage());
+
             return 0;
         }
     }
@@ -196,8 +207,8 @@ class BackupService
         $totalBackups = count($backups);
         $totalSize = array_sum(array_column($backups, 'size'));
 
-        $databaseBackups = array_filter($backups, fn($backup) => $backup['type'] === 'database');
-        $filesBackups = array_filter($backups, fn($backup) => $backup['type'] === 'files');
+        $databaseBackups = array_filter($backups, fn ($backup) => $backup['type'] === 'database');
+        $filesBackups = array_filter($backups, fn ($backup) => $backup['type'] === 'files');
 
         return [
             'total_backups' => $totalBackups,
@@ -217,6 +228,6 @@ class BackupService
             $size /= 1024;
         }
 
-        return round($size, $precision) . ' ' . $units[$i];
+        return round($size, $precision).' '.$units[$i];
     }
 }

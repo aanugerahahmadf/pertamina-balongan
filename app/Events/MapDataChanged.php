@@ -13,7 +13,9 @@ class MapDataChanged implements ShouldBroadcast
     use Dispatchable, InteractsWithSockets, SerializesModels;
 
     public string $entity;
+
     public string $action;
+
     public array $payload;
 
     public function __construct(string $entity, string $action, array $payload = [])
@@ -33,5 +35,3 @@ class MapDataChanged implements ShouldBroadcast
         return 'maps.data.changed';
     }
 }
-
-

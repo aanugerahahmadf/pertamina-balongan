@@ -16,13 +16,13 @@ class PermissionMiddleware
      */
     public function handle(Request $request, Closure $next, string $permission): Response
     {
-        if (!Auth::check()) {
+        if (! Auth::check()) {
             return redirect('login');
         }
 
         $user = Auth::user();
 
-        if (!$user->can($permission)) {
+        if (! $user->can($permission)) {
             abort(403, 'Unauthorized action.');
         }
 

@@ -2,8 +2,8 @@
 
 namespace App\Console\Commands;
 
-use Illuminate\Console\Command;
 use App\Models\Cctv;
+use Illuminate\Console\Command;
 
 class TestStreaming extends Command
 {
@@ -39,7 +39,7 @@ class TestStreaming extends Command
             $dirs = ['live', 'screenshots', 'recordings'];
             foreach ($dirs as $dir) {
                 $path = "public/{$dir}";
-                if (!is_dir($path)) {
+                if (! is_dir($path)) {
                     $this->info("Creating directory: {$path}");
                     mkdir($path, 0755, true);
                 } else {

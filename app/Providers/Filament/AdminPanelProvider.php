@@ -2,6 +2,11 @@
 
 namespace App\Providers\Filament;
 
+use App\Filament\Widgets\CctvOperationalTable;
+use App\Filament\Widgets\CctvStatusChart;
+use App\Filament\Widgets\DashboardStats;
+use App\Filament\Widgets\OfflineAlerts;
+use App\Http\Middleware\EnsureSuperAdmin;
 use Filament\Http\Middleware\Authenticate;
 use Filament\Http\Middleware\AuthenticateSession;
 use Filament\Http\Middleware\DisableBladeIconComponents;
@@ -10,23 +15,12 @@ use Filament\Pages\Dashboard;
 use Filament\Panel;
 use Filament\PanelProvider;
 use Filament\Support\Colors\Color;
-use Filament\Widgets\AccountWidget;
-use Filament\Widgets\FilamentInfoWidget;
-use App\Filament\Widgets\DashboardStats;
-use App\Filament\Widgets\CctvStatusChart;
-use App\Filament\Widgets\CctvOperationalTable;
-use App\Filament\Widgets\OfflineAlerts;
-use Filament\Navigation\MenuItem;
-use App\Models\Notification as UiNotification;
 use Illuminate\Cookie\Middleware\AddQueuedCookiesToResponse;
 use Illuminate\Cookie\Middleware\EncryptCookies;
 use Illuminate\Foundation\Http\Middleware\VerifyCsrfToken;
 use Illuminate\Routing\Middleware\SubstituteBindings;
 use Illuminate\Session\Middleware\StartSession;
 use Illuminate\View\Middleware\ShareErrorsFromSession;
-use App\Http\Middleware\EnsureSuperAdmin;
-use Illuminate\Support\Facades\Schema;
-use Illuminate\Support\Facades\Auth;
 
 class AdminPanelProvider extends PanelProvider
 {

@@ -5,8 +5,6 @@ namespace App\Events;
 use App\Models\Cctv;
 use Illuminate\Broadcasting\Channel;
 use Illuminate\Broadcasting\InteractsWithSockets;
-use Illuminate\Broadcasting\PresenceChannel;
-use Illuminate\Broadcasting\PrivateChannel;
 use Illuminate\Contracts\Broadcasting\ShouldBroadcast;
 use Illuminate\Foundation\Events\Dispatchable;
 use Illuminate\Queue\SerializesModels;
@@ -15,9 +13,7 @@ class CctvStatusUpdated implements ShouldBroadcast
 {
     use Dispatchable, InteractsWithSockets, SerializesModels;
 
-    public function __construct(public Cctv $cctv)
-    {
-    }
+    public function __construct(public Cctv $cctv) {}
 
     public function broadcastOn(): array
     {
@@ -39,5 +35,3 @@ class CctvStatusUpdated implements ShouldBroadcast
         ];
     }
 }
-
-

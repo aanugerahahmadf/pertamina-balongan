@@ -11,9 +11,9 @@ class CctvStatusChart extends ChartWidget
 
     protected function getData(): array
     {
-        $online = Cctv::where('status','online')->count();
-        $offline = Cctv::where('status','offline')->count();
-        $maintenance = Cctv::where('status','maintenance')->count();
+        $online = Cctv::where('status', 'online')->count();
+        $offline = Cctv::where('status', 'offline')->count();
+        $maintenance = Cctv::where('status', 'maintenance')->count();
 
         return [
             'labels' => ['Online', 'Offline', 'Maintenance'],
@@ -21,8 +21,8 @@ class CctvStatusChart extends ChartWidget
                 [
                     'label' => 'CCTV Status',
                     'data' => [$online, $offline, $maintenance],
-                    'backgroundColor' => ['#10B981','#EF4444','#F59E0B'],
-                    'borderColor' => ['#10B981','#EF4444','#F59E0B'],
+                    'backgroundColor' => ['#10B981', '#EF4444', '#F59E0B'],
+                    'borderColor' => ['#10B981', '#EF4444', '#F59E0B'],
                 ],
             ],
         ];

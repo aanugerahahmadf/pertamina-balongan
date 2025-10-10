@@ -2,10 +2,9 @@
 
 namespace App\Filament\Resources\Rooms\Schemas;
 
+use Filament\Forms\Components\FileUpload;
 use Filament\Forms\Components\Select;
 use Filament\Forms\Components\TextInput;
-use Filament\Forms\Components\Textarea;
-use Filament\Forms\Components\FileUpload;
 use Filament\Schemas\Schema;
 
 class RoomForm
@@ -32,13 +31,7 @@ class RoomForm
                     ->placeholder('https://.../icon.png')
                     ->default('https://cdn.jsdelivr.net/gh/atisawd/boxicons/svg/solid/bxs-cctv.svg')
                     ->helperText('Kosongkan untuk pakai ikon CCTV bulat bawaan. Jika diisi, gunakan URL ikon kustom.'),
-                FileUpload::make('marker_icon_path')
-                    ->label('Upload Icon (opsional)')
-                    ->image()
-                    ->directory('uploads/icons')
-                    ->disk('public')
-                    ->imageEditor()
-                    ->helperText('Jika diupload, UI Maps akan memakai ikon ini untuk marker Room.'),
+
             ]);
     }
 }

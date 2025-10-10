@@ -3,10 +3,10 @@
 namespace App\Filament\Resources\Cctvs\Tables;
 
 use App\Exports\CctvExport;
+use Filament\Actions\Action;
 use Filament\Actions\BulkActionGroup;
 use Filament\Actions\DeleteBulkAction;
 use Filament\Actions\EditAction;
-use Filament\Actions\Action;
 use Filament\Actions\ViewAction;
 use Filament\Tables\Columns\TextColumn;
 use Filament\Tables\Table;
@@ -75,14 +75,14 @@ class CctvsTable
                     ->color('info')
                     ->size('xl')
                     ->extraAttributes([
-                        'class' => 'shadow-lg'
+                        'class' => 'shadow-lg',
                     ]),
                 EditAction::make()
                     ->iconButton()
                     ->color('warning')
                     ->size('xl')
                     ->extraAttributes([
-                        'class' => 'shadow-lg'
+                        'class' => 'shadow-lg',
                     ]),
                 Action::make('live_stream')
                     ->icon('heroicon-o-video-camera')
@@ -90,7 +90,7 @@ class CctvsTable
                     ->size('xl')
                     ->iconButton()
                     ->extraAttributes([
-                        'class' => 'shadow-lg'
+                        'class' => 'shadow-lg',
                     ])
                     ->url(fn ($record) => \App\Filament\Resources\Cctvs\CctvResource::getUrl('live-stream', ['record' => $record])),
             ])
@@ -100,7 +100,8 @@ class CctvsTable
                     ->icon('heroicon-o-arrow-down-tray')
                     ->action(function () {
                         $cctvs = \App\Models\Cctv::with(['building', 'room'])->get();
-                        return Excel::download(new CctvExport($cctvs), 'cctvs-' . now()->format('Y-m-d-H-i-s') . '.xlsx');
+
+                        return Excel::download(new CctvExport($cctvs), 'cctvs-'.now()->format('Y-m-d-H-i-s').'.xlsx');
                     }),
                 BulkActionGroup::make([
                     DeleteBulkAction::make(),

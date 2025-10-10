@@ -2,11 +2,11 @@
 
 namespace App\Services;
 
-use Illuminate\Support\Facades\Redis;
-use Illuminate\Support\Facades\Broadcast;
 use App\Events\CctvStatusUpdated;
-use App\Events\SystemMetricsUpdated;
 use App\Events\StreamingStatusChanged;
+use App\Events\SystemMetricsUpdated;
+use Illuminate\Support\Facades\Broadcast;
+use Illuminate\Support\Facades\Redis;
 
 class RealtimeBroadcastService
 {
@@ -33,10 +33,10 @@ class RealtimeBroadcastService
 
         // Broadcast to multiple channels for different client types
         Broadcast::to('cctv-monitoring')->fire(new CctvStatusUpdated($data));
-        
+
         // Store in Redis for persistence
         Redis::setex("cctv:{$cctv->id}:status", 3600, json_encode($data));
-        
+
         // Update global counters
         $this->updateGlobalCounters();
     }
@@ -57,7 +57,7 @@ class RealtimeBroadcastService
         ];
 
         Broadcast::to('dashboard-monitoring')->fire(new SystemMetricsUpdated($metrics));
-        
+
         // Store metrics in Redis with sliding window
         Redis::lpush('system_metrics', json_encode($metrics));
         Redis::ltrim('system_metrics', 0, 99); // Keep last 100 data points
@@ -78,7 +78,7 @@ class RealtimeBroadcastService
         ];
 
         Broadcast::to('streaming-monitoring')->fire(new StreamingStatusChanged($data));
-        
+
         // Store streaming status
         Redis::setex("stream:{$streamId}:status", 1800, json_encode($data));
     }
@@ -93,16 +93,16 @@ class RealtimeBroadcastService
             'message' => $message,
             'context' => $context,
             'severity' => $this->determineSeverity($type),
-            'timestamp' =>现在已经()->toISOString(),
+            'timestamp' => 现在已经()->toISOString(),
             'category' => 'emergency_alert',
         ];
 
         // Broadcast to all connected clients immediately
         Broadcast::to('emergency-alerts')->fire(new EmergencyAlert($data));
-        
+
         // Send push notifications if enabled
         $this->sendPushNotifications($data);
-        
+
         // Log for audit trail
         \Log::critical('Emergency Alert Broadcast', $data);
     }
@@ -114,8 +114,10 @@ class RealtimeBroadcastService
     {
         $building = \App\Models\Building::with(['rooms.cctvs'])
             ->find($buildingId);
-            
-        if (!$building) return;
+
+        if (! $building) {
+            return;
+        }
 
         $data = [
             'building_id' => $building->id,
@@ -124,7 +126,7 @@ class RealtimeBroadcastService
                 'latitude' => $building->latitude,
                 'longitude' => $building->longitude,
             ],
-            'rooms_data' => $building->rooms->map(fn($room) => [
+            'rooms_data' => $building->rooms->map(fn ($room) => [
                 'id' => $room->id,
                 'name' => $room->name,
                 'cctv_count' => $room->cctvs->count(),
@@ -153,7 +155,7 @@ class RealtimeBroadcastService
     private function processRedisMessage(string $message, string $channel): void
     {
         $data = json_decode($message, true);
-        
+
         switch ($channel) {
             case 'cctv-updates':
                 $this->handleCctvUpdate($data);
@@ -180,7 +182,7 @@ class RealtimeBroadcastService
         ];
 
         Broadcast::to('power-monitoring')->fire(new PowerStatusUpdated($data));
-        
+
         // Store power status
         Redis::setex('power_status', 300, json_encode($data));
     }
@@ -226,7 +228,7 @@ class RealtimeBroadcastService
         $onlineCount = \App\Models\Cctv::where('status', 'online')->count();
         $offlineCount = \App\Models\Cctv::where('status', 'offline')->count();
         $maintenanceCount = \App\Models\Cctv::where('status', 'maintenance')->count();
-        
+
         Redis::hset('cctv_counters', [
             'online' => $onlineCount,
             'offline' => $offlineCount,
@@ -238,6 +240,7 @@ class RealtimeBroadcastService
     private function getCpuUsage(): float
     {
         $load = sys_getloadavg();
+
         return round($load[0] ?? 0, 2);
     }
 
@@ -246,19 +249,20 @@ class RealtimeBroadcastService
         $meminfo = file_get_contents('/proc/meminfo');
         preg_match('/MemTotal:\s+(\d+)/', $meminfo, $total);
         preg_match('/MemAvailable:\s+(\d+)/', $meminfo, $available);
-        
+
         $used = ($total[1] ?? 0) - ($available[1] ?? 0);
-        
+
         return [
             'total' => ($total[1] ?? 0) * 1024,
             'used' => $used * 1024,
-            'percentage' => round(($used / ($total[1] ?? 1)) * 100, 2)
+            'percentage' => round(($used / ($total[1] ?? 1)) * 100, 2),
         ];
     }
 
     private function getDatabaseConnections(): int
     {
         $result = \DB::select("SHOW STATUS LIKE 'Threads_connected'");
+
         return $result[0]->Value ?? 0;
     }
 
@@ -271,7 +275,7 @@ class RealtimeBroadcastService
     {
         $hits = Redis::get('cache_hits') ?? 0;
         $total = Redis::get('cache_total_requests') ?? 1;
-        
+
         return $total > 0 ? round(($hits / $total) * 100, 2) : 0;
     }
 
@@ -284,7 +288,7 @@ class RealtimeBroadcastService
             'equipment_failure' => 'medium',
             'maintenance_required' => 'low',
         ];
-        
+
         return $severityMap[$type] ?? 'medium';
     }
 
@@ -302,22 +306,22 @@ class RealtimeBroadcastService
             'thunderstorm' => [
                 'Protect outdoor CCTV cameras',
                 'Monitor for potential power flickers',
-                'Check weatherproofing on equipment'
+                'Check weatherproofing on equipment',
             ],
             'heavy_rain' => [
                 'Clear drainage around camera areas',
-                'Monitor for flooding near equipment'
+                'Monitor for flooding near equipment',
             ],
             'high_wind' => [
                 'Secure loose camera mounts',
-                'Check for debris near cameras'
+                'Check for debris near cameras',
             ],
             'extreme_heat' => [
                 'Monitor camera temperature',
-                'Ensure adequate ventilation'
-            ]
+                'Ensure adequate ventilation',
+            ],
         ];
-        
+
         return $recommendations[$condition] ?? ['Monitor conditions', 'Check equipment status'];
     }
 

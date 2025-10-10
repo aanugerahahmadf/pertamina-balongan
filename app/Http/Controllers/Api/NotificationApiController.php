@@ -4,8 +4,8 @@ namespace App\Http\Controllers\Api;
 
 use App\Http\Controllers\Controller;
 use App\Models\Notification;
-use Illuminate\Http\Request;
 use Illuminate\Http\JsonResponse;
+use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Log;
 
 class NotificationApiController extends Controller
@@ -18,15 +18,16 @@ class NotificationApiController extends Controller
         try {
             $user = $request->user();
 
-            if (!$user) {
+            if (! $user) {
                 Log::warning('Unauthenticated request to notifications API');
+
                 return response()->json([
                     'success' => false,
-                    'message' => 'Unauthenticated'
+                    'message' => 'Unauthenticated',
                 ], 401);
             }
 
-            Log::info('Fetching notifications for user: ' . $user->id);
+            Log::info('Fetching notifications for user: '.$user->id);
 
             $notifications = Notification::where('user_id', $user->id)
                 ->orderBy('created_at', 'desc')
@@ -47,7 +48,7 @@ class NotificationApiController extends Controller
                 }
 
                 // Handle case where message might be in the notification itself
-                if (!$message && isset($notification->message)) {
+                if (! $message && isset($notification->message)) {
                     $message = $notification->message;
                 }
 
@@ -63,7 +64,7 @@ class NotificationApiController extends Controller
                 ];
             });
 
-            Log::info('Found ' . $notifications->count() . ' notifications for user: ' . $user->id);
+            Log::info('Found '.$notifications->count().' notifications for user: '.$user->id);
 
             return response()->json([
                 'success' => true,
@@ -73,17 +74,17 @@ class NotificationApiController extends Controller
                     'last_page' => $notifications->lastPage(),
                     'per_page' => $notifications->perPage(),
                     'total' => $notifications->total(),
-                ]
+                ],
             ]);
         } catch (\Exception $e) {
-            Log::error('Error fetching notifications: ' . $e->getMessage(), [
+            Log::error('Error fetching notifications: '.$e->getMessage(), [
                 'exception' => $e,
-                'user_id' => $request->user()?->id
+                'user_id' => $request->user()?->id,
             ]);
 
             return response()->json([
                 'success' => false,
-                'message' => 'Error fetching notifications'
+                'message' => 'Error fetching notifications',
             ], 500);
         }
     }

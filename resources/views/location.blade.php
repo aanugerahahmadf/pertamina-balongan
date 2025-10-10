@@ -6,8 +6,8 @@
             <h1 class="text-3xl md:text-4xl font-extrabold">Location</h1>
                 <div class="flex items-center gap-2 relative">
                     <div class="relative">
-                        <input id="q" class="px-3 py-2 rounded-lg bg-white/5 border border-white/10 pr-10" placeholder="Cari gedung..." />
-                        <i class="bx bx-search absolute right-3 top-1/2 -translate-y-1/2 text-white/50"></i>
+                        <input id="q" class="px-3 py-2 rounded-lg bg-white/5 border-2 border-gray-300 dark:border-white/10 pr-10 text-gray-900 dark:text-white placeholder-gray-500 dark:placeholder-white/50 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500" placeholder="Cari gedung..." />
+                        <i class="bx bx-search absolute right-3 top-1/2 -translate-y-1/2 text-gray-500 dark:text-white/70"></i>
                         <div id="q-suggest" class="hidden absolute right-0 mt-2 w-72 bg-black/70 border border-white/10 rounded-xl backdrop-blur-md shadow-2xl overflow-hidden z-10"></div>
                     </div>
                     <div id="f-online" class="px-4 py-2 rounded-full text-sm font-medium bg-gradient-to-r from-green-500 to-green-600 hover:from-green-600 hover:to-green-700 text-white shadow-lg hover:shadow-green-500/25 transform hover:scale-105 transition-all duration-300 cursor-pointer border border-green-400/50">
@@ -25,17 +25,16 @@
         </div>
     </div>
 
-    @push('scripts')
     <script>
         let DATA = { buildings: [] };
         function el(html){ const t=document.createElement('template'); t.innerHTML=html.trim(); return t.content.firstChild; }
 
         async function fetchLocation(){
-            const res = await fetch('/location-data');
-            DATA = await res.json();
-            renderBuildings(DATA.buildings||[]);
-            // Auto-expand based on URL params (?building=ID&room=ID)
             try {
+                const res = await fetch('/location-data', { headers: { 'Accept': 'application/json' } });
+                DATA = await res.json();
+                renderBuildings(DATA.buildings||[]);
+                // Auto-expand based on URL params (?building=ID&room=ID)
                 const params = new URLSearchParams(location.search);
                 const bid = parseInt(params.get('building'));
                 const rid = parseInt(params.get('room'));
@@ -43,12 +42,13 @@
                     renderRooms(bid);
                     if (rid) {
                         renderCctvs(bid, rid);
-                        // Scroll target into view
                         const target = document.getElementById(`cctvs-${bid}-${rid}`) || document.getElementById(`rooms-${bid}`);
                         if (target) target.scrollIntoView({ behavior: 'smooth', block: 'start' });
                     }
                 }
-            } catch(_) {}
+            } catch (e) {
+                console.error('Failed to load location-data', e);
+            }
         }
 
         function renderBuildings(items){
@@ -59,9 +59,7 @@
                     <div class="font-semibold">${b.name}</div>
                     <div class="text-white/60 text-sm mt-1">Rooms: ${b.rooms_count||0} | CCTVs: ${b.cctvs_count||0}</div>
                     <div class="mt-3 flex gap-2">
-                        <button class="px-4 py-2 rounded-lg bg-gradient-to-r from-blue-500 to-blue-600 hover:from-blue-600 hover:to-blue-700 text-white text-sm font-medium shadow-lg hover:shadow-blue-500/25 transform hover:scale-105 transition-all duration-300 cursor-pointer border border-blue-400/50" data-open-rooms="${b.id}">
-                            <i class="bx bxs-door-open mr-1"></i>Rooms
-                        </button>
+                        <a href="/rooms?building=${b.id}" class="block px-4 py-3 rounded-lg bg-gradient-to-r from-blue-500 to-blue-600 hover:from-blue-600 hover:to-blue-700 text-white text-sm font-semibold tracking-wide text-center shadow-lg hover:shadow-blue-500/25 transition-all duration-300 border border-blue-400/50 w-full">Rooms</a>
                         <a href="/maps" class="px-4 py-2 rounded-lg bg-gradient-to-r from-green-500 to-green-600 hover:from-green-600 hover:to-green-700 text-white text-sm font-medium shadow-lg hover:shadow-green-500/25 transform hover:scale-105 transition-all duration-300 cursor-pointer border border-green-400/50">
                             <i class="bx bxs-map mr-1"></i>Lihat di Maps
                         </a>
@@ -231,15 +229,12 @@
             }
         });
 
-        // realtime refresh
-        window.addEventListener('cctv-status', async () => {
-            await fetchLocation();
-        });
-        window.addEventListener('maps-data-changed', async () => {
-            await fetchLocation();
-        });
+        // realtime refresh events
+        window.addEventListener('cctv-status', fetchLocation);
+        window.addEventListener('maps-data-changed', fetchLocation);
 
+        document.addEventListener('DOMContentLoaded', fetchLocation);
+        // Also run immediately in case the event didn't fire
         fetchLocation();
     </script>
-    @endpush
 </x-layouts.app>

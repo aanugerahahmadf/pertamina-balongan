@@ -17,5 +17,3 @@ class Contact extends Model
         'instagram',
     ];
 }
-
-

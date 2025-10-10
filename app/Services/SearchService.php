@@ -2,14 +2,13 @@
 
 namespace App\Services;
 
+use App\Models\Alert;
 use App\Models\Building;
-use App\Models\Room;
 use App\Models\Cctv;
-use App\Models\User;
 use App\Models\Contact;
 use App\Models\Maintenance;
-use App\Models\Alert;
-use Illuminate\Database\Eloquent\Builder;
+use App\Models\Room;
+use App\Models\User;
 use Illuminate\Pagination\LengthAwarePaginator;
 
 class SearchService
@@ -126,6 +125,6 @@ class SearchService
         ];
 
         // Filter out empty results
-        return array_filter($results, fn($items) => !empty($items));
+        return array_filter($results, fn ($items) => ! empty($items));
     }
 }

@@ -8,7 +8,6 @@ use App\Services\FfmpegStreamService;
 use Filament\Actions\Action;
 use Filament\Tables;
 use Filament\Tables\Columns\TextColumn;
-use Filament\Tables\Filters\SelectFilter;
 use Filament\Widgets\TableWidget as BaseWidget;
 
 class CctvOperationalTable extends BaseWidget
@@ -19,7 +18,7 @@ class CctvOperationalTable extends BaseWidget
     {
         return $table
             ->query(
-                Cctv::query()->with(['building:id,name','room:id,name'])
+                Cctv::query()->with(['building:id,name', 'room:id,name'])
                     ->latest('updated_at')
             )
             ->columns([

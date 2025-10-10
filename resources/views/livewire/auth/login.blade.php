@@ -110,7 +110,7 @@ new #[Layout('components.layouts.auth')] class extends Component {
         <x-app-logo />
     </div>
 
-    <x-auth-header :title="__('Log in to your account')" :description="__('Enter your email and password below to log in')" />
+    <x-auth-header :title="__('Log in to your account')" :description="__('Enter your email or username and password below to log in')" />
 
     <!-- Session Status -->
     <x-auth-session-status class="text-center" :status="session('status')" />
@@ -124,7 +124,7 @@ new #[Layout('components.layouts.auth')] class extends Component {
                 type="text"
                 required
                 autofocus
-                autocomplete="email"
+                autocomplete="username"
             />
         </div>
 

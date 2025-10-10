@@ -8,8 +8,6 @@ class BuildingExport extends BaseExport
 {
     /**
      * Get the headings for the export
-     *
-     * @return array
      */
     protected function getHeadings(): array
     {
@@ -28,8 +26,7 @@ class BuildingExport extends BaseExport
     /**
      * Map a row to an array for export
      *
-     * @param Building $building
-     * @return array
+     * @param  Building  $building
      */
     protected function mapRow($building): array
     {

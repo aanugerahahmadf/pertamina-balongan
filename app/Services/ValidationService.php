@@ -167,7 +167,7 @@ class ValidationService
 
         // For updates, adjust rules
         if ($id) {
-            $rules['email'] = 'sometimes|email|max:255|unique:users,email,' . $id;
+            $rules['email'] = 'sometimes|email|max:255|unique:users,email,'.$id;
             $rules['password'] = 'sometimes|string|min:8|confirmed';
             $rules['name'] = 'sometimes|string|max:255';
         }

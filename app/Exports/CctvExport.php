@@ -8,8 +8,6 @@ class CctvExport extends BaseExport
 {
     /**
      * Get the headings for the export
-     *
-     * @return array
      */
     protected function getHeadings(): array
     {
@@ -40,8 +38,7 @@ class CctvExport extends BaseExport
     /**
      * Map a row to an array for export
      *
-     * @param Cctv $cctv
-     * @return array
+     * @param  Cctv  $cctv
      */
     protected function mapRow($cctv): array
     {

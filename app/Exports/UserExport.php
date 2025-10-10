@@ -8,8 +8,6 @@ class UserExport extends BaseExport
 {
     /**
      * Get the headings for the export
-     *
-     * @return array
      */
     protected function getHeadings(): array
     {
@@ -33,8 +31,7 @@ class UserExport extends BaseExport
     /**
      * Map a row to an array for export
      *
-     * @param User $user
-     * @return array
+     * @param  User  $user
      */
     protected function mapRow($user): array
     {

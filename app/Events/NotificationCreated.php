@@ -17,7 +17,7 @@ class NotificationCreated implements ShouldBroadcastNow
 
     public function broadcastOn(): PrivateChannel
     {
-        return new PrivateChannel('user.' . $this->notification->user_id);
+        return new PrivateChannel('user.'.$this->notification->user_id);
     }
 
     public function broadcastAs(): string
@@ -35,5 +35,3 @@ class NotificationCreated implements ShouldBroadcastNow
         ];
     }
 }
-
-

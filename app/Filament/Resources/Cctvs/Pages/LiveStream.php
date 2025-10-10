@@ -59,13 +59,10 @@ class LiveStream extends Page
         try {
             $service = app(\App\Services\FfmpegStreamService::class);
             $service->stopStream($this->cctv);
-
-            $this->hlsUrl = '';
             $this->cctv->refresh();
 
             Notification::make()
                 ->title('Stream Stopped')
-                ->body('The live stream has been stopped successfully.')
                 ->success()
                 ->send();
         } catch (\Exception $e) {
@@ -80,14 +77,9 @@ class LiveStream extends Page
     public function takeScreenshot(): void
     {
         try {
-            // Check if stream is active
+            // Auto start stream if not already online
             if ($this->cctv->status !== Cctv::STATUS_ONLINE) {
-                Notification::make()
-                    ->title('Error')
-                    ->body('Cannot take screenshot. Stream is not active.')
-                    ->danger()
-                    ->send();
-                return;
+                $this->startStream();
             }
 
             $service = app(\App\Services\FfmpegStreamService::class);
@@ -119,14 +111,9 @@ class LiveStream extends Page
     public function recordVideo(int $duration = 30): void
     {
         try {
-            // Check if stream is active
+            // Auto start stream if not already online
             if ($this->cctv->status !== Cctv::STATUS_ONLINE) {
-                Notification::make()
-                    ->title('Error')
-                    ->body('Cannot record video. Stream is not active.')
-                    ->danger()
-                    ->send();
-                return;
+                $this->startStream();
             }
 
             $service = app(\App\Services\FfmpegStreamService::class);
@@ -174,13 +161,13 @@ class LiveStream extends Page
             Action::make('take_screenshot')
                 ->label('Take Screenshot')
                 ->color('info')
-                ->visible(fn () => $this->cctv && $this->cctv->status === \App\Models\Cctv::STATUS_ONLINE)
+                ->visible(fn () => $this->cctv !== null)
                 ->action('takeScreenshot'),
 
             Action::make('record_video')
                 ->label('Record Video')
                 ->color('warning')
-                ->visible(fn () => $this->cctv && $this->cctv->status === \App\Models\Cctv::STATUS_ONLINE)
+                ->visible(fn () => $this->cctv !== null)
                 ->action('recordVideo'),
         ];
     }

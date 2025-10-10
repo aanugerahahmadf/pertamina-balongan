@@ -16,13 +16,13 @@ class RoleMiddleware
      */
     public function handle(Request $request, Closure $next, string $role): Response
     {
-        if (!Auth::check()) {
+        if (! Auth::check()) {
             return redirect('login');
         }
 
         $user = Auth::user();
 
-        if (!$user->hasRole($role)) {
+        if (! $user->hasRole($role)) {
             abort(403, 'Unauthorized action.');
         }
 

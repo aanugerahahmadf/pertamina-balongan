@@ -78,13 +78,13 @@ class Recording extends Model
         $size = $this->size;
 
         if ($size >= 1073741824) {
-            return number_format($size / 1073741824, 2) . ' GB';
+            return number_format($size / 1073741824, 2).' GB';
         } elseif ($size >= 1048576) {
-            return number_format($size / 1048576, 2) . ' MB';
+            return number_format($size / 1048576, 2).' MB';
         } elseif ($size >= 1024) {
-            return number_format($size / 1024, 2) . ' KB';
+            return number_format($size / 1024, 2).' KB';
         } else {
-            return $size . ' bytes';
+            return $size.' bytes';
         }
     }
 

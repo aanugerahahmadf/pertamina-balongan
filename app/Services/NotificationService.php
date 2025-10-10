@@ -2,15 +2,14 @@
 
 namespace App\Services;
 
-use App\Models\User;
-use App\Models\Notification;
+use App\Events\NotificationCreated;
+use App\Models\Alert;
 use App\Models\Cctv;
 use App\Models\Maintenance;
-use App\Models\Alert;
+use App\Models\Notification;
+use App\Models\User;
 use Illuminate\Support\Facades\Auth;
-use Illuminate\Support\Facades\Mail;
 use Illuminate\Support\Facades\Log;
-use App\Events\NotificationCreated;
 
 class NotificationService
 {
@@ -89,7 +88,7 @@ class NotificationService
     {
         // Check if this severity should trigger notifications
         $enabledSeverities = $this->settingsService->get('notifications_alert_severities', ['critical', 'high']);
-        if (!in_array($alert->severity, $enabledSeverities)) {
+        if (! in_array($alert->severity, $enabledSeverities)) {
             return;
         }
 
@@ -152,7 +151,7 @@ class NotificationService
                 'data' => $data,
             ]);
         } catch (\Exception $e) {
-            Log::error("Failed to send email notification: " . $e->getMessage());
+            Log::error('Failed to send email notification: '.$e->getMessage());
         }
     }
 

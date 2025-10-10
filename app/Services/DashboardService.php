@@ -2,22 +2,26 @@
 
 namespace App\Services;
 
-use App\Repositories\CctvRepository;
-use App\Repositories\BuildingRepository;
-use App\Repositories\RoomRepository;
-use App\Repositories\MaintenanceRepository;
-use App\Repositories\AlertRepository;
-use App\Models\Cctv;
 use App\Models\Building;
+use App\Models\Cctv;
 use App\Models\Room;
 use App\Models\User;
+use App\Repositories\AlertRepository;
+use App\Repositories\BuildingRepository;
+use App\Repositories\CctvRepository;
+use App\Repositories\MaintenanceRepository;
+use App\Repositories\RoomRepository;
 
 class DashboardService
 {
     protected CctvRepository $cctvRepository;
+
     protected BuildingRepository $buildingRepository;
+
     protected RoomRepository $roomRepository;
+
     protected MaintenanceRepository $maintenanceRepository;
+
     protected AlertRepository $alertRepository;
 
     public function __construct(

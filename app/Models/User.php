@@ -15,7 +15,7 @@ use Spatie\Permission\Traits\HasRoles;
 class User extends Authenticatable
 {
     /** @use HasFactory<\Database\Factories\UserFactory> */
-    use HasFactory, Notifiable, TwoFactorAuthenticatable, HasRoles;
+    use HasFactory, HasRoles, Notifiable, TwoFactorAuthenticatable;
 
     /**
      * The attributes that are mass assignable.
@@ -93,6 +93,7 @@ class User extends Authenticatable
         // Send OTP via email using custom template
         try {
             Mail::to($this->email)->send(new OtpVerificationMail($otp, $this->name));
+
             return true;
         } catch (\Exception $e) {
             return false;

@@ -2,19 +2,21 @@
 
 namespace App\Services;
 
-use Illuminate\Support\Facades\Auth;
-use Illuminate\Support\Facades\Request;
-use Illuminate\Support\Facades\Log;
-use Illuminate\Support\Facades\Storage;
 use App\Models\User;
+use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\Log;
+use Illuminate\Support\Facades\Request;
+use Illuminate\Support\Facades\Storage;
 
 class AuditService
 {
     protected string $logChannel = 'audit';
+
     protected bool $storeInDatabase = true;
+
     protected bool $storeInFile = true;
 
-    public function log(string $action, string $model, int $modelId, array $changes = [], string $description = null): void
+    public function log(string $action, string $model, int $modelId, array $changes = [], ?string $description = null): void
     {
         $user = Auth::user();
 
@@ -44,16 +46,16 @@ class AuditService
         }
     }
 
-    public function logCreate(string $model, int $modelId, array $data, string $description = null): void
+    public function logCreate(string $model, int $modelId, array $data, ?string $description = null): void
     {
         $this->log('create', $model, $modelId, ['created' => $data], $description);
     }
 
-    public function logUpdate(string $model, int $modelId, array $oldData, array $newData, string $description = null): void
+    public function logUpdate(string $model, int $modelId, array $oldData, array $newData, ?string $description = null): void
     {
         $changes = [];
         foreach ($newData as $key => $value) {
-            if (!isset($oldData[$key]) || $oldData[$key] !== $value) {
+            if (! isset($oldData[$key]) || $oldData[$key] !== $value) {
                 $changes[$key] = [
                     'old' => $oldData[$key] ?? null,
                     'new' => $value,
@@ -64,12 +66,12 @@ class AuditService
         $this->log('update', $model, $modelId, $changes, $description);
     }
 
-    public function logDelete(string $model, int $modelId, array $data, string $description = null): void
+    public function logDelete(string $model, int $modelId, array $data, ?string $description = null): void
     {
         $this->log('delete', $model, $modelId, ['deleted' => $data], $description);
     }
 
-    public function logView(string $model, int $modelId, string $description = null): void
+    public function logView(string $model, int $modelId, ?string $description = null): void
     {
         $this->log('view', $model, $modelId, [], $description);
     }
@@ -128,7 +130,7 @@ class AuditService
         }
     }
 
-    public function logPermissionCheck(string $permission, bool $allowed, User $user = null): void
+    public function logPermissionCheck(string $permission, bool $allowed, ?User $user = null): void
     {
         $auditData = [
             'user_id' => $user?->id,
@@ -149,7 +151,7 @@ class AuditService
         }
     }
 
-    public function logRoleAssignment(string $role, User $user, string $assignedBy = null): void
+    public function logRoleAssignment(string $role, User $user, ?string $assignedBy = null): void
     {
         $auditData = [
             'user_id' => $user->id,
@@ -183,23 +185,23 @@ class AuditService
         return [];
     }
 
-    public function exportAuditLogs(string $startDate = null, string $endDate = null): string
+    public function exportAuditLogs(?string $startDate = null, ?string $endDate = null): string
     {
         // This would typically export logs to a file
         // For now, we'll create a mock export
-        $filename = 'audit_logs_' . now()->format('Y-m-d_H-i-s') . '.csv';
-        $filepath = storage_path('app/exports/' . $filename);
+        $filename = 'audit_logs_'.now()->format('Y-m-d_H-i-s').'.csv';
+        $filepath = storage_path('app/exports/'.$filename);
 
         // Create exports directory if it doesn't exist
-        if (!Storage::exists('exports')) {
+        if (! Storage::exists('exports')) {
             Storage::makeDirectory('exports');
         }
 
         // Create a simple CSV export
         $content = "Timestamp,User,Action,Model,Model ID,Description\n";
-        $content .= now()->toISOString() . ",System,Audit,Service,0,Audit logs exported\n";
+        $content .= now()->toISOString().",System,Audit,Service,0,Audit logs exported\n";
 
-        Storage::put('exports/' . $filename, $content);
+        Storage::put('exports/'.$filename, $content);
 
         return $filepath;
     }

@@ -8,8 +8,6 @@ class RoomExport extends BaseExport
 {
     /**
      * Get the headings for the export
-     *
-     * @return array
      */
     protected function getHeadings(): array
     {
@@ -30,8 +28,7 @@ class RoomExport extends BaseExport
     /**
      * Map a row to an array for export
      *
-     * @param Room $room
-     * @return array
+     * @param  Room  $room
      */
     protected function mapRow($room): array
     {

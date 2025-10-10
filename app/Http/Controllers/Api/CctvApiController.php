@@ -3,11 +3,10 @@
 namespace App\Http\Controllers\Api;
 
 use App\Http\Controllers\Controller;
-use App\Models\Cctv;
 use App\Models\Building;
+use App\Models\Cctv;
 use App\Models\Room;
 use App\Services\CctvService;
-use Illuminate\Http\Request;
 use Illuminate\Http\JsonResponse;
 
 class CctvApiController extends Controller
@@ -30,7 +29,7 @@ class CctvApiController extends Controller
 
         return response()->json([
             'success' => true,
-            'data' => $cctvs
+            'data' => $cctvs,
         ]);
     }
 
@@ -43,7 +42,7 @@ class CctvApiController extends Controller
 
         return response()->json([
             'success' => true,
-            'data' => $cctv
+            'data' => $cctv,
         ]);
     }
 
@@ -59,7 +58,7 @@ class CctvApiController extends Controller
 
         return response()->json([
             'success' => true,
-            'data' => $cctvs
+            'data' => $cctvs,
         ]);
     }
 
@@ -74,7 +73,7 @@ class CctvApiController extends Controller
 
         return response()->json([
             'success' => true,
-            'data' => $cctvs
+            'data' => $cctvs,
         ]);
     }
 
@@ -87,7 +86,7 @@ class CctvApiController extends Controller
 
         return response()->json([
             'success' => true,
-            'data' => $statistics
+            'data' => $statistics,
         ]);
     }
 
@@ -105,7 +104,7 @@ class CctvApiController extends Controller
                 'is_online' => $isOnline,
                 'status' => $cctv->fresh()->status,
                 'last_seen_at' => $cctv->fresh()->last_seen_at,
-            ]
+            ],
         ]);
     }
 
@@ -123,12 +122,12 @@ class CctvApiController extends Controller
                 'data' => [
                     'hls_path' => $cctv->hls_path,
                     'status' => $cctv->fresh()->status,
-                ]
+                ],
             ]);
         } else {
             return response()->json([
                 'success' => false,
-                'message' => 'Failed to start stream'
+                'message' => 'Failed to start stream',
             ], 500);
         }
     }
@@ -145,7 +144,7 @@ class CctvApiController extends Controller
             'message' => 'Stream stopped successfully',
             'data' => [
                 'status' => $cctv->fresh()->status,
-            ]
+            ],
         ]);
     }
 

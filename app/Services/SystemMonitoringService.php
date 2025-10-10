@@ -2,11 +2,10 @@
 
 namespace App\Services;
 
-use App\Models\Cctv;
 use App\Models\Alert;
-use Illuminate\Support\Facades\DB;
-use Illuminate\Support\Facades\Storage;
+use App\Models\Cctv;
 use Illuminate\Support\Facades\Log;
+use Illuminate\Support\Facades\Storage;
 
 class SystemMonitoringService
 {
@@ -42,7 +41,7 @@ class SystemMonitoringService
                     return (float) $matches[1];
                 }
             } catch (\Exception $e) {
-                Log::warning('Failed to get CPU usage: ' . $e->getMessage());
+                Log::warning('Failed to get CPU usage: '.$e->getMessage());
             }
         }
 
@@ -70,7 +69,7 @@ class SystemMonitoringService
                     ];
                 }
             } catch (\Exception $e) {
-                Log::warning('Failed to get memory usage: ' . $e->getMessage());
+                Log::warning('Failed to get memory usage: '.$e->getMessage());
             }
         }
 
@@ -118,7 +117,8 @@ class SystemMonitoringService
             // This is a simplified example
             return 'Unknown';
         } catch (\Exception $e) {
-            Log::warning('Failed to get database size: ' . $e->getMessage());
+            Log::warning('Failed to get database size: '.$e->getMessage());
+
             return 'Unknown';
         }
     }
@@ -139,7 +139,8 @@ class SystemMonitoringService
                 'total_size_formatted' => $this->formatBytes($totalSize),
             ];
         } catch (\Exception $e) {
-            Log::warning('Failed to get storage usage: ' . $e->getMessage());
+            Log::warning('Failed to get storage usage: '.$e->getMessage());
+
             return [
                 'total_files' => 0,
                 'total_size' => 0,
@@ -231,7 +232,7 @@ class SystemMonitoringService
             $size /= 1024;
         }
 
-        return round($size, $precision) . ' ' . $units[$i];
+        return round($size, $precision).' '.$units[$i];
     }
 
     public function clearMonitoringCache(): void
@@ -239,7 +240,7 @@ class SystemMonitoringService
         $keys = [
             'system_metrics',
             'cctv_health',
-            'alert_summary'
+            'alert_summary',
         ];
 
         foreach ($keys as $key) {

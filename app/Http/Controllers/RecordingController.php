@@ -2,12 +2,12 @@
 
 namespace App\Http\Controllers;
 
-use App\Models\Recording;
 use App\Models\Cctv;
-use Illuminate\Http\Request;
+use App\Models\Recording;
 use Illuminate\Http\JsonResponse;
-use Illuminate\View\View;
+use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Storage;
+use Illuminate\View\View;
 
 class RecordingController extends Controller
 {
@@ -58,7 +58,7 @@ class RecordingController extends Controller
      */
     public function download(Recording $recording)
     {
-        if (!Storage::exists($recording->filepath)) {
+        if (! Storage::exists($recording->filepath)) {
             return response()->json(['message' => 'Recording file not found'], 404);
         }
 
@@ -74,7 +74,7 @@ class RecordingController extends Controller
 
         return response()->json([
             'message' => 'Recording archived successfully',
-            'recording' => $recording->fresh()
+            'recording' => $recording->fresh(),
         ]);
     }
 
@@ -87,7 +87,7 @@ class RecordingController extends Controller
 
         return response()->json([
             'message' => 'Recording restored successfully',
-            'recording' => $recording->fresh()
+            'recording' => $recording->fresh(),
         ]);
     }
 

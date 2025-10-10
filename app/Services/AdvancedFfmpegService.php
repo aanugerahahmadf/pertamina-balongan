@@ -4,15 +4,17 @@ namespace App\Services;
 
 use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Facades\Process;
-use Illuminate\Support\Facades\Storage;
 
 class AdvancedFfmpegService
 {
     private const DEFAULT_BITRATE = 2000;
+
     private const DEFAULT_RESOLUTION = '1280x720';
+
     private const HLS_SEGMENT_DURATION = 2;
+
     private const HLS_PLAYLIST_SIZE = 5;
-    
+
     /**
      * Initialize FFmpeg stream with advanced configuration
      */
@@ -21,16 +23,16 @@ class AdvancedFfmpegService
         try {
             $streamId = $config['stream_id'] ?? uniqid('stream_');
             $rtspUrl = $config['rtsp_url'];
-            
+
             // Create high-quality HLS stream configuration
             $ffmpegConfig = $this->buildAdvancedConfig($config, $streamId);
-            
+
             // Generate FFmpeg command
             $command = $this->generateAdvancedCommand($rtspUrl, $ffmpegConfig);
-            
+
             // Start FFmpeg process
             $process = $this->startStreamProcess($command, $streamId);
-            
+
             // Store stream metadata
             $streamData = [
                 'stream_id' => $streamId,
@@ -45,28 +47,28 @@ class AdvancedFfmpegService
                     'framerate' => $ffmpegConfig['framerate'],
                 ],
             ];
-            
+
             $this->storeStreamMetadata($streamId, $streamData);
-            
-            Log::info("Advanced stream initialized", [
+
+            Log::info('Advanced stream initialized', [
                 'stream_id' => $streamId,
                 'config' => $ffmpegConfig,
-                'command' => $command
+                'command' => $command,
             ]);
-            
+
             return [
                 'success' => true,
                 'stream_id' => $streamId,
                 'hls_url' => $this->getHlsUrl($streamId),
                 'metadata' => $streamData,
             ];
-            
+
         } catch (\Exception $e) {
-            Log::error("Failed to initialize advanced stream", [
+            Log::error('Failed to initialize advanced stream', [
                 'config' => $config,
-                'error' => $e->getMessage()
+                'error' => $e->getMessage(),
             ]);
-            
+
             return [
                 'success' => false,
                 'error' => $e->getMessage(),
@@ -128,31 +130,31 @@ class AdvancedFfmpegService
     private function generateAdvancedCommand(string $rtspUrl, array $config): string
     {
         $outputDir = $config['output_location'];
-        if (!file_exists($outputDir)) {
+        if (! file_exists($outputDir)) {
             mkdir($outputDir, 0755, true);
         }
 
         // Input configuration
         $inputOptions = [
             '-rtsp_transport tcp',
-            '-i "' . $rtspUrl . '"',
+            '-i "'.$rtspUrl.'"',
             '-avoid_negative_ts make_zero',
             '-fflags +genpts+discardcorrupt',
         ];
 
         // Video codec configuration
         $videoCodecOptions = [
-            '-c:v ' . $config['codec'],
-            '-preset ' . $config['preset'],
-            '-profile:v ' . $config['profile'],
-            '-level:v ' . $config['level'],
-            '-crf ' . $config['crf'],
-            '-maxrate ' . ($config['video_bitrate'] * 1.2) . 'k',
-            '-bufsize ' . ($config['video_bitrate'] * 2) . 'k',
-            '-s ' . $config['resolution'],
-            '-r ' . $config['framerate'],
-            '-g ' . ($config['framerate'] * 2), // GOP size
-            '-keyint_min ' . $config['framerate'],
+            '-c:v '.$config['codec'],
+            '-preset '.$config['preset'],
+            '-profile:v '.$config['profile'],
+            '-level:v '.$config['level'],
+            '-crf '.$config['crf'],
+            '-maxrate '.($config['video_bitrate'] * 1.2).'k',
+            '-bufsize '.($config['video_bitrate'] * 2).'k',
+            '-s '.$config['resolution'],
+            '-r '.$config['framerate'],
+            '-g '.($config['framerate'] * 2), // GOP size
+            '-keyint_min '.$config['framerate'],
             '-sc_threshold 0',
             '-pix_fmt yuv420p',
         ];
@@ -160,7 +162,7 @@ class AdvancedFfmpegService
         // Audio codec configuration
         $audioCodecOptions = $config['enable_audio'] ? [
             '-c:a aac',
-            '-b:a ' . $config['audio_bitrate'] . 'k',
+            '-b:a '.$config['audio_bitrate'].'k',
             '-ac 2',
             '-ar 44100',
             '-movflags +faststart',
@@ -169,10 +171,10 @@ class AdvancedFfmpegService
         // HLS configuration
         $hlsOptions = [
             '-f hls',
-            '-hls_time ' . $config['segment_duration'],
-            '-hls_list_size ' . $config['playlist_size'],
+            '-hls_time '.$config['segment_duration'],
+            '-hls_list_size '.$config['playlist_size'],
             '-hls_flags independent_segments',
-            '-hls_segment_filename "' . $outputDir . '/segment_%03d.ts"',
+            '-hls_segment_filename "'.$outputDir.'/segment_%03d.ts"',
             '-hls_start_number_source datetime',
             '-hls_allow_cache 1',
             '-hls_delete_threshold 2',
@@ -180,7 +182,7 @@ class AdvancedFfmpegService
 
         // Quality optimization options
         $qualityOptions = [
-            '-filter:v "scale=' . $config['resolution'] . ':flags=lanczos"',
+            '-filter:v "scale='.$config['resolution'].':flags=lanczos"',
             '-metadata title="CCTV Stream"',
             '-metadata artist="PT Kilang Pertamina Internasional"',
         ];
@@ -195,14 +197,14 @@ class AdvancedFfmpegService
             '-reconnect_delay_max 2',
         ];
 
-        $command = 'ffmpeg ' . implode(' ', array_merge(
+        $command = 'ffmpeg '.implode(' ', array_merge(
             $inputOptions,
             $videoCodecOptions,
             $audioCodecOptions,
             $hlsOptions,
             $qualityOptions,
             $reliabilityOptions,
-            ['"' . $outputDir . '/playlist.m3u8"']
+            ['"'.$outputDir.'/playlist.m3u8"']
         ));
 
         return $command;
@@ -228,10 +230,10 @@ class AdvancedFfmpegService
     private function monitorStreamProcess(\Illuminate\Process\PendingProcess $process, string $streamId): void
     {
         // Start monitoring in background
-        Process::run('nohup php artisan stream:monitor ' . $streamId . ' ' . $process->pid() . ' > /dev/null 2>&1 &');
-        
+        Process::run('nohup php artisan stream:monitor '.$streamId.' '.$process->pid().' > /dev/null 2>&1 &');
+
         // Log process start
-        Log::info("FFmpeg process started", [
+        Log::info('FFmpeg process started', [
             'stream_id' => $streamId,
             'pid' => $process->pid(),
         ]);
@@ -274,10 +276,10 @@ class AdvancedFfmpegService
             if ($pid && $this->isProcessRunning($pid)) {
                 // Graceful shutdown
                 $this->gracefullyTerminateProcess($pid);
-                
+
                 // Wait for graceful shutdown
                 sleep(2);
-                
+
                 // Force kill if still running
                 if ($this->isProcessRunning($pid)) {
                     $this->forceKillProcess($pid);
@@ -286,12 +288,12 @@ class AdvancedFfmpegService
 
             // Cleanup HLS files
             $this->cleanupHlsFiles($streamId);
-            
+
             // Remove metadata
             \Redis::del("stream:{$streamId}:metadata");
             \Redis::del("streams:{$streamId}");
 
-            Log::info("Advanced stream stopped", [
+            Log::info('Advanced stream stopped', [
                 'stream_id' => $streamId,
                 'pid' => $pid,
             ]);
@@ -302,9 +304,9 @@ class AdvancedFfmpegService
             ];
 
         } catch (\Exception $e) {
-            Log::error("Failed to stop advanced stream", [
+            Log::error('Failed to stop advanced stream', [
                 'stream_id' => $streamId,
-                'error' => $e->getMessage()
+                'error' => $e->getMessage(),
             ]);
 
             return [
@@ -322,7 +324,7 @@ class AdvancedFfmpegService
         try {
             $stats = \Redis::hgetall("stream:{$streamId}:stats");
             $metadata = \Redis::hgetall("stream:{$streamId}:metadata");
-            
+
             return [
                 'stream_id' => $streamId,
                 'status' => $stats['status'] ?? 'unknown',
@@ -351,7 +353,7 @@ class AdvancedFfmpegService
         try {
             // Get current stream data
             $currentMetadata = \Redis::hgetall("stream:{$streamId}:metadata");
-            
+
             if (empty($currentMetadata)) {
                 return [
                     'success' => false,
@@ -361,11 +363,11 @@ class AdvancedFfmpegService
 
             // Stop current stream
             $this->stopAdvancedStream($streamId);
-            
+
             // Start with new configuration
             $newConfig['stream_id'] = $streamId;
             $newConfig['rtsp_url'] = $currentMetadata['rtsp_url'];
-            
+
             return $this->initializeAdvancedStream($newConfig);
 
         } catch (\Exception $e) {
@@ -382,6 +384,7 @@ class AdvancedFfmpegService
     private function isProcessRunning(string $pid): bool
     {
         $result = Process::run("ps -p {$pid}")->successful();
+
         return $result;
     }
 
@@ -398,9 +401,9 @@ class AdvancedFfmpegService
     private function cleanupHlsFiles(string $streamId): void
     {
         $streamDir = storage_path("app/live/{$streamId}");
-        
+
         if (is_dir($streamDir)) {
-            $files = glob($streamDir . '/*');
+            $files = glob($streamDir.'/*');
             foreach ($files as $file) {
                 if (is_file($file)) {
                     unlink($file);
@@ -414,15 +417,15 @@ class AdvancedFfmpegService
     {
         // Simple quality scoring algorithm
         $score = 100;
-        
+
         if (isset($stats['packet_loss']) && $stats['packet_loss'] > 0) {
             $score -= min(20, $stats['packet_loss'] * 10);
         }
-        
+
         if (isset($stats['jitter']) && $stats['jitter'] > 50) {
             $score -= min(15, ($stats['jitter'] - 50) / 2);
         }
-        
+
         return max(0, $score);
     }
 
@@ -433,12 +436,12 @@ class AdvancedFfmpegService
     {
         $streamKeys = \Redis::keys('stream:*:metadata');
         $activeStreams = [];
-        
+
         foreach ($streamKeys as $key) {
             $streamId = explode(':', $key)[1];
             $metadata = \Redis::hgetall($key);
             $stats = \Redis::hgetall("stream:{$streamId}:stats");
-            
+
             $activeStreams[] = [
                 'stream_id' => $streamId,
                 'metadata' => $metadata,
@@ -446,7 +449,7 @@ class AdvancedFfmpegService
                 'status' => $metadata['status'] ?? 'unknown',
             ];
         }
-        
+
         return $activeStreams;
     }
 
@@ -463,10 +466,10 @@ class AdvancedFfmpegService
             'failed_streams' => 0,
             'issues' => [],
         ];
-        
+
         foreach ($streams as $stream) {
             $quality = $this->calculateQualityScore($stream['stats'] ?? []);
-            
+
             if ($quality >= 90) {
                 $healthReport['healthy_streams']++;
             } elseif ($quality >= 70) {
@@ -480,7 +483,7 @@ class AdvancedFfmpegService
                 ];
             }
         }
-        
+
         return $healthReport;
     }
 }

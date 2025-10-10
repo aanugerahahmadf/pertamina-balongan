@@ -2,27 +2,25 @@
 
 namespace App\Providers;
 
+use App\Services\ApiResponseService;
+use App\Services\AuditService;
+use App\Services\BackupService;
+use App\Services\CacheService;
+use App\Services\CctvService;
+use App\Services\DashboardService;
+use App\Services\DashboardWidgetService;
+use App\Services\EventService;
+use App\Services\ExportService;
+use App\Services\FileStorageService;
+use App\Services\HealthCheckService;
+use App\Services\LoggingService;
+use App\Services\NotificationService;
+use App\Services\ReportService;
+use App\Services\SearchService;
+use App\Services\SettingsService;
+use App\Services\SystemMonitoringService;
+use App\Services\ValidationService;
 use Illuminate\Support\ServiceProvider;
-use App\Services\{
-    ApiResponseService,
-    AuditService,
-    BackupService,
-    CacheService,
-    CctvService,
-    DashboardService,
-    DashboardWidgetService,
-    EventService,
-    ExportService,
-    FileStorageService,
-    HealthCheckService,
-    LoggingService,
-    NotificationService,
-    ReportService,
-    SearchService,
-    SettingsService,
-    SystemMonitoringService,
-    ValidationService
-};
 
 class AppServicesServiceProvider extends ServiceProvider
 {

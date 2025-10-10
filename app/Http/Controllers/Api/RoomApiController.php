@@ -4,7 +4,6 @@ namespace App\Http\Controllers\Api;
 
 use App\Http\Controllers\Controller;
 use App\Models\Room;
-use Illuminate\Http\Request;
 use Illuminate\Http\JsonResponse;
 
 class RoomApiController extends Controller
@@ -20,7 +19,7 @@ class RoomApiController extends Controller
 
         return response()->json([
             'success' => true,
-            'data' => $rooms
+            'data' => $rooms,
         ]);
     }
 
@@ -33,7 +32,7 @@ class RoomApiController extends Controller
 
         return response()->json([
             'success' => true,
-            'data' => $room
+            'data' => $room,
         ]);
     }
 
@@ -52,7 +51,7 @@ class RoomApiController extends Controller
 
         return response()->json([
             'success' => true,
-            'data' => $statistics
+            'data' => $statistics,
         ]);
     }
 }

@@ -1,16 +1,16 @@
 <?php
 
+use App\Http\Controllers\AnalyticsController;
+use App\Http\Controllers\Api\AlertApiController;
+use App\Http\Controllers\Api\BuildingApiController;
+use App\Http\Controllers\Api\CctvApiController;
+use App\Http\Controllers\Api\MaintenanceApiController;
+use App\Http\Controllers\Api\NotificationApiController;
+use App\Http\Controllers\Api\RoomApiController;
+use App\Http\Controllers\HealthCheckController;
+use App\Http\Controllers\StreamController;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Route;
-use App\Http\Controllers\Api\CctvApiController;
-use App\Http\Controllers\Api\BuildingApiController;
-use App\Http\Controllers\Api\RoomApiController;
-use App\Http\Controllers\Api\MaintenanceApiController;
-use App\Http\Controllers\Api\AlertApiController;
-use App\Http\Controllers\HealthCheckController;
-use App\Http\Controllers\AnalyticsController;
-use App\Http\Controllers\StreamController;
-use App\Http\Controllers\Api\NotificationApiController;
 
 /*
 |--------------------------------------------------------------------------
@@ -90,6 +90,7 @@ Route::prefix('analytics')->name('api.analytics.')->middleware(['auth'])->group(
 Route::prefix('cache')->name('api.cache.')->middleware(['auth'])->group(function () {
     Route::get('/refresh', function () {
         app(\App\Services\AdvancedCachingService::class)->cacheSystemStatus();
+
         return response()->json(['success' => true, 'message' => 'Cache refreshed']);
     })->name('refresh');
 });
@@ -97,19 +98,22 @@ Route::prefix('cache')->name('api.cache.')->middleware(['auth'])->group(function
 // Streaming APIs
 Route::prefix('stream')->name('api.stream.')->middleware(['auth'])->group(function () {
     Route::post('/initialize', function (Request $request) {
-        $ffmpegService = new \App\Services\AdvancedFfmpegService();
+        $ffmpegService = new \App\Services\AdvancedFfmpegService;
+
         return response()->json($ffmpegService->initializeAdvancedStream($request->all()));
     })->name('initialize');
 
     Route::delete('/{streamId}/stop', [StreamController::class, 'stopAdvancedStream'])->name('stop');
 
     Route::get('/{streamId}/metrics', function ($streamId) {
-        $ffmpegService = new \App\Services\AdvancedFfmpegService();
+        $ffmpegService = new \App\Services\AdvancedFfmpegService;
+
         return response()->json($ffmpegService->getStreamMetrics($streamId));
     })->name('metrics');
 
     Route::post('/{streamId}/adjust-quality', function ($streamId, Request $request) {
-        $ffmpegService = new \App\Services\AdvancedFfmpegService();
+        $ffmpegService = new \App\Services\AdvancedFfmpegService;
+
         return response()->json($ffmpegService->adjustStreamQuality($streamId, $request->all()));
     })->name('adjust-quality');
 });
@@ -117,28 +121,32 @@ Route::prefix('stream')->name('api.stream.')->middleware(['auth'])->group(functi
 // Real-time broadcast APIs
 Route::prefix('broadcast')->name('api.broadcast.')->middleware(['auth'])->group(function () {
     Route::post('/cctv-update', function (Request $request) {
-        $broadcastService = new \App\Services\RealtimeBroadcastService();
+        $broadcastService = new \App\Services\RealtimeBroadcastService;
         $cctv = \App\Models\Cctv::with(['building', 'room'])->find($request->cctv_id);
         if ($cctv) {
             $broadcastService->broadcastCctvUpdate($cctv);
+
             return response()->json(['success' => true]);
         }
+
         return response()->json(['success' => false, 'error' => 'CCTV not found']);
     })->name('cctv-update');
 
     Route::post('/system-metrics', function () {
-        $broadcastService = new \App\Services\RealtimeBroadcastService();
+        $broadcastService = new \App\Services\RealtimeBroadcastService;
         $broadcastService->broadcastSystemMetrics();
+
         return response()->json(['success' => true]);
     })->name('system-metrics');
 
     Route::post('/emergency-alert', function (Request $request) {
-        $broadcastService = new \App\Services\RealtimeBroadcastService();
+        $broadcastService = new \App\Services\RealtimeBroadcastService;
         $broadcastService->broadcastEmergencyAlert(
             $request->type,
             $request->message,
             $request->context ?? []
         );
+
         return response()->json(['success' => true]);
     })->name('emergency-alert');
 });

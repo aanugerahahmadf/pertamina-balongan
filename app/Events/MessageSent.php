@@ -17,7 +17,7 @@ class MessageSent implements ShouldBroadcastNow
 
     public function broadcastOn(): PrivateChannel
     {
-        return new PrivateChannel('user.' . $this->message->to_user_id);
+        return new PrivateChannel('user.'.$this->message->to_user_id);
     }
 
     public function broadcastAs(): string
@@ -42,5 +42,3 @@ class MessageSent implements ShouldBroadcastNow
         ];
     }
 }
-
-

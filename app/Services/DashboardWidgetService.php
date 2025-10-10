@@ -2,14 +2,13 @@
 
 namespace App\Services;
 
-use App\Models\Cctv;
-use App\Models\Building;
-use App\Models\Room;
-use App\Models\User;
 use App\Models\Alert;
+use App\Models\Building;
+use App\Models\Cctv;
 use App\Models\Maintenance;
 use App\Models\Recording;
-use Illuminate\Support\Facades\Cache;
+use App\Models\Room;
+use App\Models\User;
 
 class DashboardWidgetService
 {
@@ -149,7 +148,7 @@ class DashboardWidgetService
             'infrastructure_stats',
             'maintenance_stats',
             'alert_stats',
-            'system_health'
+            'system_health',
         ];
 
         foreach ($keys as $key) {

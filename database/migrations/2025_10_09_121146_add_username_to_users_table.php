@@ -2,8 +2,8 @@
 
 use Illuminate\Database\Migrations\Migration;
 use Illuminate\Database\Schema\Blueprint;
-use Illuminate\Support\Facades\Schema;
 use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Schema;
 
 return new class extends Migration
 {
@@ -13,16 +13,19 @@ return new class extends Migration
     public function up(): void
     {
         // Check if the column already exists
-        if (!Schema::hasColumn('users', 'username')) {
+        if (! Schema::hasColumn('users', 'username')) {
             Schema::table('users', function (Blueprint $table) {
                 $table->string('username')->nullable()->after('name');
             });
         }
 
         // Update existing users to have a username based on their email
-        DB::table('users')->whereNull('username')->orWhere('username', '')->update([
-            'username' => DB::raw("SUBSTRING_INDEX(email, '@', 1)")
-        ]);
+        // Use PHP to extract username from email for SQLite compatibility
+        $users = DB::table('users')->whereNull('username')->orWhere('username', '')->get();
+        foreach ($users as $user) {
+            $username = explode('@', $user->email)[0];
+            DB::table('users')->where('id', $user->id)->update(['username' => $username]);
+        }
 
         // Make sure the username column is not nullable and unique
         Schema::table('users', function (Blueprint $table) {

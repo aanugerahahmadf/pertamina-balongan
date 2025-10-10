@@ -4,8 +4,8 @@ namespace App\Http\Controllers\Api;
 
 use App\Http\Controllers\Controller;
 use App\Models\Alert;
-use Illuminate\Http\Request;
 use Illuminate\Http\JsonResponse;
+use Illuminate\Http\Request;
 
 class AlertApiController extends Controller
 {
@@ -44,7 +44,7 @@ class AlertApiController extends Controller
 
         return response()->json([
             'success' => true,
-            'data' => $alerts
+            'data' => $alerts,
         ]);
     }
 
@@ -57,7 +57,7 @@ class AlertApiController extends Controller
 
         return response()->json([
             'success' => true,
-            'data' => $alert
+            'data' => $alert,
         ]);
     }
 
@@ -92,7 +92,7 @@ class AlertApiController extends Controller
                 'suppressed' => $suppressed,
                 'by_severity' => $bySeverity,
                 'by_category' => $byCategory,
-            ]
+            ],
         ]);
     }
 }

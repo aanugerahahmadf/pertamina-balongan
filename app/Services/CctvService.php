@@ -2,13 +2,12 @@
 
 namespace App\Services;
 
-use App\Models\Cctv;
+use App\Events\CctvStatusUpdated;
 use App\Models\Alert;
+use App\Models\Cctv;
 use App\Models\Maintenance;
 use App\Models\Recording;
-use App\Events\CctvStatusUpdated;
 use Illuminate\Support\Facades\Log;
-use Illuminate\Support\Facades\Storage;
 use Symfony\Component\Process\Process;
 
 class CctvService
@@ -27,16 +26,17 @@ class CctvService
     {
         try {
             $this->ffmpegService->startStream($cctv);
+
             return true;
         } catch (\Exception $e) {
-            Log::error('Failed to start stream for CCTV ' . $cctv->id . ': ' . $e->getMessage());
+            Log::error('Failed to start stream for CCTV '.$cctv->id.': '.$e->getMessage());
 
             // Create alert for failed stream
             Alert::create([
                 'alertable_type' => Cctv::class,
                 'alertable_id' => $cctv->id,
                 'title' => 'Stream Start Failed',
-                'message' => 'Failed to start stream for CCTV: ' . $cctv->name,
+                'message' => 'Failed to start stream for CCTV: '.$cctv->name,
                 'severity' => Alert::SEVERITY_HIGH,
                 'category' => 'network',
                 'source' => 'cctv_service',
@@ -45,7 +45,7 @@ class CctvService
                     'error' => $e->getMessage(),
                     'cctv_id' => $cctv->id,
                     'cctv_name' => $cctv->name,
-                ]
+                ],
             ]);
 
             return false;
@@ -60,7 +60,7 @@ class CctvService
         try {
             $this->ffmpegService->stopStream($cctv);
         } catch (\Exception $e) {
-            Log::error('Failed to stop stream for CCTV ' . $cctv->id . ': ' . $e->getMessage());
+            Log::error('Failed to stop stream for CCTV '.$cctv->id.': '.$e->getMessage());
         }
     }
 
@@ -99,12 +99,12 @@ class CctvService
             CctvStatusUpdated::dispatch($cctv->fresh());
 
             // If CCTV went offline, create an alert
-            if (!$isOnline && $cctv->wasChanged('status')) {
+            if (! $isOnline && $cctv->wasChanged('status')) {
                 Alert::create([
                     'alertable_type' => Cctv::class,
                     'alertable_id' => $cctv->id,
                     'title' => 'CCTV Offline',
-                    'message' => 'CCTV camera went offline: ' . $cctv->name,
+                    'message' => 'CCTV camera went offline: '.$cctv->name,
                     'severity' => Alert::SEVERITY_HIGH,
                     'category' => 'hardware',
                     'source' => 'cctv_service',
@@ -112,13 +112,13 @@ class CctvService
                     'data' => [
                         'cctv_id' => $cctv->id,
                         'cctv_name' => $cctv->name,
-                    ]
+                    ],
                 ]);
             }
 
             return $isOnline;
         } catch (\Exception $e) {
-            Log::error('Failed to check status for CCTV ' . $cctv->id . ': ' . $e->getMessage());
+            Log::error('Failed to check status for CCTV '.$cctv->id.': '.$e->getMessage());
 
             // Update CCTV status to offline
             $cctv->update([
@@ -152,7 +152,7 @@ class CctvService
             'alertable_type' => Maintenance::class,
             'alertable_id' => $maintenance->id,
             'title' => 'Maintenance Scheduled',
-            'message' => 'Maintenance scheduled for CCTV: ' . $cctv->name,
+            'message' => 'Maintenance scheduled for CCTV: '.$cctv->name,
             'severity' => Alert::SEVERITY_MEDIUM,
             'category' => 'maintenance',
             'source' => 'cctv_service',
@@ -161,7 +161,7 @@ class CctvService
                 'cctv_id' => $cctv->id,
                 'cctv_name' => $cctv->name,
                 'maintenance_id' => $maintenance->id,
-            ]
+            ],
         ]);
 
         return $maintenance;
@@ -170,13 +170,13 @@ class CctvService
     /**
      * Start recording for a CCTV
      */
-    public function startRecording(Cctv $cctv, string $filename = null): Recording
+    public function startRecording(Cctv $cctv, ?string $filename = null): Recording
     {
-        if (!$filename) {
-            $filename = 'recording_' . $cctv->id . '_' . now()->format('Y-m-d_H-i-s') . '.mp4';
+        if (! $filename) {
+            $filename = 'recording_'.$cctv->id.'_'.now()->format('Y-m-d_H-i-s').'.mp4';
         }
 
-        $filepath = 'recordings/' . $filename;
+        $filepath = 'recordings/'.$filename;
 
         $recording = Recording::create([
             'cctv_id' => $cctv->id,
@@ -188,7 +188,7 @@ class CctvService
 
         // Start the actual recording process (this would typically be done with FFmpeg)
         // For now, we'll just log that recording has started
-        Log::info('Recording started for CCTV ' . $cctv->id . ' with filename ' . $filename);
+        Log::info('Recording started for CCTV '.$cctv->id.' with filename '.$filename);
 
         return $recording;
     }
@@ -204,7 +204,7 @@ class CctvService
         ]);
 
         // In a real implementation, you would stop the FFmpeg process here
-        Log::info('Recording stopped for recording ID ' . $recording->id);
+        Log::info('Recording stopped for recording ID '.$recording->id);
     }
 
     /**
