@@ -11,6 +11,12 @@ class FfmpegStreamService
 {
     public function startStream(Cctv $cctv): string
     {
+        Log::channel('daily')->info('Starting stream for CCTV ' . $cctv->id, [
+            'ip_rtsp' => $cctv->ip_rtsp,
+            'status' => $cctv->status,
+            'last_seen_at' => $cctv->last_seen_at,
+        ]);
+
         $outputDir = public_path('live');
         if (! is_dir($outputDir)) {
             mkdir($outputDir, 0775, true);
@@ -37,6 +43,10 @@ class FfmpegStreamService
             $playlistPath,
         ];
 
+        Log::channel('daily')->info('FFmpeg command for CCTV ' . $cctv->id, [
+            'command' => implode(' ', $args),
+        ]);
+
         $process = new Process($args);
         $process->setTimeout(null);
         $process->setIdleTimeout(null);
@@ -45,8 +55,21 @@ class FfmpegStreamService
         $process->start(function ($type, $buffer) use ($cctv) {
             if ($type === Process::ERR) {
                 Log::channel('daily')->error('FFmpeg error for CCTV '.$cctv->id.': '.$buffer);
+            } else {
+                Log::channel('daily')->info('FFmpeg output for CCTV '.$cctv->id.': '.$buffer);
             }
         });
+
+        // Wait a bit to see if the process starts successfully
+        sleep(1);
+
+        if (!$process->isRunning()) {
+            Log::channel('daily')->error('FFmpeg process failed to start for CCTV '.$cctv->id, [
+                'exit_code' => $process->getExitCode(),
+                'error_output' => $process->getErrorOutput(),
+            ]);
+            throw new \RuntimeException('Failed to start FFmpeg process for CCTV streaming');
+        }
 
         $cctv->update([
             'hls_path' => '/live/'.$safeSlug.'.m3u8',
@@ -56,7 +79,12 @@ class FfmpegStreamService
 
         CctvStatusUpdated::dispatch($cctv->fresh());
 
-        return '/live/'.$safeSlug.'.m3u8';
+        $hlsUrl = '/live/'.$safeSlug.'.m3u8';
+        Log::channel('daily')->info('Stream started successfully for CCTV ' . $cctv->id, [
+            'hls_url' => $hlsUrl,
+        ]);
+
+        return $hlsUrl;
     }
 
     public function stopStream(Cctv $cctv): void

@@ -14,6 +14,7 @@ class MessagesTable
     public static function configure(Table $table): Table
     {
         return $table
+            ->poll('5s')
             ->columns([
                 TextColumn::make('fromUser.name')
                     ->searchable(),

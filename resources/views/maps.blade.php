@@ -41,14 +41,13 @@
         .search-box { position: relative; width: min(420px, 100%); }
         .search-input {
             width: 100%;
-            padding: 10px 40px 10px 14px;
+            padding: 10px 14px 10px 14px;
             border: 2px solid #e5e7eb;
             border-radius: 22px;
             outline: none;
             transition: .2s;
         }
         .search-input:focus { border-color: #3a7ad9; box-shadow: 0 0 0 3px rgba(58,122,217,.15); }
-        .search-icon { position: absolute; right: 12px; top: 50%; transform: translateY(-50%); color: #6b7280; }
         .search-results { position: absolute; top: 110%; left: 0; right: 0; background: #fff; border: 1px solid #e5e7eb; border-radius: 10px; box-shadow: 0 12px 24px rgba(0,0,0,.12); display: none; max-height: 320px; overflow: auto; z-index: 1000; }
         .search-results.active { display: block; }
         .search-item { padding: 10px 12px; cursor: pointer; border-bottom: 1px solid #f3f4f6; }
@@ -73,6 +72,8 @@
         /* Tombol Back saat room view */
         .back-btn { position: absolute; top: 10px; left: 10px; z-index: 500; display: none; }
         .back-btn button { padding: 8px 12px; border-radius: 8px; border: 0; background: #111827; color: #fff; display: inline-flex; gap: 6px; align-items: center; box-shadow: 0 6px 14px rgba(0,0,0,.25); cursor: pointer; }
+        .back-btn button:hover { background: #1f2937; transform: translateY(-1px); }
+        .back-btn button:active { transform: translateY(0); }
 
         /* Popup Room & CCTV card */
         .popup-room-header { background: linear-gradient(145deg,#1a3c6c,#2a5a9c); color: #fff; padding: 10px 12px; border-radius: 8px; font-weight: 700; margin-bottom: 8px; }
@@ -94,13 +95,13 @@
     <div class="maps-container">
         <div class="maps-header">
             <h1 class="text-4xl font-bold mb-2 gradient-text-outline">Maps</h1>
+            <!-- Removed refresh indicator as we're no longer doing real-time updates -->
         </div>
 
         <div class="maps-controls">
             <div class="controls-left">
                 <div class="search-box">
                     <input id="search-input" class="px-3 py-2 rounded-lg bg-white/5 border-2 border-gray-300 dark:border-white/10 pr-10 text-gray-900 dark:text-white placeholder-gray-500 dark:placeholder-white/50 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500" placeholder="Cari gedung...">
-                    <i class='bx bx-search search-icon'></i>
                     <div id="search-results" class="search-results"></div>
                 </div>
             </div>
@@ -125,10 +126,6 @@
             <div class="modal-header">
                 <div id="modal-title"><i class='bx bxs-videos'></i> Live Stream</div>
                 <div class="modal-actions">
-                    <button id="btn-start" class="modal-btn"><i class='bx bxs-play-circle'></i> Start</button>
-                    <button id="btn-stop" class="modal-btn" style="background:#6b7280" disabled><i class='bx bxs-stop-circle'></i> Stop</button>
-                    <button id="btn-shot" class="modal-btn" style="background:#10b981" disabled><i class='bx bxs-camera'></i> Shot</button>
-                    <button id="btn-rec" class="modal-btn" style="background:#f59e0b" disabled><i class='bx bxs-radio-circle'></i> Record</button>
                     <button id="btn-close" class="modal-btn modal-close"><i class='bx bxs-x-circle'></i> Close</button>
                 </div>
             </div>
@@ -154,6 +151,11 @@
             initMap();
             bindControls();
             loadData();
+            // Ensure back button is hidden on initial load
+            const backButton = document.getElementById('back-btn');
+            if (backButton) {
+                backButton.style.display = 'none';
+            }
             // pastikan map ter-render
             setTimeout(() => { if (map) map.invalidateSize(); }, 150);
         });
@@ -162,52 +164,96 @@
             map = L.map('map', { zoomControl: true }).setView(CENTER, 15);
             osmLayer = L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', { maxZoom: 19, attribution: '© OpenStreetMap' }).addTo(map);
             satLayer = L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}', { maxZoom: 19, attribution: 'Tiles © Esri' });
-            map.on('click', (e) => { if (inRoomView && !e.originalEvent.target.closest('.leaflet-marker-icon')) restoreBuildingView(); });
+            map.on('click', (e) => {
+                // Don't trigger back if clicking on the back button itself
+                if (e.originalEvent.target.closest('#back-btn')) return;
+                if (inRoomView && !e.originalEvent.target.closest('.leaflet-marker-icon')) restoreBuildingView();
+            });
         }
 
         async function loadData(){
             try {
                 const res = await fetch('/map-data');
+                if (!res.ok) {
+                    throw new Error(`HTTP error! status: ${res.status}`);
+                }
                 const json = await res.json();
                 buildings = json.buildings || [];
                 renderBuildings();
-            } catch(err){ console.error(err); }
+            } catch(err){
+                console.error('Error loading map data:', err);
+                // Optionally show an error message to the user
+            }
         }
 
-        function renderBuildings(){
-            // bersihkan room markers & tampilkan kembali building markers
-            roomMarkers.forEach(m => map.removeLayer(m)); roomMarkers = [];
-            buildingMarkers.forEach(m => map.removeLayer(m)); buildingMarkers = [];
-            document.getElementById('back-btn').style.display = 'none';
-            inRoomView = false; currentBuildingId = null;
+        // Load data once on page load, no more polling
+        // setInterval(() => {
+        //     loadData().catch(err => {
+        //         console.error('Error in polling:', err);
+        //     });
+        // }, 15000);
 
-            buildings.forEach((b) => {
-                const lat = (b.latitude ?? CENTER[0]);
-                const lng = (b.longitude ?? CENTER[1]);
-                const icon = L.divIcon({ className: 'marker-building', html: `<div style=\"display:flex;align-items:center;justify-content:center;width:42px;height:42px;border-radius:50%;background:linear-gradient(145deg,#1a3c6c,#2a5a9c);border:3px solid #fff;box-shadow:0 8px 18px rgba(0,0,0,.35);color:#fff;\"><i class='bx bxs-buildings'></i></div>` });
-                const mk = L.marker([lat,lng], { icon }).addTo(map).on('click', () => zoomToBuilding(b));
-                mk.bindPopup(`<div style=\"min-width:220px\"><div class=\"popup-room-header\">${b.name}</div><div style=\"color:#334155;font-size:13px\">Klik untuk melihat ruangan dan CCTV</div></div>`);
-                buildingMarkers.push(mk);
-            });
+        function renderBuildings(){
+            // Only clear and re-render if there are actual changes
+            const previousBuildingCount = buildingMarkers.length;
+            const newBuildingCount = buildings.length;
+
+            // If counts are different, re-render everything
+            if (previousBuildingCount !== newBuildingCount) {
+                roomMarkers.forEach(m => map.removeLayer(m)); roomMarkers = [];
+                buildingMarkers.forEach(m => map.removeLayer(m)); buildingMarkers = [];
+                document.getElementById('back-btn').style.display = 'none';
+                inRoomView = false; currentBuildingId = null;
+
+                buildings.forEach((b) => {
+                    const lat = (b.latitude ?? CENTER[0]);
+                    const lng = (b.longitude ?? CENTER[1]);
+                    const icon = L.divIcon({ className: 'marker-building', html: `<div style=\"display:flex;align-items:center;justify-content:center;width:42px;height:42px;border-radius:50%;background:linear-gradient(145deg,#1a3c6c,#2a5a9c);border:3px solid #fff;box-shadow:0 8px 18px rgba(0,0,0,.35);color:#fff;\"><i class='bx bxs-buildings'></i></div>` });
+                    const mk = L.marker([lat,lng], { icon }).addTo(map).on('click', () => zoomToBuilding(b));
+                    mk.bindPopup(`<div style=\"min-width:220px\"><div class=\"popup-room-header\">${b.name}</div><div style=\"color:#334155;font-size:13px\">Klik untuk melihat ruangan dan CCTV</div></div>`);
+                    buildingMarkers.push(mk);
+                });
+            } else {
+                // Update existing markers with new data without removing them
+                buildingMarkers.forEach((mk, index) => {
+                    const b = buildings[index];
+                    if (b) {
+                        // Update popup content if needed
+                        mk.setPopupContent(`<div style=\"min-width:220px\"><div class=\"popup-room-header\">${b.name}</div><div style=\"color:#334155;font-size:13px\">Klik untuk melihat ruangan dan CCTV</div></div>`);
+                    }
+                });
+            }
         }
 
         function zoomToBuilding(b){
             const lat = b.latitude ?? CENTER[0];
             const lng = b.longitude ?? CENTER[1];
             map.setView([lat,lng], 18);
-            // sembunyikan marker building, render room untuk gedung ini
-            buildingMarkers.forEach(m => map.removeLayer(m));
-            roomMarkers.forEach(m => map.removeLayer(m)); roomMarkers = [];
-            (b.rooms||[]).forEach(r => renderRoom(r, b));
-            inRoomView = true; currentBuildingId = b.id;
-            document.getElementById('back-btn').style.display = 'block';
+
+            // Only re-render room markers if the building has changed
+            if (currentBuildingId !== b.id) {
+                // sembunyikan marker building, render room untuk gedung ini
+                buildingMarkers.forEach(m => map.removeLayer(m));
+                roomMarkers.forEach(m => map.removeLayer(m)); roomMarkers = [];
+                (b.rooms||[]).forEach(r => renderRoom(r, b));
+                inRoomView = true; currentBuildingId = b.id;
+
+                // Show back button with better visibility
+                const backButton = document.getElementById('back-btn');
+                if (backButton) {
+                    backButton.style.display = 'block';
+                    // Ensure it's on top
+                    backButton.style.zIndex = '1000';
+                }
+            }
         }
 
         function renderRoom(r, b){
             const baseLat = b.latitude ?? CENTER[0];
             const baseLng = b.longitude ?? CENTER[1];
-            const lat = r.latitude ?? (baseLat + (Math.random()-.5)*0.001);
-            const lng = r.longitude ?? (baseLng + (Math.random()-.5)*0.001);
+            // Use fixed positioning based on room ID to prevent jumping
+            const lat = r.latitude ?? (baseLat + (r.id * 0.0001) % 0.001 - 0.0005);
+            const lng = r.longitude ?? (baseLng + (r.id * 0.0002) % 0.001 - 0.0005);
             const hasStatus = (r.cctvs||[]).some(c => activeStatuses.has(c.status));
             if(!hasStatus) return;
             const icon = L.divIcon({ className: 'marker-room', html: `<div style=\"display:flex;align-items:center;justify-content:center;width:34px;height:34px;border-radius:50%;background:#22c55e;border:3px solid #fff;box-shadow:0 6px 16px rgba(0,0,0,.28);color:#fff;\"><i class='bx bxs-store-alt'></i></div>` });
@@ -225,7 +271,33 @@
             roomMarkers.push(mk);
         }
 
-        function restoreBuildingView(){ renderBuildings(); }
+        function restoreBuildingView(){
+            console.log('restoreBuildingView called');
+            // Show building markers again
+            buildingMarkers.forEach(m => {
+                if (!map.hasLayer(m)) {
+                    m.addTo(map);
+                }
+            });
+
+            // Remove room markers
+            roomMarkers.forEach(m => map.removeLayer(m));
+            roomMarkers = [];
+
+            // Reset view state
+            inRoomView = false;
+            currentBuildingId = null;
+
+            // Hide back button
+            const backButton = document.getElementById('back-btn');
+            if (backButton) {
+                backButton.style.display = 'none';
+            }
+
+            // Reset map view to show all buildings
+            map.setView(CENTER, 15);
+            console.log('restoreBuildingView completed');
+        }
 
         function bindControls(){
             // Layer switch
@@ -238,7 +310,17 @@
                     setTimeout(()=>map.invalidateSize(), 50);
                 });
             });
-            document.getElementById('back-btn').addEventListener('click', restoreBuildingView);
+            // Ensure back button event listener is properly set up
+            const backButton = document.getElementById('back-btn');
+            if (backButton) {
+                backButton.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    console.log('Back button clicked');
+                    restoreBuildingView();
+                });
+            } else {
+                console.log('Back button not found');
+            }
 
             // Status filter
             const toggle = (pill, status) => {
@@ -277,20 +359,15 @@
             zoomToBuilding(b);
         }
 
-        // Streaming logic
+        // Streaming logic - Simplified for real-time
         let hls = null; let currentCctv = null;
         function openStream(id, title){
             currentCctv = id;
             document.getElementById('modal-title').innerHTML = `<i class='bx bxs-videos'></i> Live Stream - ${title}`;
             document.getElementById('stream-modal').classList.add('active');
-            setStreamingButtons(true,false,false,false);
+            startStream(); // Auto-start stream for real-time experience
         }
-        function setStreamingButtons(start, stop, shot, rec){
-            document.getElementById('btn-start').disabled = !start;
-            document.getElementById('btn-stop').disabled = !stop;
-            document.getElementById('btn-shot').disabled = !shot;
-            document.getElementById('btn-rec').disabled = !rec;
-        }
+
         async function startStream(){
             if(!currentCctv) return;
             try{
@@ -306,17 +383,25 @@
                     } else if(video.canPlayType('application/vnd.apple.mpegurl')){
                         video.src = json.hls; video.play();
                     }
-                    setStreamingButtons(false,true,true,true);
                 } else { alert('Gagal memulai stream'); }
             }catch(e){ console.error(e); alert('Gagal memulai stream'); }
         }
-        async function stopStream(){ try{ if(currentCctv) await fetch(`/stream/${currentCctv}/stop`, { method:'POST', headers:{ 'X-CSRF-TOKEN': document.querySelector('meta[name="csrf-token"]').content } }); }catch(_){} if(hls){ hls.destroy(); hls=null; } const v=document.getElementById('player'); v.pause(); v.removeAttribute('src'); v.load(); setStreamingButtons(true,false,false,false); }
-        async function takeSnapshot(){ if(!currentCctv) return; try{ await fetch(`/stream/${currentCctv}/snapshot`, { method:'POST', headers:{ 'X-CSRF-TOKEN': document.querySelector('meta[name="csrf-token"]').content } }); alert('Screenshot disimpan'); }catch(_){ alert('Gagal screenshot'); } }
-        async function startRecording(){ if(!currentCctv) return; const d = prompt('Durasi (detik):','30'); if(!d) return; try{ await fetch(`/stream/${currentCctv}/record`, { method:'POST', headers:{ 'Content-Type':'application/json','X-CSRF-TOKEN': document.querySelector('meta[name="csrf-token"]').content }, body: JSON.stringify({ duration: parseInt(d) }) }); alert('Recording dimulai'); }catch(_){ alert('Gagal record'); } }
-        document.getElementById('btn-start').addEventListener('click', startStream);
-        document.getElementById('btn-stop').addEventListener('click', stopStream);
-        document.getElementById('btn-shot').addEventListener('click', takeSnapshot);
-        document.getElementById('btn-rec').addEventListener('click', startRecording);
-        document.getElementById('btn-close').addEventListener('click', () => { stopStream(); document.getElementById('stream-modal').classList.remove('active'); });
+
+        async function stopStream(){
+            try{
+                if(currentCctv) await fetch(`/stream/${currentCctv}/stop`, { method:'POST', headers:{ 'X-CSRF-TOKEN': document.querySelector('meta[name="csrf-token"]').content } });
+            }catch(_){}
+            if(hls){ hls.destroy(); hls=null; }
+            const v=document.getElementById('player');
+            v.pause();
+            v.removeAttribute('src');
+            v.load();
+        }
+
+        document.getElementById('btn-close').addEventListener('click', () => {
+            stopStream();
+            document.getElementById('stream-modal').classList.remove('active');
+        });
+
     </script>
 </x-layouts.app>

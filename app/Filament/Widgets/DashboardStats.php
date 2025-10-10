@@ -11,6 +11,8 @@ use Filament\Widgets\StatsOverviewWidget\Stat;
 
 class DashboardStats extends StatsOverviewWidget
 {
+    protected ?string $pollingInterval = '5s';
+
     protected function getStats(): array
     {
         $totalBuildings = Building::count();

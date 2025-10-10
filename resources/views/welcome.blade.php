@@ -531,21 +531,21 @@
                     @php($cctvs = \App\Models\Cctv::count())
                     @php($contacts = \App\Models\Contact::count())
                     <div class="stats">
-                            <a href="/location" class="stat card-3d glow bg-gradient-to-br from-blue-500/10 to-blue-600/20 hover:from-blue-500/20 hover:to-blue-600/30 border-2 border-blue-500/30 hover:border-blue-500/50 shadow-lg hover:shadow-blue-500/25 transform hover:scale-105 transition-all duration-300 cursor-pointer">
+                            <a href="/locations" class="stat card-3d glow bg-gradient-to-br from-blue-500/10 to-blue-600/20 hover:from-blue-500/20 hover:to-blue-600/30 border-2 border-blue-500/30 hover:border-blue-500/50 shadow-lg hover:shadow-blue-500/25 transform hover:scale-105 transition-all duration-300 cursor-pointer">
                                 <div style="display: flex; align-items: center; justify-content: center; width: 48px; height: 48px; background: rgba(59, 130, 246, 0.2); border-radius: 12px; margin: 0 auto 12px;" class="pulse">
                                     <i class="bx bxs-building" style="color: #3B82F6; font-size: 24px;"></i>
                             </div>
                                 <div class="muted text-blue-200">BUILDINGS</div>
                                 <div class="num text-blue-100" data-count="{{ $buildings }}">0</div>
                             </a>
-                            <a href="/location" class="stat card-3d glow bg-gradient-to-br from-green-500/10 to-green-600/20 hover:from-green-500/20 hover:to-green-600/30 border-2 border-green-500/30 hover:border-green-500/50 shadow-lg hover:shadow-green-500/25 transform hover:scale-105 transition-all duration-300 cursor-pointer">
+                            <a href="/locations" class="stat card-3d glow bg-gradient-to-br from-green-500/10 to-green-600/20 hover:from-green-500/20 hover:to-green-600/30 border-2 border-green-500/30 hover:border-green-500/50 shadow-lg hover:shadow-green-500/25 transform hover:scale-105 transition-all duration-300 cursor-pointer">
                                 <div style="display: flex; align-items: center; justify-content: center; width: 48px; height: 48px; background: rgba(16, 185, 129, 0.2); border-radius: 12px; margin: 0 auto 12px;" class="pulse">
                                     <i class="bx bxs-door-open" style="color: #10B981; font-size: 24px;"></i>
                             </div>
                                 <div class="muted text-green-200">ROOMS</div>
                                 <div class="num text-green-100" data-count="{{ $rooms }}">0</div>
                             </a>
-                            <a href="/location" class="stat card-3d glow bg-gradient-to-br from-red-500/10 to-red-600/20 hover:from-red-500/20 hover:to-red-600/30 border-2 border-red-500/30 hover:border-red-500/50 shadow-lg hover:shadow-red-500/25 transform hover:scale-105 transition-all duration-300 cursor-pointer">
+                            <a href="/locations" class="stat card-3d glow bg-gradient-to-br from-red-500/10 to-red-600/20 hover:from-red-500/20 hover:to-red-600/30 border-2 border-red-500/30 hover:border-red-500/50 shadow-lg hover:shadow-red-500/25 transform hover:scale-105 transition-all duration-300 cursor-pointer">
                                 <div style="display: flex; align-items: center; justify-content: center; width: 48px; height: 48px; background: rgba(239, 68, 68, 0.2); border-radius: 12px; margin: 0 auto 12px;" class="pulse">
                                     <i class="bx bxs-video" style="color: #EF4444; font-size: 24px;"></i>
                             </div>

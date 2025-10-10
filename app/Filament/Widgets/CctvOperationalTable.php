@@ -14,6 +14,8 @@ class CctvOperationalTable extends BaseWidget
 {
     protected static ?string $heading = 'Operational – CCTV Status & Controls';
 
+    protected ?string $pollingInterval = '5s';
+
     public function table(Tables\Table $table): Tables\Table
     {
         return $table

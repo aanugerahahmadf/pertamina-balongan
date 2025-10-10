@@ -11,6 +11,8 @@ class OfflineAlerts extends BaseWidget
 {
     protected static ?string $heading = 'Offline Alerts';
 
+    protected ?string $pollingInterval = '5s';
+
     public function table(Tables\Table $table): Tables\Table
     {
         return $table

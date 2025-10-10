@@ -29,8 +29,6 @@ class BuildingsTable
                 TextColumn::make('longitude')
                     ->formatStateUsing(fn (string $state): string => number_format((float) $state, 6))
                     ->sortable(),
-                TextColumn::make('marker_icon_path')
-                    ->searchable(),
                 TextColumn::make('created_at')
                     ->dateTime()
                     ->sortable()

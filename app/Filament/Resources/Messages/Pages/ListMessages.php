@@ -16,4 +16,9 @@ class ListMessages extends ListRecords
             CreateAction::make(),
         ];
     }
+
+    public function getPollingInterval(): ?string
+    {
+        return '5s';
+    }
 }
