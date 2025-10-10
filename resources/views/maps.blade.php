@@ -9,6 +9,11 @@
             flex-direction: column;
             padding: 1rem;
             gap: 0.75rem;
+            width: 100%;
+            box-sizing: border-box;
+            max-width: 100%;
+            position: relative;
+            z-index: 1; /* Ensure map stays behind sidebar */
         }
 
         /* Header: samakan skala/spacing seperti halaman lain */
@@ -22,6 +27,7 @@
             display: flex;
             align-items: center;
             gap: 10px;
+            z-index: 1; /* Ensure map stays behind sidebar */
         }
         .maps-title { font-size: 20px; font-weight: 700; }
 
@@ -34,6 +40,7 @@
             border: 1px solid #e5e7eb;
             border-radius: 12px;
             box-shadow: 0 6px 16px rgba(0,0,0,.08);
+            z-index: 1; /* Ensure map stays behind sidebar */
         }
         .controls-left { flex: 1; display: flex; justify-content: flex-start; }
         .controls-right { display: flex; align-items: center; gap: 10px; margin-left: auto; }
@@ -46,16 +53,19 @@
             border-radius: 22px;
             outline: none;
             transition: .2s;
+            background-color: #fff;
+            color: #333;
         }
         .search-input:focus { border-color: #3a7ad9; box-shadow: 0 0 0 3px rgba(58,122,217,.15); }
         .search-results { position: absolute; top: 110%; left: 0; right: 0; background: #fff; border: 1px solid #e5e7eb; border-radius: 10px; box-shadow: 0 12px 24px rgba(0,0,0,.12); display: none; max-height: 320px; overflow: auto; z-index: 1000; }
         .search-results.active { display: block; }
-        .search-item { padding: 10px 12px; cursor: pointer; border-bottom: 1px solid #f3f4f6; }
+        .search-item { padding: 10px 12px; cursor: pointer; border-bottom: 1px solid #f3f4f6; color: #333; }
         .search-item:last-child { border-bottom: 0; }
         .search-item:hover { background: #f8fafc; }
 
         .layer-btn {
             padding: 8px 14px; border-radius: 10px; border: 2px solid transparent; background: #fff; cursor: pointer; font-weight: 600; transition: .2s; display: inline-flex; align-items: center; gap: 6px; box-shadow: 0 4px 10px rgba(0,0,0,.08);
+            color: #333;
         }
         .layer-btn.active { background: linear-gradient(145deg, #2a5a9c, #3a7ad9); color: #fff; border-color: #3a7ad9; }
 
@@ -66,8 +76,25 @@
         .pill-maint { background: #f59e0b; }
         .pill-inactive { opacity: .45; filter: grayscale(30%); }
 
-        .map-shell { position: relative; border: 1px solid #e5e7eb; border-radius: 14px; overflow: hidden; background: #fff; box-shadow: 0 10px 24px rgba(0,0,0,.12); }
-        #map { width: 100%; height: 60vh; min-height: 420px; }
+        .map-shell {
+            position: relative;
+            border: 1px solid #e5e7eb;
+            border-radius: 14px;
+            overflow: hidden;
+            background: #fff;
+            box-shadow: 0 10px 24px rgba(0,0,0,.12);
+            width: 100%;
+            box-sizing: border-box;
+            max-width: 100%;
+            z-index: 1; /* Ensure map stays behind sidebar */
+        }
+        #map {
+            width: 100%;
+            height: 60vh;
+            min-height: 420px;
+            max-width: 100%;
+            z-index: 1; /* Ensure map stays behind sidebar */
+        }
 
         /* Tombol Back saat room view */
         .back-btn { position: absolute; top: 10px; left: 10px; z-index: 500; display: none; }
@@ -90,6 +117,81 @@
         .modal-close { background: #ef4444; }
         .modal-body { padding: 10px; background: #000; }
         .player { width: 100%; height: min(70vh, 720px); background: #000; }
+
+        /* Dark mode adjustments */
+        .dark .maps-controls {
+            background: #1f2937;
+            border: 1px solid #374151;
+        }
+        .dark .search-input {
+            background-color: #1f2937;
+            border: 2px solid #4b5563;
+            color: #f9fafb;
+        }
+        .dark .search-input::placeholder {
+            color: #9ca3af;
+        }
+        .dark .search-results {
+            background: #1f2937;
+            border: 1px solid #4b5563;
+        }
+        .dark .search-item {
+            color: #f9fafb;
+            border-bottom: 1px solid #374151;
+        }
+        .dark .search-item:hover {
+            background: #374151;
+        }
+        .dark .layer-btn {
+            background: #1f2937;
+            border: 2px solid #4b5563;
+            color: #f9fafb;
+        }
+        .dark .layer-btn.active {
+            background: linear-gradient(145deg, #2a5a9c, #3a7ad9);
+            color: #fff;
+            border-color: #3a7ad9;
+        }
+
+        /* Ensure the map container respects the main content area */
+        main .maps-container {
+            width: 100%;
+            max-width: 100%;
+            box-sizing: border-box;
+        }
+
+        /* Explicitly set the map shell to not exceed its container */
+        main .map-shell {
+            max-width: 100%;
+            box-sizing: border-box;
+        }
+
+        /* Make sure the map element itself respects boundaries */
+        #map {
+            max-width: 100%;
+            box-sizing: border-box;
+        }
+
+        /* Prevent map from overlapping sidebar */
+        .flex-1 .maps-container {
+            width: 100%;
+            max-width: 100%;
+        }
+
+        /* Ensure map stays behind sidebar by setting a lower z-index */
+        .maps-container, .maps-header, .maps-controls, .map-shell, #map {
+            z-index: 1 !important;
+        }
+
+        /* Additional fix to ensure map stays behind sidebar */
+        .leaflet-container {
+            z-index: 1 !important;
+        }
+
+        /* Ensure map controls also stay behind sidebar */
+        .leaflet-control-container {
+            z-index: 1 !important;
+        }
     </style>
 
     <div class="maps-container">
@@ -101,7 +203,7 @@
         <div class="maps-controls">
             <div class="controls-left">
                 <div class="search-box">
-                    <input id="search-input" class="px-3 py-2 rounded-lg bg-white/5 border-2 border-gray-300 dark:border-white/10 pr-10 text-gray-900 dark:text-white placeholder-gray-500 dark:placeholder-white/50 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500" placeholder="Cari gedung...">
+                    <input id="search-input" class="px-3 py-2 rounded-lg bg-white/5 border-2 border-gray-300 dark:border-white/10 pr-10 text-gray-900 dark:text-white placeholder-gray-500 dark:placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500" placeholder="Cari gedung..." type="text">
                     <div id="search-results" class="search-results"></div>
                 </div>
             </div>
@@ -402,6 +504,36 @@
             stopStream();
             document.getElementById('stream-modal').classList.remove('active');
         });
+
+        // Add resize handler for responsive sidebar
+        function handleMapResize() {
+            if (typeof map !== 'undefined' && map) {
+                // Force the map to recalculate its size
+                map.invalidateSize();
+
+                // Also adjust the container width explicitly
+                const mapContainer = document.querySelector('.maps-container');
+                if (mapContainer) {
+                    // Reset to ensure it fits within the main content area
+                    mapContainer.style.maxWidth = '100%';
+                    mapContainer.style.width = '100%';
+                }
+            }
+        }
+
+        // Listen for window resize events
+        window.addEventListener('resize', handleMapResize);
+
+        // Also trigger resize when DOM content changes (for sidebar toggle)
+        const resizeObserver = new ResizeObserver(handleMapResize);
+        const mainContent = document.querySelector('main');
+        if (mainContent) {
+            resizeObserver.observe(mainContent);
+        }
+
+        // Initial resize
+        setTimeout(handleMapResize, 100);
+        setTimeout(handleMapResize, 500); // Additional delay for initial render
 
     </script>
 </x-layouts.app>
