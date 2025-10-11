@@ -9,22 +9,22 @@
 
     <flux:navlist variant="outline" class="flex-1">
         <flux:navlist.group :heading="__('Platform')" class="grid px-4">
-            <flux:navlist.item :href="route('dashboard')" :current="request()->routeIs('dashboard')" wire:navigate class="border border-gray-300 dark:border-gray-600 rounded-lg mb-2 font-bold">
+            <flux:navlist.item :href="route('dashboard')" :current="request()->routeIs('dashboard')" wire:navigate class="border border-gray-400 dark:border-gray-500 rounded-lg mb-2 font-bold hover:border-gray-500 dark:hover:border-gray-400 transition-colors duration-200">
                 <x-bxs-dashboard class="inline-block w-5 h-5 shrink-0 me-2" /> {{ __('Dashboard') }}
             </flux:navlist.item>
-            <flux:navlist.item :href="route('maps')" :current="request()->routeIs('maps')" wire:navigate class="border border-gray-300 dark:border-gray-600 rounded-lg mb-2 font-bold">
+            <flux:navlist.item :href="route('maps')" :current="request()->routeIs('maps')" wire:navigate class="border border-gray-400 dark:border-gray-500 rounded-lg mb-2 font-bold hover:border-gray-500 dark:hover:border-gray-400 transition-colors duration-200">
                 <x-bxs-map class="inline-block w-5 h-5 shrink-0 me-2" /> {{ __('Maps') }}
             </flux:navlist.item>
-            <flux:navlist.item :href="route('locations')" :current="request()->routeIs('locations')" wire:navigate class="border border-gray-300 dark:border-gray-600 rounded-lg mb-2 font-bold">
+            <flux:navlist.item :href="route('locations')" :current="request()->routeIs('locations')" wire:navigate class="border border-gray-400 dark:border-gray-500 rounded-lg mb-2 font-bold hover:border-gray-500 dark:hover:border-gray-400 transition-colors duration-200">
                 <x-bxs-map class="inline-block w-5 h-5 shrink-0 me-2" /> {{ __('Location') }}
             </flux:navlist.item>
-            <flux:navlist.item :href="route('contact')" :current="request()->routeIs('contact')" wire:navigate class="border border-gray-300 dark:border-gray-600 rounded-lg mb-2 font-bold">
+            <flux:navlist.item :href="route('contact')" :current="request()->routeIs('contact')" wire:navigate class="border border-gray-400 dark:border-gray-500 rounded-lg mb-2 font-bold hover:border-gray-500 dark:hover:border-gray-400 transition-colors duration-200">
                 <x-bxs-envelope class="inline-block w-5 h-5 shrink-0 me-2" /> {{ __('Contact') }}
             </flux:navlist.item>
-            <flux:navlist.item :href="route('notifications')" :current="request()->routeIs('notifications')" wire:navigate class="border border-gray-300 dark:border-gray-600 rounded-lg mb-2 font-bold">
+            <flux:navlist.item :href="route('notifications')" :current="request()->routeIs('notifications')" wire:navigate class="border border-gray-400 dark:border-gray-500 rounded-lg mb-2 font-bold hover:border-gray-500 dark:hover:border-gray-400 transition-colors duration-200">
                 <x-bxs-bell class="inline-block w-5 h-5 shrink-0 me-2" /> {{ __('Notification') }}
             </flux:navlist.item>
-            <flux:navlist.item :href="route('messages')" :current="request()->routeIs('messages')" wire:navigate class="border border-gray-300 dark:border-gray-600 rounded-lg mb-2 font-bold">
+            <flux:navlist.item :href="route('messages')" :current="request()->routeIs('messages')" wire:navigate class="border border-gray-400 dark:border-gray-500 rounded-lg mb-2 font-bold hover:border-gray-500 dark:hover:border-gray-400 transition-colors duration-200">
                 <x-bxs-message class="inline-block w-5 h-5 shrink-0 me-2" /> {{ __('Message') }}
             </flux:navlist.item>
         </flux:navlist.group>
@@ -34,11 +34,12 @@
 
     <!-- Desktop User Menu -->
     @auth
-        <flux:dropdown class="hidden lg:block mb-4 mx-4" position="top" align="start">
+        <flux:dropdown class="mb-4 mx-4" position="top" align="start">
             <flux:profile
                 :name="auth()->user()->name ?? 'Guest'"
                 :initials="auth()->user()?->initials() ?? 'GU'"
                 icon:trailing="chevrons-up-down"
+                class="border border-gray-400 dark:border-gray-500 rounded-lg p-2 hover:border-gray-500 dark:hover:border-gray-400 transition-colors duration-200"
                 data-test="sidebar-menu-button"
             />
 

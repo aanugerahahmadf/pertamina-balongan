@@ -38,7 +38,7 @@
 
             <!-- Footer -->
             <footer class="w-full mt-auto py-3 text-center text-xs text-zinc-500 dark:text-white/60">
-                © Kilang Pertamina Internasional
+                &copy; {{ date('Y') }} PT. Kilang Pertamina Internasional - Refinery Unit VI Balongan
             </footer>
         </div>
 

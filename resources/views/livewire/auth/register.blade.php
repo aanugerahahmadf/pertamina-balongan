@@ -103,11 +103,15 @@ new #[Layout('components.layouts.auth')] class extends Component {
         />
 
         <!-- Date of Birth -->
-        <flux:date-picker
-            wire:model="date_of_birth"
-            :label="__('Tanggal Lahir')"
-            :placeholder="__('Select date')"
-        />
+        <div>
+            <flux:label for="date_of_birth">{{ __('Tanggal Lahir') }}</flux:label>
+            <input
+                wire:model="date_of_birth"
+                id="date_of_birth"
+                type="date"
+                class="w-full rounded-lg border border-gray-300 dark:border-gray-600 bg-zinc-100 dark:bg-zinc-800 focus:ring-2 focus:ring-blue-500 focus:ring-offset-0 focus:ring-offset-white dark:focus:ring-offset-zinc-900 focus:outline-none py-3 px-4 text-zinc-900 dark:text-white placeholder-zinc-500 dark:placeholder-zinc-400 transition duration-200"
+            />
+        </div>
 
         <!-- Email Address -->
         <flux:input
