@@ -7,6 +7,7 @@ use Filament\Forms\Components\Select;
 use Filament\Forms\Components\Textarea;
 use Filament\Forms\Components\TextInput;
 use Filament\Schemas\Schema;
+use App\Models\User;
 
 class MessageForm
 {
@@ -16,22 +17,34 @@ class MessageForm
             ->components([
                 Select::make('from_user_id')
                     ->relationship('fromUser', 'name')
-                    ->required(),
+                    ->options(User::all()->pluck('name', 'id'))
+                    ->required()
+                    ->searchable()
+                    ->label('From User'),
                 Select::make('to_user_id')
                     ->relationship('toUser', 'name')
-                    ->required(),
+                    ->options(User::all()->pluck('name', 'id'))
+                    ->required()
+                    ->searchable()
+                    ->label('To User'),
                 Textarea::make('body')
                     ->required()
-                    ->columnSpanFull(),
-                TextInput::make('subject'),
+                    ->columnSpanFull()
+                    ->label('Message Content'),
+                TextInput::make('subject')
+                    ->label('Subject'),
                 TextInput::make('type')
                     ->required()
-                    ->default('message'),
+                    ->default('message')
+                    ->label('Message Type'),
                 TextInput::make('priority')
                     ->required()
-                    ->default('medium'),
-                DateTimePicker::make('read_at'),
-                DateTimePicker::make('archived_at'),
+                    ->default('medium')
+                    ->label('Priority'),
+                DateTimePicker::make('read_at')
+                    ->label('Read At'),
+                DateTimePicker::make('archived_at')
+                    ->label('Archived At'),
             ]);
     }
 }

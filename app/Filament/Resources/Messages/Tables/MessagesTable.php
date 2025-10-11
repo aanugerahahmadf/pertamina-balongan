@@ -8,6 +8,7 @@ use Filament\Actions\EditAction;
 use Filament\Actions\ViewAction;
 use Filament\Tables\Columns\TextColumn;
 use Filament\Tables\Table;
+use Filament\Tables\Filters\SelectFilter;
 
 class MessagesTable
 {
@@ -17,32 +18,48 @@ class MessagesTable
             ->poll('5s')
             ->columns([
                 TextColumn::make('fromUser.name')
-                    ->searchable(),
+                    ->searchable()
+                    ->label('From'),
                 TextColumn::make('toUser.name')
-                    ->searchable(),
+                    ->searchable()
+                    ->label('To'),
+                TextColumn::make('body')
+                    ->limit(50)
+                    ->searchable()
+                    ->label('Message'),
                 TextColumn::make('subject')
-                    ->searchable(),
+                    ->searchable()
+                    ->toggleable(isToggledHiddenByDefault: false),
                 TextColumn::make('type')
-                    ->searchable(),
+                    ->searchable()
+                    ->toggleable(isToggledHiddenByDefault: true),
                 TextColumn::make('priority')
-                    ->searchable(),
+                    ->searchable()
+                    ->toggleable(isToggledHiddenByDefault: true),
                 TextColumn::make('read_at')
                     ->dateTime()
-                    ->sortable(),
-                TextColumn::make('archived_at')
-                    ->dateTime()
-                    ->sortable(),
+                    ->sortable()
+                    ->toggleable(isToggledHiddenByDefault: true),
                 TextColumn::make('created_at')
                     ->dateTime()
                     ->sortable()
-                    ->toggleable(isToggledHiddenByDefault: true),
-                TextColumn::make('updated_at')
-                    ->dateTime()
-                    ->sortable()
-                    ->toggleable(isToggledHiddenByDefault: true),
+                    ->toggleable(isToggledHiddenByDefault: false),
             ])
             ->filters([
-                //
+                SelectFilter::make('from_user_id')
+                    ->relationship('fromUser', 'name')
+                    ->label('From User')
+                    ->searchable(),
+                SelectFilter::make('to_user_id')
+                    ->relationship('toUser', 'name')
+                    ->label('To User')
+                    ->searchable(),
+                SelectFilter::make('type')
+                    ->options([
+                        'message' => 'Message',
+                        'notification' => 'Notification',
+                        'alert' => 'Alert',
+                    ]),
             ])
             ->recordActions([
                 ViewAction::make()
@@ -54,7 +71,7 @@ class MessagesTable
                     ->color('warning')
                     ->size('lg'),
             ])
-            ->toolbarActions([
+            ->bulkActions([
                 BulkActionGroup::make([
                     DeleteBulkAction::make(),
                 ]),

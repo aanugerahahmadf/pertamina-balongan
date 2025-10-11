@@ -12,13 +12,14 @@ class MessageInfolist
         return $schema
             ->components([
                 TextEntry::make('fromUser.name')
-                    ->label('From user'),
+                    ->label('From User'),
                 TextEntry::make('toUser.name')
-                    ->label('To user'),
-                TextEntry::make('body')
-                    ->columnSpanFull(),
+                    ->label('To User'),
                 TextEntry::make('subject')
                     ->placeholder('-'),
+                TextEntry::make('body')
+                    ->columnSpanFull()
+                    ->formatStateUsing(fn (string $state): string => nl2br(e($state))),
                 TextEntry::make('type'),
                 TextEntry::make('priority'),
                 TextEntry::make('read_at')

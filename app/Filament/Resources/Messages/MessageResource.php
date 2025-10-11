@@ -10,6 +10,7 @@ use App\Filament\Resources\Messages\Schemas\MessageForm;
 use App\Filament\Resources\Messages\Schemas\MessageInfolist;
 use App\Filament\Resources\Messages\Tables\MessagesTable;
 use App\Models\Message;
+use App\Models\User;
 use BackedEnum;
 use Filament\Resources\Resource;
 use Filament\Schemas\Schema;
@@ -62,5 +63,10 @@ class MessageResource extends Resource
             'view' => ViewMessage::route('/{record}'),
             'edit' => EditMessage::route('/{record}/edit'),
         ];
+    }
+
+    public static function getNavigationBadge(): ?string
+    {
+        return static::$model::count();
     }
 }

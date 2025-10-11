@@ -23,7 +23,9 @@ Route::view('/cctv', 'cctv-list')->middleware(['auth'])->name('cctv.list');
 Route::get('/cctv/stream/{cctv}', [StreamController::class, 'showLiveStream'])->middleware(['auth'])->name('cctv.stream');
 
 Route::get('/messages', [MessageController::class, 'index'])->middleware(['auth'])->name('messages');
+Route::get('/messages/conversation/{user}', [MessageController::class, 'conversation'])->middleware(['auth'])->name('messages.conversation');
 Route::post('/messages', [MessageController::class, 'store'])->middleware(['auth'])->name('messages.store');
+Route::delete('/messages/{message}', [MessageController::class, 'destroy'])->middleware(['auth'])->name('messages.destroy');
 
 // Search route
 Route::get('/search', [SearchController::class, 'index'])->middleware(['auth'])->name('search.index');

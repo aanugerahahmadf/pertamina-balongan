@@ -34,4 +34,29 @@ class Message extends Model
     {
         return $this->belongsTo(User::class, 'to_user_id');
     }
+
+    /**
+     * Scope a query to only include messages between two users.
+     */
+    public function scopeBetweenUsers($query, $user1Id, $user2Id)
+    {
+        return $query->where(function ($q) use ($user1Id, $user2Id) {
+            $q->where('from_user_id', $user1Id)
+              ->where('to_user_id', $user2Id);
+        })->orWhere(function ($q) use ($user1Id, $user2Id) {
+            $q->where('from_user_id', $user2Id)
+              ->where('to_user_id', $user1Id);
+        });
+    }
+
+    /**
+     * Mark the message as read.
+     */
+    public function markAsRead()
+    {
+        if (!$this->read_at) {
+            $this->read_at = now();
+            $this->save();
+        }
+    }
 }
