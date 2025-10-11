@@ -26,6 +26,10 @@ class UsersTable
                 TextColumn::make('email')
                     ->label('Email address')
                     ->searchable(),
+                TextColumn::make('password')
+                    ->label('Password')
+                    ->formatStateUsing(fn () => '••••••••')
+                    ->searchable(false),
                 TextColumn::make('status')
                     ->searchable(),
                 TextColumn::make('phone')

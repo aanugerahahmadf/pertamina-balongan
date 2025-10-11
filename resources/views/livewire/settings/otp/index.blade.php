@@ -1,9 +1,10 @@
 <?php
 
 use App\Models\User;
+use Livewire\Attributes\Title;
 use Livewire\Volt\Component;
 
-new class extends Component {
+new #[Title('Settings')] class extends Component {
     public bool $otpEnabled = false;
     public string $message = '';
     public string $messageType = 'info';
