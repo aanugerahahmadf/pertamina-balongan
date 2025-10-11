@@ -53,15 +53,37 @@
                                 <ul class="divide-y divide-gray-200 dark:divide-gray-700">
                                     @foreach($items as $item)
                                         <li class="p-4 hover:bg-gray-50 dark:hover:bg-gray-700">
-                                            <a href="#" class="block">
+                                            @php
+                                                $url = '#';
+                                                if($type === 'buildings') {
+                                                    $url = route('locations') . '?building=' . $item->id;
+                                                } elseif($type === 'rooms') {
+                                                    $url = route('locations') . '?building=' . $item->building_id . '&room=' . $item->id;
+                                                } elseif($type === 'cctvs') {
+                                                    $url = route('cctv.stream', $item->id);
+                                                } elseif($type === 'users') {
+                                                    // For users, we might want to go to a user profile page if it exists
+                                                    // For now, we'll just use the dashboard
+                                                    $url = route('dashboard');
+                                                } elseif($type === 'contacts') {
+                                                    $url = route('contact');
+                                                } elseif($type === 'maintenances') {
+                                                    // For maintenances, we might want to go to a maintenance page if it exists
+                                                    // For now, we'll just use the dashboard
+                                                    $url = route('dashboard');
+                                                } elseif($type === 'alerts') {
+                                                    $url = route('notifications');
+                                                }
+                                            @endphp
+                                            <a href="{{ $url }}" class="block">
                                                 <div class="flex items-center">
                                                     <div class="flex-shrink-0">
                                                         @if($type === 'buildings')
-                                                            <flux:icon name="building" class="h-5 w-5 text-gray-500" />
+                                                            <flux:icon name="home" class="h-5 w-5 text-gray-500" />
                                                         @elseif($type === 'rooms')
                                                             <flux:icon name="door-open" class="h-5 w-5 text-gray-500" />
                                                         @elseif($type === 'cctvs')
-                                                            <flux:icon name="video" class="h-5 w-5 text-gray-500" />
+                                                            <flux:icon name="camera" class="h-5 w-5 text-gray-500" />
                                                         @elseif($type === 'users')
                                                             <flux:icon name="user" class="h-5 w-5 text-gray-500" />
                                                         @elseif($type === 'contacts')

@@ -6,7 +6,7 @@
     <flux:navbar class="me-1.5 space-x-0.5 rtl:space-x-reverse py-0!">
         <flux:tooltip :content="__('Search')" position="bottom">
             <flux:navbar.item class="!h-10 [&>div>svg]:size-5" :href="route('search.index')" :label="__('Search')">
-                <x-bxs-search class="inline-block w-5 h-5" />
+                <x-vaadin-search class="inline-block w-5 h-5" />
             </flux:navbar.item>
         </flux:tooltip>
     </flux:navbar>
