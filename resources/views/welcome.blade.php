@@ -472,12 +472,15 @@
                     <a href="#" id="open-about" data-overlay="about" class="glow">About Us</a>
                 </nav>
                 <nav class="nav-auth">
+                    @guest
                     <a href="/login" class="btn btn-outline glow">
                             <i class="bx bxs-log-in mr-2 icon-3d"></i> Login
                     </a>
                     <a href="/register" class="btn btn-primary glow">
                             <i class="bx bxs-user-plus mr-2 icon-3d"></i> Register
                     </a>
+                    @endguest
+                    <!-- For authenticated users, no buttons are shown in the header -->
                 </nav>
             </div>
         </header>
@@ -488,13 +491,13 @@
                     <div class="kicker">SELAMAT DATANG</div>
                     <h1 class="headline gradient-text floating" style="color:inherit; text-decoration:none;">CCTV MONITORING SYSTEM</h1>
                     <div class="sub">PT KILANG PERTAMINA INTERNASIONAL REFINERY UNIT VI BALONGAN</div>
-                    <div class="cta">
-                            @auth
-                            <a href="/dashboard" class="btn btn-primary glow">
-                                <i class="bx bxs-grid-alt mr-2 icon-3d"></i> Access Dashboard
-                        </a>
-                            @endauth
-                    </div>
+                        <div class="cta">
+                    @auth
+                    <a href="/dashboard" class="btn btn-primary glow">
+                        <i class="bx bxs-grid-alt mr-2 icon-3d"></i> Access Dashboard
+                    </a>
+                    @endauth
+                 </div>
                 </div>
             </div>
         </section>
@@ -576,10 +579,12 @@
                         <li>Ekspor data ke XLSX</li>
                     </ul>
                     <div style="margin-top: 20px;">
-                            <a href="/register" class="btn btn-primary glow">
-                                    <i class="bx bxs-user-plus mr-2 icon-3d"></i> Daftar Sekarang
-                                </a>
-                        </div>
+    @guest
+    <a href="/register" class="btn btn-primary glow">
+        <i class="bx bxs-user-plus mr-2 icon-3d"></i> Daftar Sekarang
+    </a>
+    @endguest
+</div>
                 </div>
                 <a href="/maps" class="img-box" style="display:block;">
                     <img src="/images/kilang1.jpg" alt="Refinery Unit VI Balongan">
