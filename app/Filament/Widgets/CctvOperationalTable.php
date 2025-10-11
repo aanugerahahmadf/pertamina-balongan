@@ -49,7 +49,10 @@ class CctvOperationalTable extends BaseWidget
                     ->visible(fn (Cctv $record) => $record->status !== Cctv::STATUS_ONLINE)
                     ->action(function (Cctv $record, FfmpegStreamService $service) {
                         $service->startStream($record);
-                    }),
+                    })
+                    ->icon('heroicon-o-play')
+                    ->size('sm'),
+
                 Action::make('stop')
                     ->label('Stop Stream')
                     ->color('danger')
@@ -57,12 +60,16 @@ class CctvOperationalTable extends BaseWidget
                     ->requiresConfirmation()
                     ->action(function (Cctv $record, FfmpegStreamService $service) {
                         $service->stopStream($record);
-                    }),
+                    })
+                    ->icon('heroicon-o-stop')
+                    ->size('sm'),
+
                 Action::make('open')
                     ->label('Open HLS')
                     ->color('info')
                     ->url(fn (Cctv $record) => CctvResource::getUrl('live-stream', ['record' => $record]), true)
-                    ->disabled(fn (Cctv $record) => empty($record->hls_path)),
+                    ->icon('heroicon-o-video-camera')
+                    ->size('sm'),
             ])
             ->defaultSort('updated_at', 'desc')
             ->paginated([10, 25, 50]);

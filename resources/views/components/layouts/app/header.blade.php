@@ -6,7 +6,7 @@
     <flux:navbar class="me-1.5 space-x-0.5 rtl:space-x-reverse py-0!">
         <flux:tooltip :content="__('Search')" position="bottom">
             <flux:navbar.item class="!h-10 [&>div>svg]:size-5" :href="route('search.index')" :label="__('Search')">
-                <i class='bx bx-search'></i>
+                <x-bxs-search class="inline-block w-5 h-5" />
             </flux:navbar.item>
         </flux:tooltip>
     </flux:navbar>
@@ -42,7 +42,7 @@
 
             <flux:menu.radio.group>
                 <flux:menu.item :href="route('settings.profile')" wire:navigate>
-                    <i class='bx bxs-cog'></i> {{ __('Settings') }}
+                    <x-bxs-cog class="inline-block w-5 h-5 me-2" /> {{ __('Settings') }}
                 </flux:menu.item>
             </flux:menu.radio.group>
 
@@ -51,7 +51,7 @@
             <form method="POST" action="{{ route('logout') }}" class="w-full">
                 @csrf
                 <flux:menu.item as="button" type="submit" class="w-full" data-test="logout-button">
-                    <i class='bx bxs-log-out'></i> {{ __('Log Out') }}
+                    <x-bxs-log-out class="inline-block w-5 h-5 me-2" /> {{ __('Log Out') }}
                 </flux:menu.item>
             </form>
         </flux:menu>
@@ -65,22 +65,22 @@
     <flux:navlist variant="outline">
         <flux:navlist.group :heading="__('Platform')">
             <flux:navlist.item :href="route('dashboard')" :current="request()->routeIs('dashboard')" wire:navigate>
-                <i class='bx bxs-home'></i> {{ __('Dashboard') }}
+                <x-bxs-dashboard class="inline-block w-5 h-5 me-2" /> {{ __('Dashboard') }}
             </flux:navlist.item>
             <flux:navlist.item :href="route('maps')" :current="request()->routeIs('maps')" wire:navigate>
-                <i class='bx bxs-map'></i> {{ __('Maps') }}
+                <x-bxs-map class="inline-block w-5 h-5 me-2" /> {{ __('Maps') }}
             </flux:navlist.item>
             <flux:navlist.item :href="route('locations')" :current="request()->routeIs('locations')" wire:navigate>
-                <i class='bx bxs-map'></i> {{ __('Location') }}
+                <x-bxs-map class="inline-block w-5 h-5 me-2" /> {{ __('Location') }}
             </flux:navlist.item>
             <flux:navlist.item :href="route('contact')" :current="request()->routeIs('contact')" wire:navigate>
-                <i class='bx bxs-envelope'></i> {{ __('Contact') }}
+                <x-bxs-envelope class="inline-block w-5 h-5 me-2" /> {{ __('Contact') }}
             </flux:navlist.item>
             <flux:navlist.item :href="route('notifications')" :current="request()->routeIs('notifications')" wire:navigate>
-                <i class='bx bxs-bell'></i> {{ __('Notification') }}
+                <x-bxs-bell class="inline-block w-5 h-5 me-2" /> {{ __('Notification') }}
             </flux:navlist.item>
             <flux:navlist.item :href="route('messages')" :current="request()->routeIs('messages')" wire:navigate>
-                <i class='bx bxs-message'></i> {{ __('Message') }}
+                <x-bxs-message class="inline-block w-5 h-5 me-2" /> {{ __('Message') }}
             </flux:navlist.item>
         </flux:navlist.group>
     </flux:navlist>
@@ -89,7 +89,7 @@
 
     <flux:navlist variant="outline">
         <flux:navlist.item :href="route('settings.profile')" wire:navigate>
-            <i class='bx bxs-cog'></i> {{ __('Settings') }}
+            <x-bxs-cog class="inline-block w-5 h-5 me-2" /> {{ __('Settings') }}
         </flux:navlist.item>
     </flux:navlist>
 </flux:sidebar>

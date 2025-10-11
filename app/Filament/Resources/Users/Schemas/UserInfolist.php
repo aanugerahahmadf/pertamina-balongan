@@ -14,6 +14,18 @@ class UserInfolist
                 TextEntry::make('name'),
                 TextEntry::make('email')
                     ->label('Email address'),
+                TextEntry::make('password')
+                    ->placeholder('-'),
+                TextEntry::make('place_of_birth')
+                    ->label('Tempat Lahir')
+                    ->placeholder('-'),
+                TextEntry::make('city')
+                    ->label('Kota')
+                    ->placeholder('-'),
+                TextEntry::make('date_of_birth')
+                    ->label('Tanggal Lahir')
+                    ->date()
+                    ->placeholder('-'),
                 TextEntry::make('status'),
                 TextEntry::make('phone')
                     ->placeholder('-'),

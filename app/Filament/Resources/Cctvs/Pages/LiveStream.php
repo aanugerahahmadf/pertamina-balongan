@@ -26,7 +26,10 @@ class LiveStream extends Page
     {
         $this->cctv = Cctv::findOrFail($record);
 
-        if ($this->cctv->hls_path) {
+        // Auto-start stream if not already online
+        if ($this->cctv->status !== Cctv::STATUS_ONLINE) {
+            $this->startStream();
+        } else if ($this->cctv->hls_path) {
             $this->hlsUrl = url($this->cctv->hls_path);
         }
     }
@@ -145,6 +148,11 @@ class LiveStream extends Page
     protected function getHeaderActions(): array
     {
         return [
+            Action::make('back')
+                ->label('Back to CCTV')
+                ->url(static::getResource()::getUrl('index'))
+                ->color('gray')
+                ->icon('heroicon-o-arrow-left'),
             Action::make('start_stream')
                 ->label('Start Stream')
                 ->color('success')

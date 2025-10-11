@@ -54,11 +54,13 @@
         document.addEventListener('click', async (e)=>{
             const live = e.target.closest('[data-live]');
             if (live){
+                e.preventDefault();
                 const id = parseInt(live.getAttribute('data-live'));
-                const res = await fetch(`/stream/${id}/start`, { method: 'POST', headers: { 'X-CSRF-TOKEN': '{{ csrf_token() }}' }});
-                const json = await res.json();
-                if (json.hls){ const w = window.open('', '_blank'); w.document.write(`<video src='${json.hls}' controls autoplay style='width:100%;height:100dvh;background:#000'></video>`); }
-                return;
+
+                // Redirect to the new dedicated stream page
+                window.location.href = `/cctv/stream/${id}`;
+
+                return false;
             }
         });
 

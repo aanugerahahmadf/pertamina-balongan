@@ -11,6 +11,9 @@ new #[Title('Settings')] class extends Component {
     public string $name = '';
     public string $username = '';
     public string $email = '';
+    public string $place_of_birth = '';
+    public string $city = '';
+    public string $date_of_birth = '';
 
     /**
      * Mount the component.
@@ -20,6 +23,9 @@ new #[Title('Settings')] class extends Component {
         $this->name = Auth::user()->name;
         $this->username = Auth::user()->username;
         $this->email = Auth::user()->email;
+        $this->place_of_birth = Auth::user()->place_of_birth ?? '';
+        $this->city = Auth::user()->city ?? '';
+        $this->date_of_birth = Auth::user()->date_of_birth ? Auth::user()->date_of_birth->format('Y-m-d') : '';
     }
 
     /**
@@ -45,6 +51,9 @@ new #[Title('Settings')] class extends Component {
                 'max:255',
                 Rule::unique(User::class)->ignore($user->id)
             ],
+            'place_of_birth' => ['nullable', 'string', 'max:255'],
+            'city' => ['nullable', 'string', 'max:255'],
+            'date_of_birth' => ['nullable', 'date'],
         ]);
 
         $user->fill($validated);
@@ -87,6 +96,23 @@ new #[Title('Settings')] class extends Component {
 
             <!-- Username -->
             <flux:input wire:model="username" :label="__('Username')" type="text" required autocomplete="username" />
+
+            <!-- Place of Birth -->
+            <flux:input wire:model="place_of_birth" :label="__('Tempat Lahir')" type="text" autocomplete="place_of_birth" />
+
+            <!-- City -->
+            <flux:input wire:model="city" :label="__('Kota')" type="text" autocomplete="city" />
+
+            <!-- Date of Birth -->
+            <div>
+                <flux:label for="date_of_birth">{{ __('Tanggal Lahir') }}</flux:label>
+                <input
+                    wire:model="date_of_birth"
+                    id="date_of_birth"
+                    type="date"
+                    class="w-full rounded-lg border border-gray-300 dark:border-gray-600 bg-zinc-100 dark:bg-zinc-800 focus:ring-2 focus:ring-blue-500 focus:ring-offset-0 focus:ring-offset-white dark:focus:ring-offset-zinc-900 focus:outline-none py-3 px-4 text-zinc-900 dark:text-white placeholder-zinc-500 dark:placeholder-zinc-400 transition duration-200"
+                />
+            </div>
 
             <!-- Email -->
             <div>

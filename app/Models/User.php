@@ -32,6 +32,9 @@ class User extends Authenticatable
         'otp_code',
         'otp_expires_at',
         'email_verified_at',
+        'place_of_birth',
+        'city',
+        'date_of_birth',
     ];
 
     /**
@@ -58,6 +61,7 @@ class User extends Authenticatable
             'password' => 'hashed',
             'google2fa_enabled' => 'boolean',
             'otp_expires_at' => 'datetime',
+            'date_of_birth' => 'date',
         ];
     }
 

@@ -10,7 +10,7 @@
     <flux:navlist variant="outline" class="flex-1">
         <flux:navlist.group :heading="__('Platform')" class="grid px-4">
             <flux:navlist.item :href="route('dashboard')" :current="request()->routeIs('dashboard')" wire:navigate class="border border-gray-300 dark:border-gray-600 rounded-lg mb-2 font-bold">
-                <x-bxs-home class="inline-block w-5 h-5 shrink-0 me-2" /> {{ __('Dashboard') }}
+                <x-bxs-dashboard class="inline-block w-5 h-5 shrink-0 me-2" /> {{ __('Dashboard') }}
             </flux:navlist.item>
             <flux:navlist.item :href="route('maps')" :current="request()->routeIs('maps')" wire:navigate class="border border-gray-300 dark:border-gray-600 rounded-lg mb-2 font-bold">
                 <x-bxs-map class="inline-block w-5 h-5 shrink-0 me-2" /> {{ __('Maps') }}
@@ -66,7 +66,7 @@
 
             <flux:menu.radio.group>
                 <flux:menu.item :href="route('settings.profile')" wire:navigate>
-                    <i class='bx bxs-cog'></i> {{ __('Settings') }}
+                    <x-bxs-cog class="inline-block w-5 h-5 me-2" /> {{ __('Settings') }}
                 </flux:menu.item>
             </flux:menu.radio.group>
 
@@ -75,7 +75,7 @@
             <form method="POST" action="{{ route('logout') }}" class="w-full">
                 @csrf
                 <flux:menu.item as="button" type="submit" class="w-full" data-test="logout-button">
-                    <i class='bx bxs-log-out'></i> {{ __('Log Out') }}
+                    <x-bxs-log-out class="inline-block w-5 h-5 me-2" /> {{ __('Log Out') }}
                 </flux:menu.item>
             </form>
         </flux:menu>

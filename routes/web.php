@@ -20,6 +20,7 @@ Route::view('/notifications', 'notifications')->middleware(['auth'])->name('noti
 // New UI pages for Rooms & CCTV lists
 Route::view('/rooms', 'rooms')->middleware(['auth'])->name('rooms');
 Route::view('/cctv', 'cctv-list')->middleware(['auth'])->name('cctv.list');
+Route::get('/cctv/stream/{cctv}', [StreamController::class, 'showLiveStream'])->middleware(['auth'])->name('cctv.stream');
 
 Route::get('/messages', [MessageController::class, 'index'])->middleware(['auth'])->name('messages');
 Route::post('/messages', [MessageController::class, 'store'])->middleware(['auth'])->name('messages.store');

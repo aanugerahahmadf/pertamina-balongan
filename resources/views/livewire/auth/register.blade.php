@@ -15,6 +15,9 @@ new #[Layout('components.layouts.auth')] class extends Component {
     public string $email = '';
     public string $password = '';
     public string $password_confirmation = '';
+    public string $place_of_birth = '';
+    public string $city = '';
+    public string $date_of_birth = '';
 
     /**
      * Handle an incoming registration request.
@@ -26,6 +29,9 @@ new #[Layout('components.layouts.auth')] class extends Component {
             'username' => ['required', 'string', 'max:255', 'unique:' . User::class],
             'email' => ['required', 'string', 'lowercase', 'email', 'max:255', 'unique:' . User::class],
             'password' => ['required', 'string', 'confirmed', Rules\Password::defaults()],
+            'place_of_birth' => ['nullable', 'string', 'max:255'],
+            'city' => ['nullable', 'string', 'max:255'],
+            'date_of_birth' => ['nullable', 'date'],
         ]);
 
         $validated['password'] = Hash::make($validated['password']);
@@ -78,6 +84,29 @@ new #[Layout('components.layouts.auth')] class extends Component {
             type="text"
             required
             autocomplete="username"
+        />
+
+        <!-- Place of Birth -->
+        <flux:input
+            wire:model="place_of_birth"
+            :label="__('Tempat Lahir')"
+            type="text"
+            autocomplete="place_of_birth"
+        />
+
+        <!-- City -->
+        <flux:input
+            wire:model="city"
+            :label="__('Kota')"
+            type="text"
+            autocomplete="city"
+        />
+
+        <!-- Date of Birth -->
+        <flux:date-picker
+            wire:model="date_of_birth"
+            :label="__('Tanggal Lahir')"
+            :placeholder="__('Select date')"
         />
 
         <!-- Email Address -->

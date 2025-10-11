@@ -30,6 +30,16 @@ class UsersTable
                     ->label('Password')
                     ->formatStateUsing(fn () => '••••••••')
                     ->searchable(false),
+                TextColumn::make('place_of_birth')
+                    ->label('Tempat Lahir')
+                    ->searchable(),
+                TextColumn::make('city')
+                    ->label('Kota')
+                    ->searchable(),
+                TextColumn::make('date_of_birth')
+                    ->label('Tanggal Lahir')
+                    ->date()
+                    ->sortable(),
                 TextColumn::make('status')
                     ->searchable(),
                 TextColumn::make('phone')
