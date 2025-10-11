@@ -27,7 +27,8 @@
             display: flex;
             align-items: center;
             gap: 10px;
-            z-index: 1; /* Ensure map stays behind sidebar */
+            z-index: 10; /* Reduced z-index to stay below app header */
+            position: relative;
         }
         .maps-title { font-size: 20px; font-weight: 700; }
 
@@ -40,7 +41,8 @@
             border: 1px solid #e5e7eb;
             border-radius: 12px;
             box-shadow: 0 6px 16px rgba(0,0,0,.08);
-            z-index: 1; /* Ensure map stays behind sidebar */
+            z-index: 10; /* Reduced z-index to stay below app header */
+            position: relative;
         }
         .controls-left { flex: 1; display: flex; justify-content: flex-start; }
         .controls-right { display: flex; align-items: center; gap: 10px; margin-left: auto; }
@@ -86,18 +88,18 @@
             width: 100%;
             box-sizing: border-box;
             max-width: 100%;
-            z-index: 1; /* Ensure map stays behind sidebar */
+            z-index: 5; /* Reduced z-index to stay below app header */
         }
         #map {
             width: 100%;
             height: 75vh;
             min-height: 500px;
             max-width: 100%;
-            z-index: 1; /* Ensure map stays behind sidebar */
+            z-index: 5; /* Reduced z-index to stay below app header */
         }
 
         /* Tombol Back saat room view */
-        .back-btn { position: absolute; top: 10px; left: 10px; z-index: 500; display: none; }
+        .back-btn { position: absolute; top: 10px; left: 10px; z-index: 50; display: none; }
         .back-btn button { padding: 8px 12px; border-radius: 8px; border: 0; background: #111827; color: #fff; display: inline-flex; gap: 6px; align-items: center; box-shadow: 0 6px 14px rgba(0,0,0,.25); cursor: pointer; }
         .back-btn button:hover { background: #1f2937; transform: translateY(-1px); }
         .back-btn button:active { transform: translateY(0); }
@@ -179,7 +181,7 @@
         }
 
         /* Ensure map stays behind sidebar by setting a lower z-index */
-        .maps-container, .maps-header, .maps-controls, .map-shell, #map {
+        .maps-container, .maps-header, .maps-controls, .map-shell {
             z-index: 1 !important;
         }
 
@@ -191,6 +193,17 @@
         /* Ensure map controls also stay behind sidebar */
         .leaflet-control-container {
             z-index: 1 !important;
+        }
+
+        /* Fix for initial map visibility */
+        .leaflet-container {
+            background: #ddd;
+        }
+
+        /* Ensure header stays on top of everything */
+        header.flux-header {
+            z-index: 1000 !important;
+            position: relative;
         }
     </style>
 
@@ -250,27 +263,51 @@
         const CENTER = [-6.3326, 108.4582];
 
         document.addEventListener('DOMContentLoaded', () => {
-            initMap();
-            bindControls();
-            loadData();
-            // Ensure back button is hidden on initial load
-            const backButton = document.getElementById('back-btn');
-            if (backButton) {
-                backButton.style.display = 'none';
-            }
-            // pastikan map ter-render
-            setTimeout(() => { if (map) map.invalidateSize(); }, 150);
+            // Add a small delay to ensure DOM is fully ready
+            setTimeout(() => {
+                initMap();
+                bindControls();
+                loadData();
+                // Ensure back button is hidden on initial load
+                const backButton = document.getElementById('back-btn');
+                if (backButton) {
+                    backButton.style.display = 'none';
+                }
+                // Force map to render properly
+                setTimeout(() => { if (map) map.invalidateSize(); }, 100);
+            }, 50);
         });
 
         function initMap(){
-            map = L.map('map', { zoomControl: true }).setView(CENTER, 15);
-            osmLayer = L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', { maxZoom: 19, attribution: '© OpenStreetMap' }).addTo(map);
-            satLayer = L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}', { maxZoom: 19, attribution: 'Tiles © Esri' });
+            map = L.map('map', {
+                zoomControl: true,
+                preferCanvas: false // Use SVG instead of Canvas for better compatibility
+            }).setView(CENTER, 15);
+
+            osmLayer = L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+                maxZoom: 19,
+                attribution: '© OpenStreetMap',
+                updateWhenIdle: false, // Update tiles immediately
+                updateWhenZooming: true,
+                keepBuffer: 2 // Keep more tiles in buffer
+            }).addTo(map);
+
+            satLayer = L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}', {
+                maxZoom: 19,
+                attribution: 'Tiles © Esri',
+                updateWhenIdle: false,
+                updateWhenZooming: true,
+                keepBuffer: 2
+            });
+
             map.on('click', (e) => {
                 // Don't trigger back if clicking on the back button itself
                 if (e.originalEvent.target.closest('#back-btn')) return;
                 if (inRoomView && !e.originalEvent.target.closest('.leaflet-marker-icon')) restoreBuildingView();
             });
+
+            // Force initial map size calculation
+            setTimeout(() => { if (map) map.invalidateSize(); }, 50);
         }
 
         async function loadData(){

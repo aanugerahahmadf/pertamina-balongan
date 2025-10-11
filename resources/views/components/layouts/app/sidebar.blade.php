@@ -38,6 +38,7 @@
             <flux:profile
                 :name="auth()->user()->name ?? 'Guest'"
                 :initials="auth()->user()?->initials() ?? 'GU'"
+                :src="auth()->user()->avatar ? asset('storage/' . auth()->user()->avatar) : null"
                 icon:trailing="chevrons-up-down"
                 class="border border-zinc-300 dark:border-zinc-600 rounded-lg p-2 hover:border-zinc-400 dark:hover:border-zinc-500 transition-colors duration-200"
                 data-test="sidebar-menu-button"
@@ -48,38 +49,40 @@
                     <div class="p-0 text-sm font-normal">
                         <div class="flex items-center gap-2 px-1 py-1.5 text-start text-sm">
                             <span class="relative flex h-8 w-8 shrink-0 overflow-hidden rounded-lg">
-                                <span
-                                    class="flex h-full w-full items-center justify-center rounded-lg bg-neutral-200 text-black dark:bg-neutral-700 dark:text-white"
-                                >
-                                    {{ auth()->user()?->initials() ?? 'GU' }}
+                                @if (auth()->user()->avatar)
+                                    <img src="{{ asset('storage/' . auth()->user()->avatar) }}" alt="{{ auth()->user()->name }}" class="h-full w-full object-cover">
+                                @else
+                                    <span class="flex h-full w-full items-center justify-center rounded-lg bg-neutral-200 text-black dark:bg-neutral-700 dark:text-white">
+                                        {{ auth()->user()?->initials() ?? 'GU' }}
+                                    </span>
+                                @endif
                             </span>
-                        </span>
 
-                        <div class="grid flex-1 text-start text-sm leading-tight">
-                            <span class="truncate font-semibold">{{ auth()->user()->name ?? 'Guest' }}</span>
-                            <span class="truncate text-xs">{{ auth()->user()->email ?? '' }}</span>
+                            <div class="grid flex-1 text-start text-sm leading-tight">
+                                <span class="truncate font-semibold">{{ auth()->user()->name ?? 'Guest' }}</span>
+                                <span class="truncate text-xs">{{ auth()->user()->email ?? '' }}</span>
+                            </div>
                         </div>
                     </div>
-                </div>
-            </flux:menu.radio.group>
+                </flux:menu.radio.group>
 
-            <flux:menu.separator />
+                <flux:menu.separator />
 
-            <flux:menu.radio.group>
-                <flux:menu.item :href="route('settings.profile')" wire:navigate>
-                    <x-bxs-cog class="inline-block w-5 h-5 me-2" /> {{ __('Settings') }}
-                </flux:menu.item>
-            </flux:menu.radio.group>
+                <flux:menu.radio.group>
+                    <flux:menu.item :href="route('settings.profile')" wire:navigate>
+                        <x-bxs-cog class="inline-block w-5 h-5 me-2" /> {{ __('Settings') }}
+                    </flux:menu.item>
+                </flux:menu.radio.group>
 
-            <flux:menu.separator />
+                <flux:menu.separator />
 
-            <form method="POST" action="{{ route('logout') }}" class="w-full">
-                @csrf
-                <flux:menu.item as="button" type="submit" class="w-full" data-test="logout-button">
-                    <x-bxs-log-out class="inline-block w-5 h-5 me-2" /> {{ __('Log Out') }}
-                </flux:menu.item>
-            </form>
-        </flux:menu>
-    </flux:dropdown>
-@endauth
+                <form method="POST" action="{{ route('logout') }}" class="w-full">
+                    @csrf
+                    <flux:menu.item as="button" type="submit" class="w-full" data-test="logout-button">
+                        <x-bxs-log-out class="inline-block w-5 h-5 me-2" /> {{ __('Log Out') }}
+                    </flux:menu.item>
+                </form>
+            </flux:menu>
+        </flux:dropdown>
+    @endauth
 </flux:sidebar>

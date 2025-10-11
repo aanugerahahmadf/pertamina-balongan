@@ -1,4 +1,4 @@
-<flux:header container class="border-b border-zinc-300 dark:border-zinc-600 bg-zinc-50 dark:bg-zinc-900 h-16">
+<flux:header container class="border-b border-zinc-300 dark:border-zinc-600 bg-zinc-50 dark:bg-zinc-900 h-16" style="z-index: 1000; position: relative;">
     <flux:sidebar.toggle class="lg:hidden" icon="bars-2" inset="left" />
 
     <flux:spacer />
@@ -16,6 +16,7 @@
         <flux:profile
             class="cursor-pointer border border-zinc-300 dark:border-zinc-600 rounded-full hover:border-zinc-400 dark:hover:border-zinc-500 transition-colors duration-200"
             :initials="auth()->user()->initials()"
+            :src="auth()->user()->avatar ? asset('storage/' . auth()->user()->avatar) : null"
         />
 
         <flux:menu>
@@ -23,11 +24,13 @@
                 <div class="p-0 text-sm font-normal">
                     <div class="flex items-center gap-2 px-1 py-1.5 text-start text-sm">
                         <span class="relative flex h-8 w-8 shrink-0 overflow-hidden rounded-lg">
-                            <span
-                                class="flex h-full w-full items-center justify-center rounded-lg bg-neutral-200 text-black dark:bg-neutral-700 dark:text-white"
-                            >
-                                {{ auth()->user()->initials() }}
-                            </span>
+                            @if (auth()->user()->avatar)
+                                <img src="{{ asset('storage/' . auth()->user()->avatar) }}" alt="{{ auth()->user()->name }}" class="h-full w-full object-cover">
+                            @else
+                                <span class="flex h-full w-full items-center justify-center rounded-lg bg-neutral-200 text-black dark:bg-neutral-700 dark:text-white">
+                                    {{ auth()->user()->initials() }}
+                                </span>
+                            @endif
                         </span>
 
                         <div class="grid flex-1 text-start text-sm leading-tight">
