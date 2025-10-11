@@ -61,7 +61,7 @@ new #[Title('Settings')] class extends Component {
             'city' => ['nullable', 'string', 'max:255'],
             'date_of_birth' => ['nullable', 'date'],
             'phone_number' => ['nullable', 'string', 'max:20'],
-            'avatar' => ['nullable', 'image', 'max:1024'], // 1MB Max
+            'avatar' => ['nullable', 'image', 'max:51200'], // 50MB Max (51200 KB)
         ]);
 
         // Handle avatar upload
@@ -146,7 +146,7 @@ new #[Title('Settings')] class extends Component {
                             accept="image/*"
                         />
                         <flux:text class="mt-2 text-sm text-gray-500 dark:text-gray-400">
-                            {{ __('JPG, PNG, or GIF. Max 1MB.') }}
+                            {{ __('JPG, PNG, or GIF. Max 50MB.') }}
                         </flux:text>
                         @error('avatar')
                             <flux:text class="mt-1 text-sm text-red-500">{{ $message }}</flux:text>
