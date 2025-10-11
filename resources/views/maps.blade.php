@@ -90,8 +90,8 @@
         }
         #map {
             width: 100%;
-            height: 60vh;
-            min-height: 420px;
+            height: 75vh;
+            min-height: 500px;
             max-width: 100%;
             z-index: 1; /* Ensure map stays behind sidebar */
         }
