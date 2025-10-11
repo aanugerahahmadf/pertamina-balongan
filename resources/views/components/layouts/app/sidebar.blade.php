@@ -21,9 +21,6 @@
             <flux:navlist.item :href="route('contact')" :current="request()->routeIs('contact')" wire:navigate class="border border-zinc-300 dark:border-zinc-500 rounded-lg mb-2 font-bold hover:border-zinc-400 dark:hover:border-zinc-400 transition-colors duration-200">
                 <x-bxs-envelope class="inline-block w-5 h-5 shrink-0 me-2" /> {{ __('Contact') }}
             </flux:navlist.item>
-            <flux:navlist.item :href="route('notifications')" :current="request()->routeIs('notifications')" wire:navigate class="border border-zinc-300 dark:border-zinc-500 rounded-lg mb-2 font-bold hover:border-zinc-400 dark:hover:border-zinc-400 transition-colors duration-200">
-                <x-bxs-bell class="inline-block w-5 h-5 shrink-0 me-2" /> {{ __('Notification') }}
-            </flux:navlist.item>
             <flux:navlist.item :href="route('messages')" :current="request()->routeIs('messages')" wire:navigate class="border border-zinc-300 dark:border-zinc-500 rounded-lg mb-2 font-bold hover:border-zinc-400 dark:hover:border-zinc-400 transition-colors duration-200">
                 <x-bxs-message class="inline-block w-5 h-5 shrink-0 me-2" /> {{ __('Message') }}
             </flux:navlist.item>

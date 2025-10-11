@@ -36,6 +36,7 @@ Route::prefix('health')->group(function () {
 // Notification API routes
 Route::prefix('notifications')->middleware(['auth'])->group(function () {
     Route::get('/', [NotificationApiController::class, 'index'])->name('api.notifications.index');
+    Route::post('/{id}/read', [NotificationApiController::class, 'markAsRead'])->name('api.notifications.mark-as-read');
 });
 
 // CCTV API routes

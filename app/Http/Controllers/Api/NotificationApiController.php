@@ -88,4 +88,50 @@ class NotificationApiController extends Controller
             ], 500);
         }
     }
+
+    /**
+     * Mark a notification as read
+     */
+    public function markAsRead(Request $request, string $id): JsonResponse
+    {
+        try {
+            $user = $request->user();
+
+            if (! $user) {
+                return response()->json([
+                    'success' => false,
+                    'message' => 'Unauthenticated',
+                ], 401);
+            }
+
+            $notification = Notification::where('id', $id)
+                ->where('user_id', $user->id)
+                ->first();
+
+            if (! $notification) {
+                return response()->json([
+                    'success' => false,
+                    'message' => 'Notification not found',
+                ], 404);
+            }
+
+            $notification->markAsRead();
+
+            return response()->json([
+                'success' => true,
+                'message' => 'Notification marked as read',
+            ]);
+        } catch (\Exception $e) {
+            Log::error('Error marking notification as read: '.$e->getMessage(), [
+                'exception' => $e,
+                'user_id' => $request->user()?->id,
+                'notification_id' => $id,
+            ]);
+
+            return response()->json([
+                'success' => false,
+                'message' => 'Error marking notification as read',
+            ], 500);
+        }
+    }
 }

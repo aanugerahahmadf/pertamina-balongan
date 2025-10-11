@@ -9,6 +9,12 @@
                 <x-vaadin-search class="inline-block w-5 h-5" />
             </flux:navbar.item>
         </flux:tooltip>
+
+        <flux:tooltip :content="__('Notifications')" position="bottom">
+            <flux:navbar.item class="!h-10 [&>div>svg]:size-5 bg-white dark:bg-zinc-800 border border-zinc-300 dark:border-zinc-600 rounded-md px-2 py-1 hover:bg-zinc-50 dark:hover:bg-zinc-700 transition-colors duration-200" :href="route('notifications')" :label="__('Notifications')">
+                <x-bxs-bell class="inline-block w-5 h-5" />
+            </flux:navbar.item>
+        </flux:tooltip>
     </flux:navbar>
 
     <!-- Desktop User Menu -->

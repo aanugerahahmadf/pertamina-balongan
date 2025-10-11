@@ -138,10 +138,10 @@
 
         async function load(){
             try {
-                console.log('Fetching notifications from /api/notifications');
+                console.log('Fetching notifications from /api/notifications/');
 
                 // Fix the API endpoint to match the defined route
-                const res = await fetch('/api/notifications', {
+                const res = await fetch('/api/notifications/', {
                     headers: {
                         'X-CSRF-TOKEN': document.querySelector('meta[name="csrf-token"]')?.getAttribute('content') || '',
                         'Accept': 'application/json',
@@ -264,10 +264,27 @@
         }
 
         async function markAsRead(id) {
-            // Implement mark as read functionality
             try {
                 console.log('Marking notification as read:', id);
-                // Add actual implementation here if needed
+
+                const res = await fetch(`/api/notifications/${id}/read`, {
+                    method: 'POST',
+                    headers: {
+                        'X-CSRF-TOKEN': document.querySelector('meta[name="csrf-token"]')?.getAttribute('content') || '',
+                        'Accept': 'application/json',
+                        'Content-Type': 'application/json'
+                    }
+                });
+
+                if (!res.ok) {
+                    throw new Error(`HTTP error! status: ${res.status}`);
+                }
+
+                const data = await res.json();
+                console.log('Mark as read response:', data);
+
+                // Reload notifications to reflect the change
+                load();
             } catch (error) {
                 console.error('Error marking notification as read:', error);
             }

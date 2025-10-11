@@ -16,7 +16,7 @@ class AuditService
 
     protected bool $storeInFile = true;
 
-    public function log(string $action, string $model, int $modelId, array $changes = [], ?string $description = null): void
+    public function log(string $action, string $model, $modelId, array $changes = [], ?string $description = null): void
     {
         $user = Auth::user();
 
@@ -46,12 +46,12 @@ class AuditService
         }
     }
 
-    public function logCreate(string $model, int $modelId, array $data, ?string $description = null): void
+    public function logCreate(string $model, $modelId, array $data, ?string $description = null): void
     {
         $this->log('create', $model, $modelId, ['created' => $data], $description);
     }
 
-    public function logUpdate(string $model, int $modelId, array $oldData, array $newData, ?string $description = null): void
+    public function logUpdate(string $model, $modelId, array $oldData, array $newData, ?string $description = null): void
     {
         $changes = [];
         foreach ($newData as $key => $value) {
@@ -66,12 +66,12 @@ class AuditService
         $this->log('update', $model, $modelId, $changes, $description);
     }
 
-    public function logDelete(string $model, int $modelId, array $data, ?string $description = null): void
+    public function logDelete(string $model, $modelId, array $data, ?string $description = null): void
     {
         $this->log('delete', $model, $modelId, ['deleted' => $data], $description);
     }
 
-    public function logView(string $model, int $modelId, ?string $description = null): void
+    public function logView(string $model, $modelId, ?string $description = null): void
     {
         $this->log('view', $model, $modelId, [], $description);
     }
