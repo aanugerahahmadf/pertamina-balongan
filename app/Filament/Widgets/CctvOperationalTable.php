@@ -6,6 +6,7 @@ use App\Filament\Resources\Cctvs\CctvResource;
 use App\Models\Cctv;
 use App\Services\FfmpegStreamService;
 use Filament\Actions\Action;
+use Filament\Notifications\Notification;
 use Filament\Tables;
 use Filament\Tables\Columns\TextColumn;
 use Filament\Widgets\TableWidget as BaseWidget;
@@ -48,7 +49,28 @@ class CctvOperationalTable extends BaseWidget
                     ->color('success')
                     ->visible(fn (Cctv $record) => $record->status !== Cctv::STATUS_ONLINE)
                     ->action(function (Cctv $record, FfmpegStreamService $service) {
-                        $service->startStream($record);
+                        try {
+                            $result = $service->startStream($record);
+                            if (str_contains($result, 'Failed to connect')) {
+                                Notification::make()
+                                    ->title('Stream Failed')
+                                    ->body('Failed to connect to CCTV stream. Please check the IP address and network connection.')
+                                    ->danger()
+                                    ->send();
+                            } else {
+                                Notification::make()
+                                    ->title('Stream Started')
+                                    ->body('CCTV stream started successfully.')
+                                    ->success()
+                                    ->send();
+                            }
+                        } catch (\Exception $e) {
+                            Notification::make()
+                                ->title('Stream Error')
+                                ->body('Error starting stream: '.$e->getMessage())
+                                ->danger()
+                                ->send();
+                        }
                     })
                     ->icon('heroicon-o-play')
                     ->size('sm'),

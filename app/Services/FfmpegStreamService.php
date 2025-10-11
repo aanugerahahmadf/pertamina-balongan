@@ -11,7 +11,7 @@ class FfmpegStreamService
 {
     public function startStream(Cctv $cctv): string
     {
-        Log::channel('daily')->info('Starting stream for CCTV ' . $cctv->id, [
+        Log::channel('daily')->info('Starting stream for CCTV '.$cctv->id, [
             'ip_rtsp' => $cctv->ip_rtsp,
             'status' => $cctv->status,
             'last_seen_at' => $cctv->last_seen_at,
@@ -32,6 +32,7 @@ class FfmpegStreamService
         $args = [
             $ffmpeg,
             '-rtsp_transport', 'tcp',
+            '-stimeout', '5000000', // 5 seconds timeout
             '-i', $cctv->ip_rtsp,
             '-c:v', 'copy',
             '-c:a', 'aac',
@@ -43,7 +44,7 @@ class FfmpegStreamService
             $playlistPath,
         ];
 
-        Log::channel('daily')->info('FFmpeg command for CCTV ' . $cctv->id, [
+        Log::channel('daily')->info('FFmpeg command for CCTV '.$cctv->id, [
             'command' => implode(' ', $args),
         ]);
 
@@ -61,14 +62,28 @@ class FfmpegStreamService
         });
 
         // Wait a bit to see if the process starts successfully
-        sleep(1);
+        sleep(2);
 
-        if (!$process->isRunning()) {
+        if (! $process->isRunning()) {
+            $errorOutput = $process->getErrorOutput();
+            $exitCode = $process->getExitCode();
+
             Log::channel('daily')->error('FFmpeg process failed to start for CCTV '.$cctv->id, [
-                'exit_code' => $process->getExitCode(),
-                'error_output' => $process->getErrorOutput(),
+                'exit_code' => $exitCode,
+                'error_output' => $errorOutput,
+                'ip_rtsp' => $cctv->ip_rtsp,
             ]);
-            throw new \RuntimeException('Failed to start FFmpeg process for CCTV streaming');
+
+            // Update CCTV status to offline if connection fails
+            $cctv->update([
+                'status' => Cctv::STATUS_OFFLINE,
+                'last_seen_at' => now(),
+            ]);
+
+            CctvStatusUpdated::dispatch($cctv->fresh());
+
+            // Don't throw exception, just return error message
+            return 'Failed to connect to CCTV stream: '.$errorOutput;
         }
 
         $cctv->update([
@@ -80,7 +95,7 @@ class FfmpegStreamService
         CctvStatusUpdated::dispatch($cctv->fresh());
 
         $hlsUrl = '/live/'.$safeSlug.'.m3u8';
-        Log::channel('daily')->info('Stream started successfully for CCTV ' . $cctv->id, [
+        Log::channel('daily')->info('Stream started successfully for CCTV '.$cctv->id, [
             'hls_url' => $hlsUrl,
         ]);
 
