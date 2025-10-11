@@ -6,8 +6,11 @@ use Illuminate\Support\Facades\Session;
 use Illuminate\Validation\Rule;
 use Livewire\Attributes\Title;
 use Livewire\Volt\Component;
+use Livewire\WithFileUploads;
 
 new #[Title('Settings')] class extends Component {
+    use WithFileUploads;
+
     public string $name = '';
     public string $username = '';
     public string $email = '';
@@ -15,6 +18,7 @@ new #[Title('Settings')] class extends Component {
     public string $city = '';
     public string $date_of_birth = '';
     public string $phone_number = '';
+    public $avatar;
 
     /**
      * Mount the component.
@@ -57,7 +61,33 @@ new #[Title('Settings')] class extends Component {
             'city' => ['nullable', 'string', 'max:255'],
             'date_of_birth' => ['nullable', 'date'],
             'phone_number' => ['nullable', 'string', 'max:20'],
+            'avatar' => ['nullable', 'image', 'max:1024'], // 1MB Max
         ]);
+
+        // Handle avatar upload
+        if ($this->avatar) {
+            $validated['avatar'] = $this->avatar->store('avatars', 'public');
+        }
+
+        // Handle empty date of birth
+        if (empty($validated['date_of_birth'])) {
+            $validated['date_of_birth'] = null;
+        }
+
+        // Handle empty place of birth
+        if (empty($validated['place_of_birth'])) {
+            $validated['place_of_birth'] = null;
+        }
+
+        // Handle empty city
+        if (empty($validated['city'])) {
+            $validated['city'] = null;
+        }
+
+        // Handle empty phone number
+        if (empty($validated['phone_number'])) {
+            $validated['phone_number'] = null;
+        }
 
         $user->fill($validated);
 
@@ -94,6 +124,37 @@ new #[Title('Settings')] class extends Component {
 
     <x-settings.layout :heading="__('Profile')" :subheading="__('Update your name and email address')">
         <form wire:submit="updateProfileInformation" class="my-6 w-full space-y-6">
+            <!-- Avatar -->
+            <div>
+                <flux:label>{{ __('Profile Photo') }}</flux:label>
+                <div class="flex items-center gap-6 mt-2">
+                    <!-- Current avatar preview -->
+                    <div class="relative">
+                        @if (Auth::user()->avatar)
+                            <img src="{{ asset('storage/' . Auth::user()->avatar) }}" alt="{{ Auth::user()->name }}" class="w-16 h-16 rounded-full object-cover">
+                        @else
+                            <div class="w-16 h-16 rounded-full bg-gray-200 dark:bg-gray-700 flex items-center justify-center text-white font-bold">
+                                {{ Auth::user()->initials() }}
+                            </div>
+                        @endif
+                    </div>
+
+                    <!-- File upload -->
+                    <div class="flex-1">
+                        <flux:input.file
+                            wire:model="avatar"
+                            accept="image/*"
+                        />
+                        <flux:text class="mt-2 text-sm text-gray-500 dark:text-gray-400">
+                            {{ __('JPG, PNG, or GIF. Max 1MB.') }}
+                        </flux:text>
+                        @error('avatar')
+                            <flux:text class="mt-1 text-sm text-red-500">{{ $message }}</flux:text>
+                        @enderror
+                    </div>
+                </div>
+            </div>
+
             <!-- Name -->
             <flux:input wire:model="name" :label="__('Name')" type="text" required autofocus autocomplete="name" />
 

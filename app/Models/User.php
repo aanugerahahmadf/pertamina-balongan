@@ -36,6 +36,7 @@ class User extends Authenticatable
         'city',
         'date_of_birth',
         'phone_number',
+        'avatar',
     ];
 
     /**
@@ -76,6 +77,19 @@ class User extends Authenticatable
             ->take(2)
             ->map(fn ($word) => Str::substr($word, 0, 1))
             ->implode('');
+    }
+
+    /**
+     * Get the user's avatar URL
+     */
+    public function getAvatarUrlAttribute(): string
+    {
+        if ($this->avatar) {
+            return asset('storage/' . $this->avatar);
+        }
+
+        // Return a default avatar or use initials as fallback
+        return 'https://ui-avatars.com/api/?name=' . urlencode($this->name) . '&background=0D8ABC&color=fff';
     }
 
     /**
