@@ -20,11 +20,17 @@ class MessageResource extends Resource
 {
     protected static ?string $model = Message::class;
 
+    protected static ?string $recordTitleAttribute = 'subject';
+
     protected static string|BackedEnum|null $navigationIcon = 'bxs-message-detail';
 
     protected static string|UnitEnum|null $navigationGroup = 'Communication';
 
-    protected static ?string $navigationLabel = 'Messages';
+    protected static ?string $navigationLabel = 'Message';
+
+    protected static ?string $modelLabel = 'Message';
+
+    protected static ?string $pluralModelLabel = 'Message';
 
     public static function form(Schema $schema): Schema
     {

@@ -88,6 +88,35 @@ new #[Layout('components.layouts.auth')] class extends Component {
             autocomplete="username"
         />
 
+        <!-- Email Address -->
+        <flux:input
+            wire:model="email"
+            :label="__('Email address')"
+            type="email"
+            required
+            autocomplete="email"
+        />
+
+        <!-- Password -->
+        <flux:input
+            wire:model="password"
+            :label="__('Password')"
+            type="password"
+            required
+            autocomplete="new-password"
+            viewable
+        />
+
+        <!-- Confirm Password -->
+        <flux:input
+            wire:model="password_confirmation"
+            :label="__('Confirm password')"
+            type="password"
+            required
+            autocomplete="new-password"
+            viewable
+        />
+
         <!-- Place of Birth -->
         <flux:input
             wire:model="place_of_birth"
@@ -121,35 +150,6 @@ new #[Layout('components.layouts.auth')] class extends Component {
             :label="__('No. Handphone / WhatsApp')"
             type="text"
             autocomplete="phone_number"
-        />
-
-        <!-- Email Address -->
-        <flux:input
-            wire:model="email"
-            :label="__('Email address')"
-            type="email"
-            required
-            autocomplete="email"
-        />
-
-        <!-- Password -->
-        <flux:input
-            wire:model="password"
-            :label="__('Password')"
-            type="password"
-            required
-            autocomplete="new-password"
-            viewable
-        />
-
-        <!-- Confirm Password -->
-        <flux:input
-            wire:model="password_confirmation"
-            :label="__('Confirm password')"
-            type="password"
-            required
-            autocomplete="new-password"
-            viewable
         />
 
         <div class="flex items-center justify-end">

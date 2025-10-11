@@ -17,6 +17,8 @@ class CctvOperationalTable extends BaseWidget
 
     protected ?string $pollingInterval = '5s';
 
+    protected int | string | array $columnSpan = 'full';
+
     public function table(Tables\Table $table): Tables\Table
     {
         return $table
@@ -94,6 +96,6 @@ class CctvOperationalTable extends BaseWidget
                     ->size('sm'),
             ])
             ->defaultSort('updated_at', 'desc')
-            ->paginated([10, 25, 50]);
+            ->paginated([10, 25, 50, 100]);
     }
 }

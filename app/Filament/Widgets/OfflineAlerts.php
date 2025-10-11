@@ -13,6 +13,10 @@ class OfflineAlerts extends BaseWidget
 
     protected ?string $pollingInterval = '5s';
 
+    protected static ?int $sort = 4;
+
+    protected int | string | array $columnSpan = 'full';
+
     public function table(Tables\Table $table): Tables\Table
     {
         return $table
@@ -27,6 +31,6 @@ class OfflineAlerts extends BaseWidget
                 TextColumn::make('name')->label('CCTV'),
                 TextColumn::make('last_seen_at')->dateTime()->label('Last Seen'),
             ])
-            ->paginated([5, 10]);
+            ->paginated([5, 10, 25, 50]);
     }
 }

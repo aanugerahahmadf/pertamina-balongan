@@ -21,11 +21,17 @@ class CctvResource extends Resource
 {
     protected static ?string $model = Cctv::class;
 
-    protected static string|BackedEnum|null $navigationIcon = 'bxs-camera-movie';
+    protected static ?string $recordTitleAttribute = 'name';
+
+    protected static string|BackedEnum|null $navigationIcon = 'tabler-device-cctv-filled';
 
     protected static string|UnitEnum|null $navigationGroup = 'Infrastructure';
 
     protected static ?string $navigationLabel = 'CCTV';
+
+    protected static ?string $modelLabel = 'CCTV';
+
+    protected static ?string $pluralModelLabel = 'CCTV';
 
     public static function form(Schema $schema): Schema
     {

@@ -20,11 +20,17 @@ class ContactResource extends Resource
 {
     protected static ?string $model = Contact::class;
 
+    protected static ?string $recordTitleAttribute = 'name';
+
     protected static string|BackedEnum|null $navigationIcon = 'bxs-contact';
 
     protected static string|UnitEnum|null $navigationGroup = 'Communication';
 
     protected static ?string $navigationLabel = 'Contact';
+
+    protected static ?string $modelLabel = 'Contact';
+
+    protected static ?string $pluralModelLabel = 'Contact';
 
     public static function form(Schema $schema): Schema
     {

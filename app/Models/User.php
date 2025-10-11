@@ -38,6 +38,10 @@ class User extends Authenticatable
         'date_of_birth',
         'phone_number',
         'avatar',
+        'locale',
+        'theme_color',
+        'avatar_url',
+        'custom_fields',
     ];
 
     /**
@@ -65,6 +69,7 @@ class User extends Authenticatable
             'google2fa_enabled' => 'boolean',
             'otp_expires_at' => 'datetime',
             'date_of_birth' => 'date',
+            'custom_fields' => 'array',
         ];
     }
 
@@ -85,12 +90,40 @@ class User extends Authenticatable
      */
     public function getAvatarUrlAttribute(): string
     {
-        if ($this->avatar) {
-            return asset('storage/' . $this->avatar);
+        // First check if there's an external avatar URL
+        if (!empty($this->attributes['avatar_url'])) {
+            return $this->attributes['avatar_url'];
+        }
+
+        // Then check for local avatar
+        if (!empty($this->attributes['avatar'])) {
+            return asset('storage/' . $this->attributes['avatar']);
         }
 
         // Return a default avatar or use initials as fallback
         return 'https://ui-avatars.com/api/?name=' . urlencode($this->name) . '&background=0D8ABC&color=fff';
+    }
+
+    /**
+     * Set the user's avatar URL
+     */
+    public function setAvatarUrlAttribute(?string $value): void
+    {
+        $this->attributes['avatar_url'] = $value;
+    }
+
+    // Add accessor methods for custom fields (for non-registration fields)
+    public function getAddressAttribute(): ?string
+    {
+        return $this->custom_fields['address'] ?? null;
+    }
+
+    // Add mutator methods for custom fields (for non-registration fields)
+    public function setAddressAttribute(?string $value): void
+    {
+        $customFields = $this->custom_fields ?? [];
+        $customFields['address'] = $value;
+        $this->attributes['custom_fields'] = json_encode($customFields);
     }
 
     /**

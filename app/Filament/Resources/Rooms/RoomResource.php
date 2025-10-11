@@ -20,11 +20,17 @@ class RoomResource extends Resource
 {
     protected static ?string $model = Room::class;
 
+    protected static ?string $recordTitleAttribute = 'name';
+
     protected static string|BackedEnum|null $navigationIcon = 'bxs-door-open';
 
     protected static string|UnitEnum|null $navigationGroup = 'Infrastructure';
 
     protected static ?string $navigationLabel = 'Room';
+
+    protected static ?string $modelLabel = 'Room';
+
+    protected static ?string $pluralModelLabel = 'Room';
 
     public static function form(Schema $schema): Schema
     {

@@ -18,6 +18,9 @@ class Dashboard extends Page
         return [
             \App\Filament\Widgets\DashboardStats::class,
             \App\Filament\Widgets\CctvStatusChart::class,
+            \App\Filament\Widgets\CctvStatusTrendChart::class,
+            \App\Filament\Widgets\UserActivityChart::class,
+            \App\Filament\Widgets\StreamingPerformanceChart::class,
             \App\Filament\Widgets\CctvOperationalTable::class,
             \App\Filament\Widgets\OfflineAlerts::class,
         ];

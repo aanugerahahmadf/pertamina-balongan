@@ -4,13 +4,17 @@ namespace App\Providers\Filament;
 
 use App\Filament\Widgets\CctvOperationalTable;
 use App\Filament\Widgets\CctvStatusChart;
+use App\Filament\Widgets\CctvStatusTrendChart;
 use App\Filament\Widgets\DashboardStats;
 use App\Filament\Widgets\OfflineAlerts;
+use App\Filament\Widgets\StreamingPerformanceChart;
+use App\Filament\Widgets\UserActivityChart;
 use App\Http\Middleware\EnsureSuperAdmin;
 use Filament\Http\Middleware\Authenticate;
 use Filament\Http\Middleware\AuthenticateSession;
 use Filament\Http\Middleware\DisableBladeIconComponents;
 use Filament\Http\Middleware\DispatchServingFilamentEvent;
+use Filament\Navigation\MenuItem;
 use Filament\Pages\Dashboard;
 use Filament\Panel;
 use Filament\PanelProvider;
@@ -20,7 +24,10 @@ use Illuminate\Cookie\Middleware\EncryptCookies;
 use Illuminate\Foundation\Http\Middleware\VerifyCsrfToken;
 use Illuminate\Routing\Middleware\SubstituteBindings;
 use Illuminate\Session\Middleware\StartSession;
+use Illuminate\Support\Facades\Auth;
 use Illuminate\View\Middleware\ShareErrorsFromSession;
+use Joaopaulolndev\FilamentEditProfile\FilamentEditProfilePlugin;
+use Joaopaulolndev\FilamentEditProfile\Pages\EditProfilePage;
 
 class AdminPanelProvider extends PanelProvider
 {
@@ -30,8 +37,8 @@ class AdminPanelProvider extends PanelProvider
             ->default()
             ->id('admin')
             ->path('admin')
-            ->login()
-            ->registration()
+            ->login('App\\Filament\\Pages\\Auth\\Login')
+            ->registration('App\\Filament\\Pages\\Auth\\Register')
             ->passwordReset()
             ->emailVerification()
             ->emailChangeVerification()
@@ -56,6 +63,9 @@ class AdminPanelProvider extends PanelProvider
                 CctvStatusChart::class,
                 CctvOperationalTable::class,
                 OfflineAlerts::class,
+                CctvStatusTrendChart::class,
+                UserActivityChart::class,
+                StreamingPerformanceChart::class,
             ])
             ->navigationGroups([
                 'Infrastructure',
@@ -78,6 +88,28 @@ class AdminPanelProvider extends PanelProvider
             ->authMiddleware([
                 Authenticate::class,
                 EnsureSuperAdmin::class,
+            ])
+            ->plugin(
+                FilamentEditProfilePlugin::make()
+                    ->setTitle('Profile')
+                    ->setNavigationLabel('Profile')
+                    ->setNavigationGroup('Account')
+                    ->setIcon('heroicon-s-user')
+                    ->setSort(10)
+                    ->shouldShowAvatarForm(
+                        value: true,
+                        directory: 'avatars', // image will be stored in 'storage/app/public/avatars
+                        rules: 'mimes:jpeg,png|max:51200' //only accept jpeg and png files with a maximum size of 50MB (51200 KB)
+                    )
+            )
+            ->userMenuItems([
+                'profile' => MenuItem::make()
+                    ->label(fn(): string => Auth::user()?->name ?? 'Profile')
+                    ->url(fn(): string => EditProfilePage::getUrl())
+                    ->icon('heroicon-s-user')
+                    ->visible(function (): bool {
+                        return Auth::check();
+                    }),
             ]);
     }
 }

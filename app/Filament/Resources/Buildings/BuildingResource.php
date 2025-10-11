@@ -20,11 +20,17 @@ class BuildingResource extends Resource
 {
     protected static ?string $model = Building::class;
 
+    protected static ?string $recordTitleAttribute = 'name';
+
     protected static string|BackedEnum|null $navigationIcon = 'bxs-buildings';
 
     protected static string|UnitEnum|null $navigationGroup = 'Infrastructure';
 
     protected static ?string $navigationLabel = 'Building';
+
+    protected static ?string $modelLabel = 'Building';
+
+    protected static ?string $pluralModelLabel = 'Building';
 
     public static function form(Schema $schema): Schema
     {

@@ -11,6 +11,8 @@ class CctvStatusChart extends ChartWidget
 
     protected ?string $pollingInterval = '5s';
 
+    protected int|string|array $columnSpan = 'full';
+
     protected function getData(): array
     {
         $online = Cctv::where('status', 'online')->count();
