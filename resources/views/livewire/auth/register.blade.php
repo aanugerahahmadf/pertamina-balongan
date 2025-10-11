@@ -18,6 +18,7 @@ new #[Layout('components.layouts.auth')] class extends Component {
     public string $place_of_birth = '';
     public string $city = '';
     public string $date_of_birth = '';
+    public string $phone_number = '';
 
     /**
      * Handle an incoming registration request.
@@ -32,6 +33,7 @@ new #[Layout('components.layouts.auth')] class extends Component {
             'place_of_birth' => ['nullable', 'string', 'max:255'],
             'city' => ['nullable', 'string', 'max:255'],
             'date_of_birth' => ['nullable', 'date'],
+            'phone_number' => ['nullable', 'string', 'max:20'],
         ]);
 
         $validated['password'] = Hash::make($validated['password']);
@@ -112,6 +114,14 @@ new #[Layout('components.layouts.auth')] class extends Component {
                 class="w-full rounded-lg border border-gray-300 dark:border-gray-600 bg-zinc-100 dark:bg-zinc-800 focus:ring-2 focus:ring-blue-500 focus:ring-offset-0 focus:ring-offset-white dark:focus:ring-offset-zinc-900 focus:outline-none py-3 px-4 text-zinc-900 dark:text-white placeholder-zinc-500 dark:placeholder-zinc-400 transition duration-200"
             />
         </div>
+
+        <!-- Phone Number -->
+        <flux:input
+            wire:model="phone_number"
+            :label="__('No. Handphone / WhatsApp')"
+            type="text"
+            autocomplete="phone_number"
+        />
 
         <!-- Email Address -->
         <flux:input

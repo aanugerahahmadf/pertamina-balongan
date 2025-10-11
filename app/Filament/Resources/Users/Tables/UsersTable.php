@@ -40,9 +40,10 @@ class UsersTable
                     ->label('Tanggal Lahir')
                     ->date()
                     ->sortable(),
-                TextColumn::make('status')
+                TextColumn::make('phone_number')
+                    ->label('No. Handphone / WhatsApp')
                     ->searchable(),
-                TextColumn::make('phone')
+                TextColumn::make('status')
                     ->searchable(),
                 TextColumn::make('department')
                     ->searchable(),

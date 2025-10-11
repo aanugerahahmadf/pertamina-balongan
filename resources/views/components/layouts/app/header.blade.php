@@ -1,4 +1,4 @@
-<flux:header container class="border-b border-zinc-200 bg-zinc-50 dark:border-zinc-700 dark:bg-zinc-900 h-16">
+<flux:header container class="border-b border-zinc-300 dark:border-zinc-600 bg-zinc-50 dark:bg-zinc-900 h-16">
     <flux:sidebar.toggle class="lg:hidden" icon="bars-2" inset="left" />
 
     <flux:spacer />
@@ -14,7 +14,7 @@
     <!-- Desktop User Menu -->
     <flux:dropdown position="top" align="end">
         <flux:profile
-            class="cursor-pointer"
+            class="cursor-pointer border border-zinc-300 dark:border-zinc-600 rounded-full hover:border-zinc-400 dark:hover:border-zinc-500 transition-colors duration-200"
             :initials="auth()->user()->initials()"
         />
 
@@ -59,27 +59,27 @@
 </flux:header>
 
 <!-- Mobile Menu -->
-<flux:sidebar stashable sticky class="lg:hidden border-e border-zinc-200 bg-zinc-50 dark:border-zinc-700 dark:bg-zinc-900">
+<flux:sidebar stashable sticky class="lg:hidden border-e border-zinc-300 dark:border-zinc-600 bg-zinc-50 dark:bg-zinc-900">
     <flux:sidebar.toggle class="lg:hidden" icon="x-mark" />
 
     <flux:navlist variant="outline">
         <flux:navlist.group :heading="__('Platform')">
-            <flux:navlist.item :href="route('dashboard')" :current="request()->routeIs('dashboard')" wire:navigate>
+            <flux:navlist.item :href="route('dashboard')" :current="request()->routeIs('dashboard')" wire:navigate class="border-b border-zinc-300 dark:border-zinc-600 py-3 hover:bg-zinc-100 dark:hover:bg-zinc-800 transition-colors duration-200">
                 <x-bxs-dashboard class="inline-block w-5 h-5 me-2" /> {{ __('Dashboard') }}
             </flux:navlist.item>
-            <flux:navlist.item :href="route('maps')" :current="request()->routeIs('maps')" wire:navigate>
+            <flux:navlist.item :href="route('maps')" :current="request()->routeIs('maps')" wire:navigate class="border-b border-zinc-300 dark:border-zinc-600 py-3 hover:bg-zinc-100 dark:hover:bg-zinc-800 transition-colors duration-200">
                 <x-bxs-map class="inline-block w-5 h-5 me-2" /> {{ __('Maps') }}
             </flux:navlist.item>
-            <flux:navlist.item :href="route('locations')" :current="request()->routeIs('locations')" wire:navigate>
+            <flux:navlist.item :href="route('locations')" :current="request()->routeIs('locations')" wire:navigate class="border-b border-zinc-300 dark:border-zinc-600 py-3 hover:bg-zinc-100 dark:hover:bg-zinc-800 transition-colors duration-200">
                 <x-bxs-map class="inline-block w-5 h-5 me-2" /> {{ __('Location') }}
             </flux:navlist.item>
-            <flux:navlist.item :href="route('contact')" :current="request()->routeIs('contact')" wire:navigate>
+            <flux:navlist.item :href="route('contact')" :current="request()->routeIs('contact')" wire:navigate class="border-b border-zinc-300 dark:border-zinc-600 py-3 hover:bg-zinc-100 dark:hover:bg-zinc-800 transition-colors duration-200">
                 <x-bxs-envelope class="inline-block w-5 h-5 me-2" /> {{ __('Contact') }}
             </flux:navlist.item>
-            <flux:navlist.item :href="route('notifications')" :current="request()->routeIs('notifications')" wire:navigate>
+            <flux:navlist.item :href="route('notifications')" :current="request()->routeIs('notifications')" wire:navigate class="border-b border-zinc-300 dark:border-zinc-600 py-3 hover:bg-zinc-100 dark:hover:bg-zinc-800 transition-colors duration-200">
                 <x-bxs-bell class="inline-block w-5 h-5 me-2" /> {{ __('Notification') }}
             </flux:navlist.item>
-            <flux:navlist.item :href="route('messages')" :current="request()->routeIs('messages')" wire:navigate>
+            <flux:navlist.item :href="route('messages')" :current="request()->routeIs('messages')" wire:navigate class="border-b border-zinc-300 dark:border-zinc-600 py-3 hover:bg-zinc-100 dark:hover:bg-zinc-800 transition-colors duration-200">
                 <x-bxs-message class="inline-block w-5 h-5 me-2" /> {{ __('Message') }}
             </flux:navlist.item>
         </flux:navlist.group>
@@ -88,7 +88,7 @@
     <flux:spacer />
 
     <flux:navlist variant="outline">
-        <flux:navlist.item :href="route('settings.profile')" wire:navigate>
+        <flux:navlist.item :href="route('settings.profile')" wire:navigate class="border-b border-zinc-300 dark:border-zinc-600 py-3 hover:bg-zinc-100 dark:hover:bg-zinc-800 transition-colors duration-200">
             <x-bxs-cog class="inline-block w-5 h-5 me-2" /> {{ __('Settings') }}
         </flux:navlist.item>
     </flux:navlist>

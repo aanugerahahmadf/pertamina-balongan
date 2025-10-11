@@ -26,9 +26,10 @@ class UserInfolist
                     ->label('Tanggal Lahir')
                     ->date()
                     ->placeholder('-'),
-                TextEntry::make('status'),
-                TextEntry::make('phone')
+                TextEntry::make('phone_number')
+                    ->label('No. Handphone / WhatsApp')
                     ->placeholder('-'),
+                TextEntry::make('status'),
                 TextEntry::make('department')
                     ->placeholder('-'),
                 TextEntry::make('position')

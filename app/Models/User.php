@@ -35,6 +35,7 @@ class User extends Authenticatable
         'place_of_birth',
         'city',
         'date_of_birth',
+        'phone_number',
     ];
 
     /**

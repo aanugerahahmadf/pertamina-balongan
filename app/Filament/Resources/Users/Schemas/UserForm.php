@@ -37,11 +37,13 @@ class UserForm
                     ->native(false)
                     ->displayFormat('d/m/Y')
                     ->closeOnDateSelection(),
+                TextInput::make('phone_number')
+                    ->label('No. Handphone / WhatsApp')
+                    ->tel()
+                    ->maxLength(20),
                 TextInput::make('status')
                     ->required()
                     ->default('offline'),
-                TextInput::make('phone')
-                    ->tel(),
                 TextInput::make('department'),
                 TextInput::make('position'),
                 TextInput::make('avatar'),

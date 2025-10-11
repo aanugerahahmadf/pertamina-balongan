@@ -293,7 +293,7 @@
 
             /* Footer */
             body { padding-bottom: 56px; }
-            .site-footer { position: fixed; left: 0; right: 0; bottom: 0; z-index: 40; background: var(--card); color: var(--muted); text-align: center; padding: 12px 0; box-shadow: 0 -1px 0 var(--ring); font-weight: bold; }
+            .site-footer { position: fixed; left: 0; right: 0; bottom: 0; z-index: 40; background: var(--card); color: var(--muted); text-align: center; padding: 8px 0; box-shadow: 0 -1px 0 var(--ring); font-weight: normal; font-size: 0.75rem; }
 
             .overlay-3d { position: fixed; inset: 0; display: none; align-items: center; justify-content: center; z-index: 100; }
             .overlay-3d.active { display: flex; }
@@ -588,7 +588,7 @@
         </section>
 
         <footer class="site-footer">
-            &copy; 2025 Kilang Pertamina Internasional Refinery Unit VI Balongan
+            &copy; {{ date('Y') }} PT. Kilang Pertamina Internasional - Refinery Unit VI Balongan
         </footer>
 
             <!-- Real-time Status Indicator -->
