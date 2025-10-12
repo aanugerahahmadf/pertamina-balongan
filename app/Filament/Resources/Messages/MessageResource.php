@@ -2,6 +2,7 @@
 
 namespace App\Filament\Resources\Messages;
 
+
 use App\Filament\Resources\Messages\Pages\ChatInterface;
 use App\Filament\Resources\Messages\Pages\CreateMessage;
 use App\Filament\Resources\Messages\Pages\EditMessage;
@@ -70,5 +71,15 @@ class MessageResource extends Resource
     public static function getNavigationBadge(): ?string
     {
         return static::$model::count();
+    }
+
+    public static function getNavigationBadgeColor(): ?string
+    {
+        return static::getModel()::count() > 10 ? 'warning' : 'primary';
+    }
+
+    public static function getNavigationBadgeTooltip(): ?string
+    {
+        return 'The number of messages';
     }
 }

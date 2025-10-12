@@ -2,6 +2,7 @@
 
 namespace App\Filament\Resources\Cctvs;
 
+
 use App\Filament\Resources\Cctvs\Pages\CreateCctv;
 use App\Filament\Resources\Cctvs\Pages\EditCctv;
 use App\Filament\Resources\Cctvs\Pages\ListCctvs;
@@ -24,9 +25,9 @@ class CctvResource extends Resource
     protected static string|UnitEnum|null $navigationGroup = 'Location And Maps';
 
     protected static ?string $navigationLabel = 'CCTV';
-    
+
     protected static ?string $modelLabel = 'CCTV';
-    
+
     protected static ?string $pluralModelLabel = 'CCTV';
 
     protected static ?int $navigationSort = 3;
@@ -62,5 +63,20 @@ class CctvResource extends Resource
             'edit' => EditCctv::route('/{record}/edit'),
             'live-stream' => LiveStream::route('/{record}/live-stream'),
         ];
+    }
+
+    public static function getNavigationBadge(): ?string
+    {
+        return static::$model::count();
+    }
+
+    public static function getNavigationBadgeColor(): ?string
+    {
+        return static::getModel()::count() > 10 ? 'warning' : 'primary';
+    }
+
+    public static function getNavigationBadgeTooltip(): ?string
+    {
+        return 'The number of CCTVs';
     }
 }

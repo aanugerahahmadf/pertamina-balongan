@@ -49,6 +49,7 @@ class MessageController extends Controller
                 'from_user_id' => Auth::id(),
                 'to_user_id' => $data['to_user_id'],
                 'body' => $data['body'],
+                'message_type' => 'text',
             ]);
 
             // Broadcast to recipient
@@ -67,29 +68,10 @@ class MessageController extends Controller
                 ['message_id' => $message->id]
             );
 
-            // Return enhanced message data for the frontend
-            $messageData = [
-                'id' => $message->id,
-                'body' => $message->body,
-                'created_at' => $message->created_at->toISOString(),
-                'from_user_id' => $message->from_user_id,
-                'to_user_id' => $message->to_user_id,
-                'read_at' => $message->read_at,
-                'delivered_at' => $message->delivered_at,
-                'from_user' => [
-                    'id' => $message->fromUser->id,
-                    'name' => $message->fromUser->name
-                ],
-                'to_user' => [
-                    'id' => $message->toUser->id,
-                    'name' => $message->toUser->name
-                ]
-            ];
-
-            return response()->json(['success' => true, 'message' => $messageData]);
+            return response()->json(['success' => true, 'message' => $message]);
         }
 
-        // Handle regular form submissions
+        // Handle traditional form submissions
         $data = $request->validate([
             'to_user_id' => ['required', 'exists:users,id'],
             'body' => ['required', 'string'],
@@ -145,7 +127,7 @@ class MessageController extends Controller
                 $query->where('from_user_id', $userId)
                       ->where('to_user_id', Auth::id());
             })
-            ->latest()
+            ->orderBy('created_at', 'asc')
             ->get();
 
         // Mark messages as read when viewing conversation
@@ -268,7 +250,7 @@ class MessageController extends Controller
         ]);
 
         $originalMessage = Message::findOrFail($request->get('message_id'));
-        
+
         // Check if user can forward this message (either sender or recipient)
         if ($originalMessage->from_user_id !== Auth::id() && $originalMessage->to_user_id !== Auth::id()) {
             return response()->json(['success' => false, 'error' => 'Unauthorized'], 403);
@@ -294,19 +276,6 @@ class MessageController extends Controller
         MessageDelivered::dispatch($message);
 
         return response()->json(['success' => true, 'message' => $message]);
-    }
-
-    // Pin/Unpin message
-    public function togglePin(Message $message)
-    {
-        // Only allow participants to pin messages
-        if ($message->from_user_id !== Auth::id() && $message->to_user_id !== Auth::id()) {
-            return response()->json(['success' => false, 'error' => 'Unauthorized'], 403);
-        }
-
-        $message->togglePin();
-
-        return response()->json(['success' => true, 'is_pinned' => $message->is_pinned]);
     }
 
     // Add reaction to message
@@ -343,7 +312,7 @@ class MessageController extends Controller
     public function conversations()
     {
         $conversations = Message::recentConversations(Auth::id())->get();
-        
+
         $conversationData = [];
         foreach ($conversations as $conv) {
             $otherUser = User::find($conv->other_user_id);
@@ -369,25 +338,31 @@ class MessageController extends Controller
     {
         $request->validate([
             'file' => 'required|file|max:10240', // 10MB max
-            'message_type' => 'required|in:image,file,voice'
+            'to_user_id' => 'required|exists:users,id'
         ]);
 
         $file = $request->file('file');
-        $messageType = $request->get('message_type');
-        
-        // Generate unique filename
-        $filename = time() . '_' . $file->getClientOriginalName();
-        $path = $file->storeAs('attachments', $filename, 'public');
+        $path = $file->store('attachments', 'public');
 
-        return response()->json([
-            'success' => true,
-            'attachment' => [
-                'path' => $path,
-                'name' => $file->getClientOriginalName(),
-                'size' => $file->getSize(),
-                'type' => $messageType
-            ]
+        $message = Message::create([
+            'from_user_id' => Auth::id(),
+            'to_user_id' => $request->get('to_user_id'),
+            'body' => 'File: ' . $file->getClientOriginalName(),
+            'message_type' => 'file',
+            'attachment_path' => $path,
+            'attachment_name' => $file->getClientOriginalName(),
+            'attachment_size' => $file->getSize()
         ]);
+
+        // Broadcast to recipient
+        $message->load(['fromUser:id,name', 'toUser:id,name']);
+        MessageSent::dispatch($message);
+
+        // Mark as delivered
+        $message->markAsDelivered();
+        MessageDelivered::dispatch($message);
+
+        return response()->json(['success' => true, 'message' => $message]);
     }
 
     // Delete attachment
@@ -398,7 +373,7 @@ class MessageController extends Controller
         ]);
 
         $path = $request->get('path');
-        
+
         if (Storage::disk('public')->exists($path)) {
             Storage::disk('public')->delete($path);
             return response()->json(['success' => true]);

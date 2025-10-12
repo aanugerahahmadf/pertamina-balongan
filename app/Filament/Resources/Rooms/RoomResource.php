@@ -30,11 +30,28 @@ class RoomResource extends Resource
 
     protected static ?string $pluralModelLabel = 'Room';
 
-    protected static ?int $navigationSort = 3;
+    protected static ?int $navigationSort = 2;
+
+    protected static ?string $navigationBadgeTooltip = ' ';
 
     public static function form(Schema $schema): Schema
     {
         return RoomForm::configure($schema);
+    }
+
+    public static function getNavigationBadge(): ?string
+    {
+        return static::$model::count();
+    }
+
+    public static function getNavigationBadgeColor(): ?string
+    {
+        return static::getModel()::count() > 10 ? 'warning' : 'primary';
+    }
+
+    public static function getNavigationBadgeTooltip(): ?string
+    {
+        return 'The number of rooms';
     }
 
     public static function infolist(Schema $schema): Schema
@@ -63,4 +80,6 @@ class RoomResource extends Resource
             'edit' => EditRoom::route('/{record}/edit'),
         ];
     }
+
+
 }

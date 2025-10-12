@@ -3,6 +3,7 @@
 namespace App\Filament\Resources\Users\Pages;
 
 use App\Filament\Resources\Users\UserResource;
+use App\Filament\Resources\Users\Widgets\UserStatsChart;
 use Filament\Actions\CreateAction;
 use Filament\Resources\Pages\ListRecords;
 
@@ -20,5 +21,12 @@ class ListUsers extends ListRecords
     public function getPollingInterval(): ?string
     {
         return '5s';
+    }
+
+    protected function getHeaderWidgets(): array
+    {
+        return [
+            UserStatsChart::class,
+        ];
     }
 }

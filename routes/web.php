@@ -51,14 +51,12 @@ Route::get('/search', [SearchController::class, 'index'])->middleware(['auth'])-
 
 // Settings routes
 Route::middleware(['auth'])->group(function () {
-    Route::get('/settings', [SettingsController::class, 'index'])->name('settings.index');
-    Route::get('/settings/profile', [SettingsController::class, 'profile'])->name('settings.profile');
-    Route::post('/settings/profile', [SettingsController::class, 'updateProfile'])->name('settings.profile.update');
-    Route::post('/settings/system', [SettingsController::class, 'updateSystem'])->name('settings.system.update');
-    Route::post('/settings/cctv', [SettingsController::class, 'updateCctv'])->name('settings.cctv.update');
-    Route::post('/settings/notifications', [SettingsController::class, 'updateNotifications'])->name('settings.notifications.update');
-    Route::post('/settings/maintenance', [SettingsController::class, 'updateMaintenance'])->name('settings.maintenance.update');
-    Route::post('/settings/storage', [SettingsController::class, 'updateStorage'])->name('settings.storage.update');
+    Route::redirect('settings', 'settings/profile');
+
+    Volt::route('settings/profile', 'settings.profile')->name('settings.profile');
+    Volt::route('settings/password', 'settings.password')->name('settings.password');
+    Volt::route('settings/appearance', 'settings.appearance')->name('settings.appearance');
+    Volt::route('settings/otp', 'settings.otp.index')->name('settings.otp');
 });
 
 // Export routes

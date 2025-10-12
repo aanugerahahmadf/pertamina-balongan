@@ -239,3 +239,69 @@ document.addEventListener('DOMContentLoaded', () => {
     try { ensureUiUnreadBadge(); } catch(_) {}
     try { ensureMuteButton(); } catch(_) {}
 });
+
+// Enhanced message handling for WhatsApp/Messenger-like experience
+document.addEventListener('DOMContentLoaded', function() {
+    // Update conversation list with new messages
+    window.addEventListener('realtime-message', function(e) {
+        const data = e.detail;
+        if (!data || !data.from_user) return;
+
+        // Update conversation list item with latest message preview
+        const conversationItems = document.querySelectorAll('.conversation-item');
+        conversationItems.forEach(item => {
+            const userId = item.getAttribute('data-user-id');
+            if (userId && userId == data.from_user.id) {
+                const previewElement = item.querySelector('.conversation-preview');
+                if (previewElement) {
+                    previewElement.innerHTML = `<span class="message-status">✓</span> ${data.body.substring(0, 30)}`;
+                }
+
+                // Update or create unread count badge
+                let unreadElement = item.querySelector('.unread-count');
+                if (!unreadElement) {
+                    const metaElement = item.querySelector('.conversation-meta');
+                    if (metaElement) {
+                        unreadElement = document.createElement('div');
+                        unreadElement.className = 'unread-count';
+                        unreadElement.textContent = '1';
+                        metaElement.appendChild(unreadElement);
+                    }
+                } else {
+                    const currentCount = parseInt(unreadElement.textContent) || 0;
+                    unreadElement.textContent = currentCount + 1;
+                }
+            }
+        });
+    });
+
+    // Update message status when delivered
+    window.addEventListener('message-delivered', function(e) {
+        const data = e.detail;
+        if (!data || !data.message_id) return;
+
+        const messageElement = document.querySelector(`[data-message-id="${data.message_id}"]`);
+        if (messageElement) {
+            const statusElement = messageElement.querySelector('.message-status');
+            if (statusElement) {
+                statusElement.textContent = '✓';
+                statusElement.className = 'message-status delivered';
+            }
+        }
+    });
+
+    // Update message status when read
+    window.addEventListener('message-read', function(e) {
+        const data = e.detail;
+        if (!data || !data.message_id) return;
+
+        const messageElement = document.querySelector(`[data-message-id="${data.message_id}"]`);
+        if (messageElement) {
+            const statusElement = messageElement.querySelector('.message-status');
+            if (statusElement) {
+                statusElement.textContent = '✓✓';
+                statusElement.className = 'message-status read';
+            }
+        }
+    });
+});

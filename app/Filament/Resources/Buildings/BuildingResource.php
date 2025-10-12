@@ -2,6 +2,7 @@
 
 namespace App\Filament\Resources\Buildings;
 
+
 use App\Filament\Resources\Buildings\Pages\CreateBuilding;
 use App\Filament\Resources\Buildings\Pages\EditBuilding;
 use App\Filament\Resources\Buildings\Pages\ListBuildings;
@@ -62,5 +63,20 @@ class BuildingResource extends Resource
             'view' => ViewBuilding::route('/{record}'),
             'edit' => EditBuilding::route('/{record}/edit'),
         ];
+    }
+
+    public static function getNavigationBadge(): ?string
+    {
+        return static::$model::count();
+    }
+
+    public static function getNavigationBadgeColor(): ?string
+    {
+        return static::getModel()::count() > 10 ? 'warning' : 'primary';
+    }
+
+    public static function getNavigationBadgeTooltip(): ?string
+    {
+        return 'The number of buildings';
     }
 }

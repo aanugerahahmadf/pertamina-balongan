@@ -15,6 +15,7 @@ use Filament\Http\Middleware\AuthenticateSession;
 use Filament\Http\Middleware\DisableBladeIconComponents;
 use Filament\Http\Middleware\DispatchServingFilamentEvent;
 use Filament\Navigation\MenuItem;
+use Filament\Navigation\NavigationGroup;
 use Filament\Pages\Dashboard;
 use Filament\Panel;
 use Filament\PanelProvider;
@@ -77,10 +78,15 @@ class AdminPanelProvider extends PanelProvider
                 NavigationGroup::make()
                     ->label('Communication')
                     ->icon('bxs-message-detail'),
-               
+                NavigationGroup::make()
+                    ->label('Account')
+                    ->icon('bxs-user-account'),
+
             ])
             ->databaseNotifications()
             ->databaseNotificationsPolling('5s')
+            ->sidebarCollapsibleOnDesktop()
+            ->collapsedSidebarWidth('9rem')
             ->middleware([
                 EncryptCookies::class,
                 AddQueuedCookiesToResponse::class,
@@ -101,7 +107,6 @@ class AdminPanelProvider extends PanelProvider
                     ->setTitle('Profile')
                     ->setNavigationLabel('Profile')
                     ->setNavigationGroup('Account')
-                    ->setIcon('heroicon-s-user')
                     ->setSort(10)
                     ->shouldShowAvatarForm(
                         value: true,
@@ -113,7 +118,6 @@ class AdminPanelProvider extends PanelProvider
                 'profile' => MenuItem::make()
                     ->label(fn(): string => Auth::user()?->name ?? 'Profile')
                     ->url(fn(): string => EditProfilePage::getUrl())
-                    ->icon('heroicon-s-user')
                     ->visible(function (): bool {
                         return Auth::check();
                     }),

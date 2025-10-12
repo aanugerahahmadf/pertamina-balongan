@@ -1,4 +1,4 @@
-<flux:sidebar sticky stashable class="border-e border-zinc-300 dark:border-zinc-600 bg-zinc-50 dark:bg-zinc-900 lg:w-64 lg:h-screen overflow-y-auto">
+<flux:sidebar sticky stashable class="border-e border-zinc-300 dark:border-zinc-600 bg-gradient-to-b from-zinc-50 to-zinc-100 dark:from-zinc-900 dark:to-zinc-800 lg:w-64 lg:h-screen overflow-y-auto shadow-lg">
     <flux:sidebar.toggle class="lg:hidden" icon="x-mark" />
 
     <div class="flex justify-center py-4">
@@ -7,22 +7,32 @@
         </a>
     </div>
 
-    <flux:navlist variant="outline" class="flex-1">
-        <flux:navlist.group :heading="__('Platform')" class="grid px-4">
-            <flux:navlist.item :href="route('dashboard')" :current="request()->routeIs('dashboard')" wire:navigate class="border border-zinc-300 dark:border-zinc-500 rounded-lg mb-2 font-bold hover:border-zinc-400 dark:hover:border-zinc-400 transition-colors duration-200">
+    <flux:navlist variant="outline" class="flex-1 px-2">
+        <flux:navlist.group :heading="__('Platform')" class="grid">
+            <flux:navlist.item :href="route('dashboard')" :current="request()->routeIs('dashboard')" wire:navigate class="border border-zinc-300 dark:border-zinc-500 rounded-xl mb-2 font-bold hover:border-zinc-400 dark:hover:border-zinc-400 transition-all duration-200 hover:shadow-md">
                 <x-bxs-dashboard class="inline-block w-5 h-5 shrink-0 me-2" /> {{ __('Dashboard') }}
             </flux:navlist.item>
-            <flux:navlist.item :href="route('maps')" :current="request()->routeIs('maps')" wire:navigate class="border border-zinc-300 dark:border-zinc-500 rounded-lg mb-2 font-bold hover:border-zinc-400 dark:hover:border-zinc-400 transition-colors duration-200">
+            <flux:navlist.item :href="route('maps')" :current="request()->routeIs('maps')" wire:navigate class="border border-zinc-300 dark:border-zinc-500 rounded-xl mb-2 font-bold hover:border-zinc-400 dark:hover:border-zinc-400 transition-all duration-200 hover:shadow-md">
                 <x-bxs-map class="inline-block w-5 h-5 shrink-0 me-2" /> {{ __('Maps') }}
             </flux:navlist.item>
-            <flux:navlist.item :href="route('locations')" :current="request()->routeIs('locations')" wire:navigate class="border border-zinc-300 dark:border-zinc-500 rounded-lg mb-2 font-bold hover:border-zinc-400 dark:hover:border-zinc-400 transition-colors duration-200">
+            <flux:navlist.item :href="route('locations')" :current="request()->routeIs('locations')" wire:navigate class="border border-zinc-300 dark:border-zinc-500 rounded-xl mb-2 font-bold hover:border-zinc-400 dark:hover:border-zinc-400 transition-all duration-200 hover:shadow-md">
                 <x-bxs-map class="inline-block w-5 h-5 shrink-0 me-2" /> {{ __('Location') }}
             </flux:navlist.item>
-            <flux:navlist.item :href="route('contact')" :current="request()->routeIs('contact')" wire:navigate class="border border-zinc-300 dark:border-zinc-500 rounded-lg mb-2 font-bold hover:border-zinc-400 dark:hover:border-zinc-400 transition-colors duration-200">
+            <flux:navlist.item :href="route('contact')" :current="request()->routeIs('contact')" wire:navigate class="border border-zinc-300 dark:border-zinc-500 rounded-xl mb-2 font-bold hover:border-zinc-400 dark:hover:border-zinc-400 transition-all duration-200 hover:shadow-md">
                 <x-bxs-envelope class="inline-block w-5 h-5 shrink-0 me-2" /> {{ __('Contact') }}
             </flux:navlist.item>
-            <flux:navlist.item :href="route('messages')" :current="request()->routeIs('messages')" wire:navigate class="border border-zinc-300 dark:border-zinc-500 rounded-lg mb-2 font-bold hover:border-zinc-400 dark:hover:border-zinc-400 transition-colors duration-200">
+            <flux:navlist.item :href="route('messages')" :current="request()->routeIs('messages')" wire:navigate class="border border-zinc-300 dark:border-zinc-500 rounded-xl mb-2 font-bold hover:border-zinc-400 dark:hover:border-zinc-400 transition-all duration-200 hover:shadow-md relative">
                 <x-bxs-message class="inline-block w-5 h-5 shrink-0 me-2" /> {{ __('Message') }}
+                @php
+                    $unreadMessages = \App\Models\Message::where('to_user_id', auth()->id())
+                        ->whereNull('read_at')
+                        ->count();
+                @endphp
+                @if($unreadMessages > 0)
+                    <span class="absolute top-1 right-2 bg-green-500 text-white text-xs rounded-full h-5 w-5 flex items-center justify-center font-bold">
+                        {{ $unreadMessages > 9 ? '9+' : $unreadMessages }}
+                    </span>
+                @endif
             </flux:navlist.item>
         </flux:navlist.group>
     </flux:navlist>
@@ -37,27 +47,27 @@
                 :initials="auth()->user()?->initials() ?? 'GU'"
                 :src="auth()->user()->avatar ? asset('storage/' . auth()->user()->avatar) : null"
                 icon:trailing="chevrons-up-down"
-                class="border border-zinc-300 dark:border-zinc-600 rounded-lg p-2 hover:border-zinc-400 dark:hover:border-zinc-500 transition-colors duration-200"
+                class="border-2 border-zinc-300 dark:border-zinc-600 rounded-xl p-2 hover:border-zinc-400 dark:hover:border-zinc-400 transition-all duration-200 hover:shadow-md"
                 data-test="sidebar-menu-button"
             />
 
             <flux:menu class="w-[220px]">
                 <flux:menu.radio.group>
                     <div class="p-0 text-sm font-normal">
-                        <div class="flex items-center gap-2 px-1 py-1.5 text-start text-sm">
-                            <span class="relative flex h-8 w-8 shrink-0 overflow-hidden rounded-lg">
+                        <div class="flex items-center gap-3 px-2 py-2 text-start text-sm">
+                            <span class="relative flex h-10 w-10 shrink-0 overflow-hidden rounded-xl">
                                 @if (auth()->user()->avatar)
                                     <img src="{{ asset('storage/' . auth()->user()->avatar) }}" alt="{{ auth()->user()->name }}" class="h-full w-full object-cover">
                                 @else
-                                    <span class="flex h-full w-full items-center justify-center rounded-lg bg-neutral-200 text-black dark:bg-neutral-700 dark:text-white">
+                                    <span class="flex h-full w-full items-center justify-center rounded-xl bg-gradient-to-br from-blue-500 to-indigo-600 text-white font-bold">
                                         {{ auth()->user()?->initials() ?? 'GU' }}
                                     </span>
                                 @endif
                             </span>
 
-                            <div class="grid flex-1 text-start text-sm leading-tight">
-                                <span class="truncate font-semibold">{{ auth()->user()->name ?? 'Guest' }}</span>
-                                <span class="truncate text-xs">{{ auth()->user()->email ?? '' }}</span>
+                            <div class="grid flex-1 text-start leading-tight">
+                                <span class="font-semibold text-gray-900 dark:text-white truncate">{{ auth()->user()->name ?? 'Guest' }}</span>
+                                <span class="text-xs text-gray-500 dark:text-gray-400 truncate">{{ auth()->user()->email ?? '' }}</span>
                             </div>
                         </div>
                     </div>
