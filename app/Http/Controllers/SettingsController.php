@@ -33,6 +33,39 @@ class SettingsController extends Controller
     }
 
     /**
+     * Display the user profile settings
+     */
+    public function profile(): View
+    {
+        return view('settings.profile');
+    }
+
+    /**
+     * Update user profile
+     */
+    public function updateProfile(Request $request): RedirectResponse
+    {
+        $request->validate([
+            'name' => 'required|string|max:255',
+            'email' => 'required|email|max:255|unique:users,email,' . auth()->id(),
+            'avatar' => 'nullable|image|mimes:jpeg,png,jpg,gif|max:2048',
+        ]);
+
+        $user = auth()->user();
+        $user->name = $request->name;
+        $user->email = $request->email;
+
+        if ($request->hasFile('avatar')) {
+            $avatarPath = $request->file('avatar')->store('avatars', 'public');
+            $user->avatar = $avatarPath;
+        }
+
+        $user->save();
+
+        return redirect()->back()->with('success', 'Profile updated successfully.');
+    }
+
+    /**
      * Update system settings
      */
     public function updateSystem(Request $request): RedirectResponse

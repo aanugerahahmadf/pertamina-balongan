@@ -67,6 +67,15 @@ try {
             try { incrementUiUnreadBadge(); } catch(_) {}
             try { playNotificationSound(); } catch(_) {}
         })
+        .listen('.message.delivered', (e) => {
+            window.dispatchEvent(new CustomEvent('message-delivered', { detail: e }));
+        })
+        .listen('.message.read', (e) => {
+            window.dispatchEvent(new CustomEvent('message-read', { detail: e }));
+        })
+        .listen('.user.typing', (e) => {
+            window.dispatchEvent(new CustomEvent('user-typing', { detail: e }));
+        })
         .listen('.notification.created', (e) => {
             window.dispatchEvent(new CustomEvent('realtime-notification', { detail: e }));
             try { showRealtimeToast('Notifikasi baru', 'bxs-bell', '#22C55E'); } catch(_) {}
@@ -230,4 +239,3 @@ document.addEventListener('DOMContentLoaded', () => {
     try { ensureUiUnreadBadge(); } catch(_) {}
     try { ensureMuteButton(); } catch(_) {}
 });
-

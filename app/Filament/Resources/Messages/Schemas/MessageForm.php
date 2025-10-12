@@ -43,6 +43,8 @@ class MessageForm
                     ->label('Priority'),
                 DateTimePicker::make('read_at')
                     ->label('Read At'),
+                DateTimePicker::make('delivered_at')
+                    ->label('Delivered At'),
                 DateTimePicker::make('archived_at')
                     ->label('Archived At'),
             ]);

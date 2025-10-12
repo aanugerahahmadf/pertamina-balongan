@@ -2,6 +2,7 @@
 
 namespace App\Filament\Resources\Messages;
 
+use App\Filament\Resources\Messages\Pages\ChatInterface;
 use App\Filament\Resources\Messages\Pages\CreateMessage;
 use App\Filament\Resources\Messages\Pages\EditMessage;
 use App\Filament\Resources\Messages\Pages\ListMessages;
@@ -62,6 +63,7 @@ class MessageResource extends Resource
             'create' => CreateMessage::route('/create'),
             'view' => ViewMessage::route('/{record}'),
             'edit' => EditMessage::route('/{record}/edit'),
+            'chat' => ChatInterface::route('/chat'),
         ];
     }
 
