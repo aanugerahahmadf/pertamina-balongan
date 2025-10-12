@@ -22,15 +22,15 @@ class RoomResource extends Resource
 
     protected static ?string $recordTitleAttribute = 'name';
 
-    protected static string|BackedEnum|null $navigationIcon = 'bxs-door-open';
-
-    protected static string|UnitEnum|null $navigationGroup = 'Infrastructure';
+    protected static string|UnitEnum|null $navigationGroup = 'Location And Maps';
 
     protected static ?string $navigationLabel = 'Room';
 
     protected static ?string $modelLabel = 'Room';
 
     protected static ?string $pluralModelLabel = 'Room';
+
+    protected static ?int $navigationSort = 3;
 
     public static function form(Schema $schema): Schema
     {

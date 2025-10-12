@@ -22,15 +22,15 @@ class BuildingResource extends Resource
 
     protected static ?string $recordTitleAttribute = 'name';
 
-    protected static string|BackedEnum|null $navigationIcon = 'bxs-buildings';
-
-    protected static string|UnitEnum|null $navigationGroup = 'Infrastructure';
+    protected static string|UnitEnum|null $navigationGroup = 'Location And Maps';
 
     protected static ?string $navigationLabel = 'Building';
 
     protected static ?string $modelLabel = 'Building';
 
     protected static ?string $pluralModelLabel = 'Building';
+
+    protected static ?int $navigationSort = 1;
 
     public static function form(Schema $schema): Schema
     {

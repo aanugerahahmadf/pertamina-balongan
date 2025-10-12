@@ -68,9 +68,16 @@ class AdminPanelProvider extends PanelProvider
                 StreamingPerformanceChart::class,
             ])
             ->navigationGroups([
-                'Infrastructure',
-                'Communication',
-                'Administration',
+                NavigationGroup::make()
+                     ->label('User Interface')
+                     ->icon('bxs-user-detail'),
+                NavigationGroup::make()
+                    ->label('Location And Maps')
+                    ->icon('bxs-map-pin'),
+                NavigationGroup::make()
+                    ->label('Communication')
+                    ->icon('bxs-message-detail'),
+               
             ])
             ->databaseNotifications()
             ->databaseNotificationsPolling('5s')

@@ -22,15 +22,15 @@ class UserResource extends Resource
 
     protected static ?string $recordTitleAttribute = 'name';
 
-    protected static string|BackedEnum|null $navigationIcon = 'bxs-user-detail';
-
-    protected static string|UnitEnum|null $navigationGroup = 'Administration';
+    protected static string|UnitEnum|null $navigationGroup = 'User Interface';
 
     protected static ?string $navigationLabel = 'User';
 
     protected static ?string $modelLabel = 'User';
 
     protected static ?string $pluralModelLabel = 'User';
+
+    protected static ?int $navigationSort = 1;
 
     public static function form(Schema $schema): Schema
     {
