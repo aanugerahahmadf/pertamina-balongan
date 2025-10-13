@@ -3,7 +3,8 @@
 namespace App\Filament\Resources\Users\Tables;
 
 use App\Exports\UserExport;
-use Filament\Actions\Action;
+use App\Models\User;
+use Filament\Actions\Action as HeaderAction;
 use Filament\Actions\BulkActionGroup;
 use Filament\Actions\DeleteBulkAction;
 use Filament\Actions\EditAction;
@@ -43,6 +44,15 @@ class UsersTable
                 TextColumn::make('phone_number')
                     ->label('No. Handphone / WhatsApp')
                     ->searchable(),
+                TextColumn::make('phone_verified')
+                    ->label('Phone Verified')
+                    ->formatStateUsing(fn (User $record): string => $record->phone_verified ? 'Yes' : 'No')
+                    ->color(fn (User $record): string => $record->phone_verified ? 'success' : 'danger')
+                    ->sortable(),
+                TextColumn::make('phone_verification_method')
+                    ->label('Verification Method')
+                    ->formatStateUsing(fn (User $record): string => $record->phone_verification_method ? ucfirst($record->phone_verification_method) : 'Not Verified')
+                    ->sortable(),
                 TextColumn::make('status')
                     ->searchable(),
                 TextColumn::make('department')
@@ -81,9 +91,38 @@ class UsersTable
                     ->iconButton()
                     ->color('warning')
                     ->size('lg'),
+                HeaderAction::make('verifyPhone')
+                    ->label('Verify Phone')
+                    ->icon('heroicon-o-phone')
+                    ->color('primary')
+                    ->visible(fn (User $record): bool => !empty($record->phone_number) && !$record->phone_verified)
+                    ->requiresConfirmation()
+                    ->action(function (User $record) {
+                        // In a real implementation, you would send an OTP to the user
+                        // For now, we'll just mark the phone as verified
+                        $record->markPhoneAsVerified();
+                    }),
+                HeaderAction::make('sendSmsOtp')
+                    ->label('Send SMS OTP')
+                    ->icon('heroicon-o-chat-bubble-left-right')
+                    ->color('info')
+                    ->visible(fn (User $record): bool => !empty($record->phone_number) && !$record->phone_verified)
+                    ->action(function (User $record) {
+                        // Send SMS OTP
+                        $record->sendSmsOtp();
+                    }),
+                HeaderAction::make('sendWhatsAppOtp')
+                    ->label('Send WhatsApp OTP')
+                    ->icon('heroicon-o-chat-bubble-bottom-center-text')
+                    ->color('success')
+                    ->visible(fn (User $record): bool => !empty($record->phone_number) && !$record->phone_verified)
+                    ->action(function (User $record) {
+                        // Send WhatsApp OTP
+                        $record->sendWhatsAppOtp();
+                    }),
             ])
             ->toolbarActions([
-                Action::make('export')
+                HeaderAction::make('export')
                     ->label('Export to Excel')
                     ->icon('heroicon-o-arrow-down-tray')
                     ->action(function () {

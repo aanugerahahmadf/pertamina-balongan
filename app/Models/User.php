@@ -4,6 +4,8 @@ namespace App\Models;
 
 // use Illuminate\Contracts\Auth\MustVerifyEmail;
 use App\Mail\OtpVerificationMail;
+use App\Services\SmsService;
+use App\Services\WhatsAppService;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Foundation\Auth\User as Authenticatable;
@@ -37,11 +39,15 @@ class User extends Authenticatable
         'city',
         'date_of_birth',
         'phone_number',
+        'phone_verified',
+        'phone_verification_method',
+        'phone_verified_at',
         'avatar',
         'locale',
         'theme_color',
         'avatar_url',
         'custom_fields',
+        'has_strong_password',
     ];
 
     /**
@@ -70,6 +76,9 @@ class User extends Authenticatable
             'otp_expires_at' => 'datetime',
             'date_of_birth' => 'date',
             'custom_fields' => 'array',
+            'has_strong_password' => 'boolean',
+            'phone_verified' => 'boolean',
+            'phone_verified_at' => 'datetime',
         ];
     }
 
@@ -135,6 +144,35 @@ class User extends Authenticatable
     }
 
     /**
+     * Get the user's unread notifications
+     */
+    public function unreadNotifications()
+    {
+        return $this->notifications()->whereNull('read_at');
+    }
+
+    /**
+     * Get the user's preferred verification method
+     *
+     * @return string
+     */
+    public function getPreferredVerificationMethod(): string
+    {
+        // If phone number exists and phone is verified, return the verification method used
+        if (!empty($this->phone_number) && $this->phone_verified && $this->phone_verification_method) {
+            return $this->phone_verification_method;
+        }
+
+        // If phone number exists but not verified, prefer SMS
+        if (!empty($this->phone_number)) {
+            return 'sms';
+        }
+
+        // Default to email
+        return 'email';
+    }
+
+    /**
      * Generate and send OTP via email using custom template
      */
     public function sendOtp()
@@ -162,6 +200,63 @@ class User extends Authenticatable
     }
 
     /**
+     * Send OTP via SMS
+     */
+    public function sendSmsOtp(): bool
+    {
+        // Generate 6-digit OTP
+        $otp = str_pad(random_int(0, 999999), 6, '0', STR_PAD_LEFT);
+
+        // Set expiration time (5 minutes from now)
+        $expiresAt = now()->addMinutes(5);
+
+        // Save OTP to user
+        $this->update([
+            'otp_code' => bcrypt($otp),
+            'otp_expires_at' => $expiresAt,
+            'phone_verification_method' => 'sms',
+        ]);
+
+        // Send OTP via SMS
+        $smsService = app(SmsService::class);
+        return $smsService->sendOtp($this, $otp);
+    }
+
+    /**
+     * Send OTP via WhatsApp
+     */
+    public function sendWhatsAppOtp(): bool
+    {
+        // Generate 6-digit OTP
+        $otp = str_pad(random_int(0, 999999), 6, '0', STR_PAD_LEFT);
+
+        // Set expiration time (5 minutes from now)
+        $expiresAt = now()->addMinutes(5);
+
+        // Save OTP to user
+        $this->update([
+            'otp_code' => bcrypt($otp),
+            'otp_expires_at' => $expiresAt,
+            'phone_verification_method' => 'whatsapp',
+        ]);
+
+        // Send OTP via WhatsApp
+        $whatsAppService = app(WhatsAppService::class);
+        return $whatsAppService->sendOtp($this, $otp);
+    }
+
+    /**
+     * Mark phone as verified
+     */
+    public function markPhoneAsVerified(): bool
+    {
+        return $this->forceFill([
+            'phone_verified' => true,
+            'phone_verified_at' => $this->freshTimestamp(),
+        ])->save();
+    }
+
+    /**
      * Determine if the user has verified their email address.
      *
      * @return bool
@@ -181,5 +276,20 @@ class User extends Authenticatable
         return $this->forceFill([
             'email_verified_at' => $this->freshTimestamp(),
         ])->save();
+    }
+
+    /**
+     * Check if a password is strong according to our requirements
+     *
+     * @param string $password
+     * @return bool
+     */
+    public function isPasswordStrong(string $password): bool
+    {
+        return strlen($password) >= 8 &&
+               preg_match('/[A-Z]/', $password) &&
+               preg_match('/[a-z]/', $password) &&
+               preg_match('/[0-9]/', $password) &&
+               preg_match('/[@$!%*?&]/', $password);
     }
 }

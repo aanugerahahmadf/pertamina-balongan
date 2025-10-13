@@ -19,6 +19,7 @@ new #[Layout('components.layouts.auth')] class extends Component {
     public string $city = '';
     public string $date_of_birth = '';
     public string $phone_number = '';
+    public string $preferredVerificationMethod = 'email';
 
     /**
      * Handle an incoming registration request.
@@ -29,7 +30,7 @@ new #[Layout('components.layouts.auth')] class extends Component {
             'name' => ['required', 'string', 'max:255'],
             'username' => ['required', 'string', 'max:255', 'unique:' . User::class],
             'email' => ['required', 'string', 'lowercase', 'email', 'max:255', 'unique:' . User::class],
-            'password' => ['required', 'string', 'confirmed', Rules\Password::defaults()],
+            'password' => ['required', 'string', 'confirmed', 'min:8', 'regex:/^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[@$!%*?&])[A-Za-z\d@$!%*?&]/'],
             'place_of_birth' => ['nullable', 'string', 'max:255'],
             'city' => ['nullable', 'string', 'max:255'],
             'date_of_birth' => ['nullable', 'date'],
@@ -38,23 +39,53 @@ new #[Layout('components.layouts.auth')] class extends Component {
 
         $validated['password'] = Hash::make($validated['password']);
 
+        // Add preferred verification method to validated data if phone number is provided
+        if (!empty($validated['phone_number'])) {
+            $validated['phone_verification_method'] = $this->preferredVerificationMethod;
+        }
+
         $user = User::create($validated);
 
         event(new Registered($user));
 
-        // Send OTP to user's email
-        if ($user->sendOtp()) {
+        // Send OTP based on preferred verification method
+        $otpSent = false;
+        $verificationRoute = 'email.otp.verify';
+
+        switch ($this->preferredVerificationMethod) {
+            case 'whatsapp':
+                if (!empty($user->phone_number)) {
+                    $otpSent = $user->sendWhatsAppOtp();
+                    $verificationRoute = 'whatsapp.otp.verify'; // Use dedicated WhatsApp OTP verification
+                }
+                break;
+            case 'email':
+            default:
+                $otpSent = $user->sendOtp();
+                $verificationRoute = 'email.otp.verify'; // Use dedicated email OTP verification
+                break;
+        }
+
+        if ($otpSent) {
             // Store user ID in session for OTP verification
             Session::put('registered_user_id', $user->id);
 
-            // Redirect to OTP verification page
-            $this->redirect(route('otp.verify'), navigate: true);
+            // Redirect to appropriate OTP verification page
+            $this->redirect(route($verificationRoute), navigate: true);
         } else {
             // If OTP sending fails, log in normally
             Auth::login($user);
             Session::regenerate();
             $this->redirectIntended(route('dashboard', absolute: false), navigate: true);
         }
+    }
+
+    /**
+     * Set preferred verification method
+     */
+    public function setVerificationMethod($method): void
+    {
+        $this->preferredVerificationMethod = $method;
     }
 }; ?>
 
@@ -63,7 +94,10 @@ new #[Layout('components.layouts.auth')] class extends Component {
         <x-app-logo />
     </div>
 
-    <x-auth-header :title="__('Create an account')" :description="__('Enter your details below to create your account')" />
+    <x-auth-header
+        :title="__('Create an account')"
+        :description="__('PT. Kilang Pertamina Internasional - Refinery Unit VI Balongan')"
+    />
 
     <!-- Session Status -->
     <x-auth-session-status class="text-center" :status="session('status')" />
@@ -100,7 +134,7 @@ new #[Layout('components.layouts.auth')] class extends Component {
         <!-- Password -->
         <flux:input
             wire:model="password"
-            :label="__('Password')"
+            :label="__('Password (min. 8 characters with uppercase, lowercase, number, and special character)')"
             type="password"
             required
             autocomplete="new-password"
@@ -151,6 +185,21 @@ new #[Layout('components.layouts.auth')] class extends Component {
             type="text"
             autocomplete="phone_number"
         />
+
+        <!-- Preferred Verification Method -->
+        @if($phone_number)
+            <div class="flex gap-2 mt-2">
+                <flux:button wire:click="setVerificationMethod('whatsapp')" :variant="$preferredVerificationMethod === 'whatsapp' ? 'primary' : 'ghost'" size="sm" class="flex-1">
+                    {{ __('WhatsApp') }}
+                </flux:button>
+                <flux:button wire:click="setVerificationMethod('email')" :variant="$preferredVerificationMethod === 'email' ? 'primary' : 'ghost'" size="sm" class="flex-1">
+                    {{ __('Email') }}
+                </flux:button>
+            </div>
+        @else
+            <!-- Hidden input to ensure email is selected when no phone number is provided -->
+            <input type="hidden" name="preferredVerificationMethod" value="email" />
+        @endif
 
         <div class="flex items-center justify-end">
             <flux:button type="submit" variant="primary" class="w-full" data-test="register-user-button">

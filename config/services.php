@@ -39,4 +39,15 @@ return [
         ],
     ],
 
+    'twilio' => [
+        'sid' => env('TWILIO_SID'),
+        'token' => env('TWILIO_TOKEN'),
+        'from' => env('TWILIO_FROM'),
+    ],
+
+    'whatsapp' => [
+        'token' => env('WHATSAPP_TOKEN'),
+        'endpoint' => env('WHATSAPP_ENDPOINT', 'https://graph.facebook.com/v17.0'),
+    ],
+
 ];

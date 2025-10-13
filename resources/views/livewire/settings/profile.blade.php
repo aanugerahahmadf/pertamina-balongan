@@ -43,51 +43,13 @@ new #[Title('Settings')] class extends Component {
 
         $validated = $this->validate([
             'name' => ['required', 'string', 'max:255'],
-            'username' => [
-                'required',
-                'string',
-                'max:255',
-                Rule::unique(User::class)->ignore($user->id)
-            ],
-            'email' => [
-                'required',
-                'string',
-                'lowercase',
-                'email',
-                'max:255',
-                Rule::unique(User::class)->ignore($user->id)
-            ],
+            'username' => ['required', 'string', 'max:255', Rule::unique(User::class)->ignore($user->id)],
+            'email' => ['required', 'string', 'lowercase', 'email', 'max:255', Rule::unique(User::class)->ignore($user->id)],
             'place_of_birth' => ['nullable', 'string', 'max:255'],
             'city' => ['nullable', 'string', 'max:255'],
             'date_of_birth' => ['nullable', 'date'],
             'phone_number' => ['nullable', 'string', 'max:20'],
-            'avatar' => ['nullable', 'image', 'max:51200'], // 50MB Max (51200 KB)
         ]);
-
-        // Handle avatar upload
-        if ($this->avatar) {
-            $validated['avatar'] = $this->avatar->store('avatars', 'public');
-        }
-
-        // Handle empty date of birth
-        if (empty($validated['date_of_birth'])) {
-            $validated['date_of_birth'] = null;
-        }
-
-        // Handle empty place of birth
-        if (empty($validated['place_of_birth'])) {
-            $validated['place_of_birth'] = null;
-        }
-
-        // Handle empty city
-        if (empty($validated['city'])) {
-            $validated['city'] = null;
-        }
-
-        // Handle empty phone number
-        if (empty($validated['phone_number'])) {
-            $validated['phone_number'] = null;
-        }
 
         $user->fill($validated);
 
@@ -101,7 +63,7 @@ new #[Title('Settings')] class extends Component {
     }
 
     /**
-     * Send an email verification notification to the current user.
+     * Send email verification notification.
      */
     public function resendVerificationNotification(): void
     {
@@ -117,13 +79,95 @@ new #[Title('Settings')] class extends Component {
 
         Session::flash('status', 'verification-link-sent');
     }
+
+    /**
+     * Send SMS OTP for phone verification
+     */
+    public function sendSmsOtp(): void
+    {
+        $user = Auth::user();
+
+        // Update phone number if it has changed
+        if ($this->phone_number !== $user->phone_number) {
+            $user->update(['phone_number' => $this->phone_number]);
+        }
+
+        // Send SMS OTP
+        if ($user->sendSmsOtp()) {
+            $this->dispatch('notification', [
+                'title' => 'OTP Sent',
+                'body' => 'OTP has been sent to your phone number via SMS.',
+                'type' => 'success'
+            ]);
+        } else {
+            $this->dispatch('notification', [
+                'title' => 'Error',
+                'body' => 'Failed to send OTP via SMS. Please try again.',
+                'type' => 'error'
+            ]);
+        }
+    }
+
+    /**
+     * Send WhatsApp OTP for phone verification
+     */
+    public function sendWhatsAppOtp(): void
+    {
+        $user = Auth::user();
+
+        // Update phone number if it has changed
+        if ($this->phone_number !== $user->phone_number) {
+            $user->update(['phone_number' => $this->phone_number]);
+        }
+
+        // Send WhatsApp OTP
+        if ($user->sendWhatsAppOtp()) {
+            $this->dispatch('notification', [
+                'title' => 'OTP Sent',
+                'body' => 'OTP has been sent to your phone number via WhatsApp.',
+                'type' => 'success'
+            ]);
+        } else {
+            $this->dispatch('notification', [
+                'title' => 'Error',
+                'body' => 'Failed to send OTP via WhatsApp. Please try again.',
+                'type' => 'error'
+            ]);
+        }
+    }
 }; ?>
 
 <section class="w-full">
     @include('partials.settings-heading')
 
     <x-settings.layout :heading="__('Profile')" :subheading="__('Update your name and email address')">
+        <!-- Notification display -->
+        @if (session('status'))
+            <flux:alert :variant="session('status') === 'verification-link-sent' ? 'success' : 'info'" :message="session('status') === 'verification-link-sent' ? __('A new verification link has been sent to your email address.') : session('status')" />
+        @endif
+
         <form wire:submit="updateProfileInformation" class="my-6 w-full space-y-6">
+            <!-- Add notification handler -->
+            <script>
+                document.addEventListener('livewire:init', () => {
+                    Livewire.on('notification', (data) => {
+                        const notification = data[0];
+                        const alert = document.createElement('flux-alert');
+                        alert.variant = notification.type === 'error' ? 'danger' : notification.type;
+                        alert.message = notification.body;
+                        alert.setAttribute('class', 'mb-4');
+                        document.querySelector('form').insertAdjacentElement('beforebegin', alert);
+
+                        // Remove alert after 5 seconds
+                        setTimeout(() => {
+                            if (alert.parentNode) {
+                                alert.parentNode.removeChild(alert);
+                            }
+                        }, 5000);
+                    });
+                });
+            </script>
+
             <!-- Avatar -->
             <div>
                 <flux:label>{{ __('Profile Photo') }}</flux:label>
@@ -179,7 +223,40 @@ new #[Title('Settings')] class extends Component {
             </div>
 
             <!-- Phone Number -->
-            <flux:input wire:model="phone_number" :label="__('No. Handphone / WhatsApp')" type="text" autocomplete="phone_number" />
+            <div class="space-y-2">
+                <flux:input wire:model="phone_number" :label="__('No. Handphone / WhatsApp')" type="text" autocomplete="phone_number" />
+
+                <!-- Phone Verification Status and Actions -->
+                @if($phone_number)
+                    <div class="flex items-center justify-between p-3 bg-gray-50 dark:bg-gray-700 rounded-lg">
+                        <div class="flex items-center gap-2">
+                            @if($this->user->phone_verified)
+                                <flux:icon name="check-circle" class="w-5 h-5 text-green-500" />
+                                <span class="text-sm text-green-600 dark:text-green-400">{{ __('Phone Verified') }}</span>
+                                @if($this->user->phone_verification_method)
+                                    <span class="text-xs px-2 py-1 bg-blue-100 dark:bg-blue-900 text-blue-800 dark:text-blue-200 rounded">
+                                        {{ ucfirst($this->user->phone_verification_method) }}
+                                    </span>
+                                @endif
+                            @else
+                                <flux:icon name="x-circle" class="w-5 h-5 text-red-500" />
+                                <span class="text-sm text-red-600 dark:text-red-400">{{ __('Phone Not Verified') }}</span>
+                            @endif
+                        </div>
+
+                        @if($phone_number && !$this->user->phone_verified)
+                            <div class="flex gap-2">
+                                <flux:button wire:click="sendSmsOtp" size="sm" variant="primary">
+                                    {{ __('Verify via SMS') }}
+                                </flux:button>
+                                <flux:button wire:click="sendWhatsAppOtp" size="sm" variant="primary">
+                                    {{ __('Verify via WhatsApp') }}
+                                </flux:button>
+                            </div>
+                        @endif
+                    </div>
+                @endif
+            </div>
 
             <!-- Email -->
             <div>

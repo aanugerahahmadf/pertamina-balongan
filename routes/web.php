@@ -7,7 +7,9 @@ use App\Http\Controllers\ExportController;
 use App\Http\Controllers\MapController;
 use App\Http\Controllers\StreamController;
 use App\Http\Controllers\SearchController;
-use App\Http\Controllers\SettingsController;
+use Illuminate\Support\Facades\Auth;
+use App\Models\User;
+
 use Livewire\Volt\Volt;
 
 // Web routes (Livewire / Volt Starter Kit style)
@@ -18,33 +20,69 @@ Route::view('/locations', 'location')->middleware(['auth'])->name('locations');
 Route::view('/contact', 'contact')->middleware(['auth'])->name('contact');
 Route::view('/notifications', 'notifications')->middleware(['auth'])->name('notifications');
 
+// Test route for WhatsApp OTP
+Route::get('/test-whatsapp-otp', function () { return view('livewire.test-whatsapp-otp'); })->name('test.whatsapp.otp');
+
+// Test route for Email OTP
+Route::get('/test-email-otp', function () { return view('livewire.email-otp-verify'); })->name('test.email.otp');
+
+// Authentication routes
+require __DIR__.'/auth.php';
+
+// Test route to check database connection
+Route::get('/test-db', function() {
+    try {
+        $users = User::limit(5)->get();
+        return response()->json([
+            'status' => 'success',
+            'users' => $users->map(function($user) {
+                return [
+                    'id' => $user->id,
+                    'name' => $user->name,
+                    'initials' => $user->initials()
+                ];
+            })
+        ]);
+    } catch (\Exception $e) {
+        return response()->json([
+            'status' => 'error',
+            'message' => $e->getMessage()
+        ], 500);
+    }
+});
+
 // New UI pages for Rooms & CCTV lists
 Route::view('/rooms', 'rooms')->middleware(['auth'])->name('rooms');
 Route::view('/cctv', 'cctv-list')->middleware(['auth'])->name('cctv.list');
 Route::get('/cctv/stream/{cctv}', [StreamController::class, 'showLiveStream'])->middleware(['auth'])->name('cctv.stream');
 
-Route::get('/messages', [MessageController::class, 'index'])->middleware(['auth'])->name('messages');
-Route::get('/messages/conversation/{user}', [MessageController::class, 'conversation'])->middleware(['auth'])->name('messages.conversation');
-Route::post('/messages', [MessageController::class, 'store'])->middleware(['auth'])->name('messages.store');
-Route::delete('/messages/{message}', [MessageController::class, 'destroy'])->middleware(['auth'])->name('messages.destroy');
-Route::post('/messages/typing', [MessageController::class, 'typing'])->middleware(['auth'])->name('messages.typing');
+// Messages routes
+Route::middleware(['auth'])->group(function () {
+    Route::get('/messages', [MessageController::class, 'index'])->name('messages');
+    Route::post('/messages', [MessageController::class, 'store'])->name('messages.store');
+    Route::delete('/messages/{message}', [MessageController::class, 'destroy'])->name('messages.destroy');
+    Route::get('/messages/conversation/{user}', [MessageController::class, 'conversation'])->name('messages.conversation');
+    Route::post('/messages/typing', [MessageController::class, 'typing'])->name('messages.typing');
 
-// WhatsApp/Messenger features
-Route::post('/messages/mark-read', [MessageController::class, 'markAsRead'])->middleware(['auth'])->name('messages.mark-read');
-Route::put('/messages/{message}/edit', [MessageController::class, 'edit'])->middleware(['auth'])->name('messages.edit');
-Route::post('/messages/reply', [MessageController::class, 'reply'])->middleware(['auth'])->name('messages.reply');
-Route::post('/messages/forward', [MessageController::class, 'forward'])->middleware(['auth'])->name('messages.forward');
-Route::post('/messages/{message}/pin', [MessageController::class, 'togglePin'])->middleware(['auth'])->name('messages.pin');
-Route::post('/messages/{message}/reaction', [MessageController::class, 'addReaction'])->middleware(['auth'])->name('messages.reaction');
-Route::delete('/messages/{message}/reaction', [MessageController::class, 'removeReaction'])->middleware(['auth'])->name('messages.remove-reaction');
-Route::get('/messages/conversations', [MessageController::class, 'conversations'])->middleware(['auth'])->name('messages.conversations');
-Route::post('/messages/upload-attachment', [MessageController::class, 'uploadAttachment'])->middleware(['auth'])->name('messages.upload-attachment');
-Route::delete('/messages/delete-attachment', [MessageController::class, 'deleteAttachment'])->middleware(['auth'])->name('messages.delete-attachment');
-Route::get('/messages/status', [MessageController::class, 'getMessageStatus'])->middleware(['auth'])->name('messages.status');
-
-// New chat interface
-Route::get('/chat', [MessageController::class, 'index'])->middleware(['auth'])->name('chat');
-Route::get('/chat/conversation/{user}', [MessageController::class, 'conversation'])->middleware(['auth'])->name('chat.conversation');
+    // Test route to check users
+    Route::get('/test-users', function() {
+        if (Auth::check()) {
+            $users = \App\Models\User::where('id', '!=', Auth::id())->orderBy('name')->get();
+            return response()->json([
+                'current_user' => Auth::user()->name,
+                'users' => $users->map(function($user) {
+                    return [
+                        'id' => $user->id,
+                        'name' => $user->name,
+                        'initials' => $user->initials()
+                    ];
+                })
+            ]);
+        } else {
+            return response()->json(['error' => 'Not authenticated']);
+        }
+    });
+});
 
 // Search route
 Route::get('/search', [SearchController::class, 'index'])->middleware(['auth'])->name('search.index');
@@ -56,7 +94,7 @@ Route::middleware(['auth'])->group(function () {
     Volt::route('settings/profile', 'settings.profile')->name('settings.profile');
     Volt::route('settings/password', 'settings.password')->name('settings.password');
     Volt::route('settings/appearance', 'settings.appearance')->name('settings.appearance');
-    Volt::route('settings/otp', 'settings.otp.index')->name('settings.otp');
+    Volt::route('settings/otp', 'settings/otp.index')->name('settings.otp');
 });
 
 // Export routes

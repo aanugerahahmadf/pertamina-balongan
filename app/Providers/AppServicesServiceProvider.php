@@ -18,8 +18,10 @@ use App\Services\NotificationService;
 use App\Services\ReportService;
 use App\Services\SearchService;
 use App\Services\SettingsService;
+use App\Services\SmsService;
 use App\Services\SystemMonitoringService;
 use App\Services\ValidationService;
+use App\Services\WhatsAppService;
 use Illuminate\Support\ServiceProvider;
 
 class AppServicesServiceProvider extends ServiceProvider
@@ -50,6 +52,10 @@ class AppServicesServiceProvider extends ServiceProvider
         $this->app->singleton(NotificationService::class);
         $this->app->singleton(ReportService::class);
         $this->app->singleton(SystemMonitoringService::class);
+
+        // Communication services
+        $this->app->singleton(SmsService::class);
+        $this->app->singleton(WhatsAppService::class);
     }
 
     /**

@@ -56,9 +56,9 @@
                                             @php
                                                 $url = '#';
                                                 if($type === 'buildings') {
-                                                    $url = route('locations') . '?building=' . $item->id;
+                                                    $url = route('location') . '?building=' . $item->id;
                                                 } elseif($type === 'rooms') {
-                                                    $url = route('locations') . '?building=' . $item->building_id . '&room=' . $item->id;
+                                                    $url = route('location') . '?building=' . $item->building_id . '&room=' . $item->id;
                                                 } elseif($type === 'cctvs') {
                                                     $url = route('cctv.stream', $item->id);
                                                 } elseif($type === 'users') {

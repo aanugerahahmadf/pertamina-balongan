@@ -21,19 +21,6 @@
             <flux:navlist.item :href="route('contact')" :current="request()->routeIs('contact')" wire:navigate class="border border-zinc-300 dark:border-zinc-500 rounded-xl mb-2 font-bold hover:border-zinc-400 dark:hover:border-zinc-400 transition-all duration-200 hover:shadow-md">
                 <x-bxs-envelope class="inline-block w-5 h-5 shrink-0 me-2" /> {{ __('Contact') }}
             </flux:navlist.item>
-            <flux:navlist.item :href="route('messages')" :current="request()->routeIs('messages')" wire:navigate class="border border-zinc-300 dark:border-zinc-500 rounded-xl mb-2 font-bold hover:border-zinc-400 dark:hover:border-zinc-400 transition-all duration-200 hover:shadow-md relative">
-                <x-bxs-message class="inline-block w-5 h-5 shrink-0 me-2" /> {{ __('Message') }}
-                @php
-                    $unreadMessages = \App\Models\Message::where('to_user_id', auth()->id())
-                        ->whereNull('read_at')
-                        ->count();
-                @endphp
-                @if($unreadMessages > 0)
-                    <span class="absolute top-1 right-2 bg-green-500 text-white text-xs rounded-full h-5 w-5 flex items-center justify-center font-bold">
-                        {{ $unreadMessages > 9 ? '9+' : $unreadMessages }}
-                    </span>
-                @endif
-            </flux:navlist.item>
         </flux:navlist.group>
     </flux:navlist>
 

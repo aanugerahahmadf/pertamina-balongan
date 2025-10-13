@@ -183,7 +183,7 @@ new #[Layout('components.layouts.auth')] class extends Component {
                 />
 
                 <div class="text-sm text-gray-500 dark:text-gray-400 mt-1">
-                    Enter the 6-digit code sent to your email
+                    {{ __('Enter the 6-digit code sent to your email') }}
                 </div>
             </div>
         @endif

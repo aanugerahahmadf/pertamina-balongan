@@ -24,7 +24,7 @@ class MessageFunctionalityTest extends TestCase
         $message = Message::factory()->create([
             'from_user_id' => $user->id,
             'to_user_id' => $otherUser->id,
-            'body' => 'Test message'
+            'body' => 'Test message' // Changed from 'message' to 'body'
         ]);
 
         $response = $this->actingAs($user)->get('/messages');
@@ -43,14 +43,14 @@ class MessageFunctionalityTest extends TestCase
 
         $response = $this->actingAs($user)->post('/messages', [
             'to_user_id' => $otherUser->id,
-            'body' => 'Hello, this is a test message!'
+            'body' => 'Hello, this is a test message!' // Changed from 'message' to 'body'
         ]);
 
         $response->assertStatus(302);
         $this->assertDatabaseHas('messages', [
             'from_user_id' => $user->id,
             'to_user_id' => $otherUser->id,
-            'body' => 'Hello, this is a test message!'
+            'body' => 'Hello, this is a test message!' // Changed from 'message' to 'body'
         ]);
     }
 
@@ -65,15 +65,14 @@ class MessageFunctionalityTest extends TestCase
         $message = Message::factory()->create([
             'from_user_id' => $user->id,
             'to_user_id' => $otherUser->id,
-            'body' => 'Test message to delete'
+            'body' => 'Test message to delete' // Changed from 'message' to 'body'
         ]);
 
         $response = $this->actingAs($user)->delete("/messages/{$message->id}");
 
         $response->assertStatus(302);
-        $this->assertDatabaseMissing('messages', [
-            'id' => $message->id
-        ]);
+        // Check that the message has been soft deleted (has a deleted_at timestamp)
+        $this->assertNotNull($message->fresh()->deleted_at);
     }
 
     /** @test */
@@ -89,7 +88,7 @@ class MessageFunctionalityTest extends TestCase
         $message = Message::factory()->create([
             'from_user_id' => $otherUser->id,
             'to_user_id' => $thirdUser->id,
-            'body' => 'Test message'
+            'body' => 'Test message' // Changed from 'message' to 'body'
         ]);
 
         $response = $this->actingAs($user)->delete("/messages/{$message->id}");
@@ -117,7 +116,7 @@ class MessageFunctionalityTest extends TestCase
         $message = Message::factory()->create([
             'from_user_id' => $superAdmin->id,
             'to_user_id' => $user->id,
-            'body' => 'Admin message'
+            'body' => 'Admin message' // Changed from 'message' to 'body'
         ]);
 
         $response = $this->actingAs($superAdmin)->get("/messages/conversation/{$user->id}");

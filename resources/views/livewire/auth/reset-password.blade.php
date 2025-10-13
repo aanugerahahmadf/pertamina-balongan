@@ -1,11 +1,11 @@
 <?php
 
+use App\Models\User;
 use Illuminate\Auth\Events\PasswordReset;
 use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\Facades\Password;
 use Illuminate\Support\Facades\Session;
 use Illuminate\Support\Str;
-use Illuminate\Validation\Rules;
 use Livewire\Attributes\Layout;
 use Livewire\Attributes\Locked;
 use Livewire\Volt\Component;
@@ -24,7 +24,7 @@ new #[Layout('components.layouts.auth')] class extends Component {
     {
         $this->token = $token;
 
-        $this->email = request()->string('email');
+        $this->email = request()->query('email', '');
     }
 
     /**
@@ -35,7 +35,7 @@ new #[Layout('components.layouts.auth')] class extends Component {
         $this->validate([
             'token' => ['required'],
             'email' => ['required', 'string', 'email'],
-            'password' => ['required', 'string', 'confirmed', Rules\Password::defaults()],
+            'password' => ['required', 'string', 'confirmed', 'min:8', 'regex:/^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[@$!%*?&])[A-Za-z\d@$!%*?&]/'],
         ]);
 
         // Here we will attempt to reset the user's password. If it is successful we
@@ -43,11 +43,24 @@ new #[Layout('components.layouts.auth')] class extends Component {
         // database. Otherwise we will parse the error and return the response.
         $status = Password::reset(
             $this->only('email', 'password', 'password_confirmation', 'token'),
-            function ($user) {
-                $user->forceFill([
+            function (User $user) {
+                // Prepare the data to update
+                $updateData = [
                     'password' => Hash::make($this->password),
                     'remember_token' => Str::random(60),
-                ])->save();
+                ];
+
+                // Only add has_strong_password if the column exists
+                try {
+                    if (\Illuminate\Support\Facades\Schema::hasColumn('users', 'has_strong_password')) {
+                        $updateData['has_strong_password'] = true;
+                    }
+                } catch (\Exception $e) {
+                    // If we can't check for the column, we'll skip it
+                    // This is a temporary workaround for the missing column
+                }
+
+                $user->forceFill($updateData)->save();
 
                 event(new PasswordReset($user));
             }
@@ -91,7 +104,7 @@ new #[Layout('components.layouts.auth')] class extends Component {
         <!-- Password -->
         <flux:input
             wire:model="password"
-            :label="__('Password')"
+            :label="__('Password (min. 8 characters with uppercase, lowercase, number, and special character)')"
             type="password"
             required
             autocomplete="new-password"

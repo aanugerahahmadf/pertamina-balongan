@@ -11,9 +11,11 @@ use Livewire\Volt\Component;
 new #[Layout('components.layouts.auth')] class extends Component {
     public string $otp = '';
     public string $email = '';
+    public string $phone_number = '';
     public bool $otpSent = false;
     public string $message = '';
     public string $messageType = 'info';
+    public string $verificationMethod = 'email'; // email, sms, whatsapp
     public bool $isPostRegistration = false;
 
     public function mount()
@@ -25,9 +27,15 @@ new #[Layout('components.layouts.auth')] class extends Component {
             $user = User::find($userId);
             if ($user) {
                 $this->email = $user->email;
+                $this->phone_number = $user->phone_number ?? '';
                 $this->isPostRegistration = true;
-                $this->otpSent = true;
-                // OTP was already sent during registration
+                // Check if user has a phone number to determine verification method
+                if (!empty($this->phone_number)) {
+                    // For this example, we'll use SMS by default if phone number exists
+                    // In a real app, you might want to ask the user which method they prefer
+                    $this->verificationMethod = 'sms';
+                }
+                // OTP will be sent when the user selects a method
                 return;
             }
         }
@@ -35,51 +43,97 @@ new #[Layout('components.layouts.auth')] class extends Component {
         // Get the authenticated user's email (for login flow)
         if (Auth::check()) {
             $this->email = Auth::user()->email;
+            $this->phone_number = Auth::user()->phone_number ?? '';
         }
     }
 
     /**
-     * Generate and send OTP via email (for login flow)
+     * Send OTP via the selected method
      */
     public function sendOtp()
     {
-        // Validate email
-        $this->validate([
-            'email' => 'required|email|exists:users,email',
-        ]);
+        if ($this->isPostRegistration) {
+            $userId = Session::get('registered_user_id');
+            if (!$userId) {
+                $this->message = 'Registration session expired. Please register again.';
+                $this->messageType = 'error';
+                return;
+            }
 
-        // Find user
-        $user = User::where('email', $this->email)->first();
+            $user = User::find($userId);
+            if (!$user) {
+                $this->message = 'User not found.';
+                $this->messageType = 'error';
+                return;
+            }
+        } else {
+            // For login flow, validate email
+            $this->validate([
+                'email' => 'required|email|exists:users,email',
+            ]);
 
-        if (!$user) {
-            $this->message = 'User not found.';
-            $this->messageType = 'error';
-            return;
+            // Find user
+            $user = User::where('email', $this->email)->first();
+
+            if (!$user) {
+                $this->message = 'User not found.';
+                $this->messageType = 'error';
+                return;
+            }
         }
 
-        // Generate 6-digit OTP
-        $otp = str_pad(random_int(0, 999999), 6, '0', STR_PAD_LEFT);
+        $success = false;
 
-        // Set expiration time (5 minutes from now)
-        $expiresAt = now()->addMinutes(5);
+        switch ($this->verificationMethod) {
+            case 'email':
+                // Generate 6-digit OTP
+                $otp = str_pad(random_int(0, 999999), 6, '0', STR_PAD_LEFT);
 
-        // Save OTP to user
-        $user->update([
-            'otp_code' => bcrypt($otp),
-            'otp_expires_at' => $expiresAt,
-        ]);
+                // Set expiration time (5 minutes from now)
+                $expiresAt = now()->addMinutes(5);
 
-        // Send OTP via email
-        try {
-            Mail::raw("Your OTP code is: {$otp}. This code will expire in 5 minutes.", function ($message) use ($user) {
-                $message->to($user->email)
-                        ->subject('OTP Verification Code');
-            });
+                // Save OTP to user
+                $user->update([
+                    'otp_code' => bcrypt($otp),
+                    'otp_expires_at' => $expiresAt,
+                ]);
 
+                // Send OTP via email
+                try {
+                    Mail::raw("Your OTP code is: {$otp}. This code will expire in 5 minutes.", function ($message) use ($user) {
+                        $message->to($user->email)
+                                ->subject('OTP Verification Code');
+                    });
+
+                    $success = true;
+                } catch (\Exception $e) {
+                    $success = false;
+                }
+                break;
+            case 'sms':
+                if (empty($user->phone_number)) {
+                    $this->message = 'No phone number found for this account. Please update your profile or use email verification.';
+                    $this->messageType = 'error';
+                    return;
+                }
+                $success = $user->sendSmsOtp();
+                break;
+            case 'whatsapp':
+                if (empty($user->phone_number)) {
+                    $this->message = 'No phone number found for this account. Please update your profile or use email verification.';
+                    $this->messageType = 'error';
+                    return;
+                }
+                $success = $user->sendWhatsAppOtp();
+                break;
+        }
+
+        if ($success) {
             $this->otpSent = true;
-            $this->message = 'OTP sent to your email address.';
+            $method = ucfirst($this->verificationMethod);
+            $this->message = "OTP sent via {$method}.";
             $this->messageType = 'success';
-        } catch (\Exception $e) {
+        } else {
             $this->message = 'Failed to send OTP. Please try again.';
             $this->messageType = 'error';
         }
@@ -191,6 +245,17 @@ new #[Layout('components.layouts.auth')] class extends Component {
         $this->otp = '';
         $this->sendOtp();
     }
+
+    /**
+     * Change verification method
+     */
+    public function changeMethod($method)
+    {
+        $this->verificationMethod = $method;
+        $this->otpSent = false;
+        $this->otp = '';
+        $this->message = '';
+    }
 }; ?>
 
 <div class="flex flex-col gap-6">
@@ -200,7 +265,7 @@ new #[Layout('components.layouts.auth')] class extends Component {
 
     <x-auth-header
         :title="__('Email Verification')"
-        :description="__('Enter the OTP code sent to your email address')"
+        :description="__('PT. Kilang Pertamina Internasional - Refinery Unit VI Balongan')"
     />
 
     <!-- Message Display -->
@@ -222,8 +287,58 @@ new #[Layout('components.layouts.auth')] class extends Component {
             required
             :disabled="$otpSent"
             autocomplete="email"
-            placeholder="email@example.com"
         />
+
+        <!-- Phone Number (if available) -->
+        @if ($phone_number)
+            <flux:input
+                wire:model="phone_number"
+                :label="__('Phone Number')"
+                type="text"
+                disabled
+            />
+        @endif
+
+        <!-- Verification Method Selection -->
+        @if (!$otpSent && !$isPostRegistration)
+            <div class="flex flex-col gap-2">
+                <flux:label>{{ __('Select Verification Method') }}</flux:label>
+                <div class="flex gap-2">
+                    <flux:button
+                        wire:click="changeMethod('email')"
+                        :variant="$verificationMethod === 'email' ? 'primary' : 'ghost'"
+                        type="button"
+                        class="flex-1"
+                    >
+                        {{ __('Email') }}
+                    </flux:button>
+
+                    @if ($phone_number)
+                        <flux:button
+                            wire:click="changeMethod('sms')"
+                            :variant="$verificationMethod === 'sms' ? 'primary' : 'ghost'"
+                            type="button"
+                            class="flex-1"
+                        >
+                            {{ __('SMS') }}
+                        </flux:button>
+
+                        <flux:button
+                            wire:click="changeMethod('whatsapp')"
+                            :variant="$verificationMethod === 'whatsapp' ? 'primary' : 'ghost'"
+                            type="button"
+                            class="flex-1"
+                        >
+                            {{ __('WhatsApp') }}
+                        </flux:button>
+                    @endif
+                </div>
+            </div>
+        @else
+            <div class="text-sm text-gray-600 dark:text-gray-400">
+                {{ __('Verification method: ' . ucfirst($verificationMethod)) }}
+            </div>
+        @endif
 
         <!-- OTP Input -->
         @if ($otpSent)
@@ -237,11 +352,10 @@ new #[Layout('components.layouts.auth')] class extends Component {
                     maxlength="6"
                     required
                     autocomplete="one-time-code"
-                    placeholder="123456"
                 />
 
                 <div class="text-sm text-gray-500 dark:text-gray-400 mt-1">
-                    Enter the 6-digit code sent to your email
+                    {{ __('Enter the 6-digit code sent to your ' . $verificationMethod) }}
                 </div>
             </div>
         @endif
@@ -254,18 +368,17 @@ new #[Layout('components.layouts.auth')] class extends Component {
                     class="w-full"
                     type="button"
                 >
-                    {{ __('Send OTP') }}
+                    {{ __('Send OTP via ' . ucfirst($verificationMethod)) }}
                 </flux:button>
-            @else
+            @elseif ($otpSent)
                 <flux:button
                     variant="primary"
                     type="submit"
                     class="w-full"
                 >
-                    {{ __('Verify Email') }}
+                    {{ __('Verify OTP') }}
                 </flux:button>
 
-                @if (!$isPostRegistration)
                 <flux:button
                     wire:click="resendOtp"
                     variant="ghost"
@@ -274,7 +387,16 @@ new #[Layout('components.layouts.auth')] class extends Component {
                 >
                     {{ __('Resend OTP') }}
                 </flux:button>
-                @endif
+            @else
+                <!-- Post-registration flow -->
+                <flux:button
+                    wire:click="sendOtp"
+                    variant="primary"
+                    class="w-full"
+                    type="button"
+                >
+                    {{ __('Send OTP via ' . ucfirst($verificationMethod)) }}
+                </flux:button>
             @endif
         </div>
     </form>

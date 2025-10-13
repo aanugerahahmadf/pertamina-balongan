@@ -8,7 +8,6 @@ use App\Events\MessageSent;
 use App\Events\UserTyping;
 use App\Models\Message;
 use App\Models\User;
-use App\Services\NotificationService;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Storage;
@@ -16,393 +15,136 @@ use Illuminate\Support\Facades\Validator;
 
 class MessageController extends Controller
 {
-    public function index(Request $request)
+    /**
+     * Display the messages list page.
+     */
+    public function index()
     {
-        $users = User::select('id', 'name')->orderBy('name')->get();
-
-        // Get recent messages for the authenticated user
-        $messages = Message::with(['fromUser:id,name', 'toUser:id,name'])
-            ->where('from_user_id', Auth::id())
-            ->orWhere('to_user_id', Auth::id())
-            ->latest()
-            ->limit(10)
-            ->get();
-
-        // This page is now just for user selection, redirect to chat if a user is already selected
-        if ($request->has('user_id')) {
-            return redirect()->route('chat.conversation', $request->get('user_id'));
-        }
-
-        return view('messages', compact('users', 'messages'));
+        return view('messages.messages-list');
     }
 
-    public function store(Request $request, NotificationService $notifications)
+    /**
+     * Store a newly created message.
+     */
+    public function store(Request $request)
     {
-        // Handle AJAX requests for the chat interface
-        if ($request->wantsJson()) {
-            $data = $request->validate([
-                'to_user_id' => ['required', 'exists:users,id'],
-                'body' => ['required', 'string'],
-            ]);
-
-            $message = Message::create([
-                'from_user_id' => Auth::id(),
-                'to_user_id' => $data['to_user_id'],
-                'body' => $data['body'],
-                'message_type' => 'text',
-            ]);
-
-            // Broadcast to recipient
-            $message->load(['fromUser:id,name', 'toUser:id,name']);
-            MessageSent::dispatch($message);
-
-            // Mark as delivered
-            $message->markAsDelivered();
-            MessageDelivered::dispatch($message);
-
-            // Create and (optionally email) notification for recipient
-            $notifications->sendUserNotification(
-                User::findOrFail($data['to_user_id']),
-                'message',
-                'Pesan baru dari '.Auth::user()->name,
-                ['message_id' => $message->id]
-            );
-
-            return response()->json(['success' => true, 'message' => $message]);
-        }
-
-        // Handle traditional form submissions
-        $data = $request->validate([
-            'to_user_id' => ['required', 'exists:users,id'],
-            'body' => ['required', 'string'],
+        $validator = Validator::make($request->all(), [
+            'to_user_id' => 'required|exists:users,id',
+            'body' => 'required|string|max:1000', // Changed from 'message' to 'body'
         ]);
+
+        if ($validator->fails()) {
+            if ($request->ajax()) {
+                return response()->json(['success' => false, 'errors' => $validator->errors()]);
+            }
+            return redirect()->back()->withErrors($validator)->withInput();
+        }
 
         $message = Message::create([
             'from_user_id' => Auth::id(),
-            'to_user_id' => $data['to_user_id'],
-            'body' => $data['body'],
+            'to_user_id' => $request->to_user_id,
+            'body' => $request->body, // Use 'body' instead of 'message'
+            'subject' => 'Message',
+            'type' => 'message',
+            'priority' => 'normal',
+            'delivered_at' => now(),
         ]);
 
-        // Broadcast to recipient
-        $message->load(['fromUser:id,name', 'toUser:id,name']);
-        MessageSent::dispatch($message);
+        // Broadcast events
+        broadcast(new MessageSent($message))->toOthers();
+        broadcast(new MessageDelivered($message))->toOthers();
 
-        // Mark as delivered
-        $message->markAsDelivered();
-        MessageDelivered::dispatch($message);
+        if ($request->ajax()) {
+            return response()->json(['success' => true, 'message' => $message]);
+        }
 
-        return redirect()->route('chat.conversation', $data['to_user_id'])->with('status', 'Message sent');
+        return redirect()->back()->with('success', 'Message sent successfully!');
     }
 
+    /**
+     * Display the specified message conversation.
+     */
+    public function show($userId)
+    {
+        $user = User::findOrFail($userId);
+        return view('messages.messages-box', compact('user'));
+    }
+
+    /**
+     * Remove the specified message.
+     */
     public function destroy(Message $message)
     {
-        // Only allow users to delete their own messages (either sent or received)
-        if (Auth::id() !== $message->from_user_id && Auth::id() !== $message->to_user_id) {
-            if (request()->wantsJson()) {
-                return response()->json(['success' => false, 'error' => 'Unauthorized']);
+        // Authorize that the user can delete this message
+        if ($message->from_user_id !== Auth::id()) {
+            if (request()->ajax()) {
+                return response()->json(['success' => false, 'message' => 'Unauthorized action.']);
             }
-            return redirect()->route('messages')->with('error', 'Unauthorized');
+            return redirect()->back()->with('error', 'Unauthorized action.');
         }
 
         $message->delete();
 
-        if (request()->wantsJson()) {
-            return response()->json(['success' => true]);
+        if (request()->ajax()) {
+            return response()->json(['success' => true, 'message' => 'Message deleted successfully!']);
         }
 
-        return redirect()->back()->with('status', 'Message deleted');
+        return redirect()->back()->with('success', 'Message deleted successfully!');
     }
 
-    // Get conversation history between two users
+    /**
+     * Show conversation between two users.
+     */
     public function conversation($userId)
     {
-        $selectedUser = User::findOrFail($userId);
+        $user = User::findOrFail($userId);
 
-        $messages = Message::with(['fromUser:id,name', 'toUser:id,name'])
-            ->where(function($query) use ($userId) {
-                $query->where('from_user_id', Auth::id())
-                      ->where('to_user_id', $userId);
-            })
-            ->orWhere(function($query) use ($userId) {
-                $query->where('from_user_id', $userId)
-                      ->where('to_user_id', Auth::id());
-            })
+        // Get messages between the authenticated user and the specified user
+        $messages = Message::betweenUsers(Auth::id(), $userId)
             ->orderBy('created_at', 'asc')
             ->get();
 
-        // Mark messages as read when viewing conversation
+        // Mark received messages as read
         Message::where('from_user_id', $userId)
             ->where('to_user_id', Auth::id())
             ->whereNull('read_at')
-            ->get()
-            ->each(function ($message) use ($userId) {
-                $message->markAsRead();
-                // Broadcast read receipt
-                MessageReadReceipt::dispatch($message);
-            });
+            ->update(['read_at' => now()]);
 
-        $users = User::select('id', 'name')->orderBy('name')->get();
+        // Broadcast read receipt for the last message
+        $lastMessage = Message::where('from_user_id', $userId)
+            ->where('to_user_id', Auth::id())
+            ->orderBy('created_at', 'desc')
+            ->first();
 
-        // Redirect to chat interface
-        return view('chat', compact('messages', 'users', 'selectedUser'));
+        if ($lastMessage) {
+            broadcast(new MessageReadReceipt($lastMessage))->toOthers();
+        }
+
+        return view('messages.messages-box', compact('user', 'messages', 'userId'));
     }
 
-    // API endpoint for typing indicators
+    /**
+     * Handle typing indicator events.
+     */
     public function typing(Request $request)
     {
-        $request->validate([
+        $validator = Validator::make($request->all(), [
             'recipient_id' => 'required|exists:users,id',
-            'is_typing' => 'required|boolean'
+            'is_typing' => 'required|boolean',
         ]);
 
-        $recipientId = $request->get('recipient_id');
-        $isTyping = $request->get('is_typing');
+        if ($validator->fails()) {
+            return response()->json(['success' => false, 'errors' => $validator->errors()]);
+        }
 
         // Broadcast typing event
-        event(new UserTyping(
+        broadcast(new UserTyping(
             Auth::id(),
             Auth::user()->name,
-            $recipientId,
-            $isTyping
-        ));
-
-        return response()->json(['status' => 'ok']);
-    }
-
-    // Mark messages as read
-    public function markAsRead(Request $request)
-    {
-        $request->validate([
-            'message_ids' => 'required|array',
-            'message_ids.*' => 'exists:messages,id'
-        ]);
-
-        $messageIds = $request->get('message_ids');
-        $messages = Message::whereIn('id', $messageIds)
-                          ->where('to_user_id', Auth::id())
-                          ->whereNull('read_at')
-                          ->get();
-
-        foreach ($messages as $message) {
-            $message->markAsRead();
-            MessageReadReceipt::dispatch($message);
-        }
-
-        return response()->json(['success' => true, 'count' => $messages->count()]);
-    }
-
-    // Edit message
-    public function edit(Request $request, Message $message)
-    {
-        // Only allow sender to edit their own messages
-        if ($message->from_user_id !== Auth::id()) {
-            return response()->json(['success' => false, 'error' => 'Unauthorized'], 403);
-        }
-
-        $request->validate([
-            'body' => 'required|string|max:1000'
-        ]);
-
-        $message->body = $request->get('body');
-        $message->markAsEdited();
-        $message->save();
-
-        // Broadcast updated message
-        MessageSent::dispatch($message->fresh(['fromUser:id,name', 'toUser:id,name']));
-
-        return response()->json(['success' => true, 'message' => $message]);
-    }
-
-    // Reply to message
-    public function reply(Request $request)
-    {
-        $request->validate([
-            'to_user_id' => 'required|exists:users,id',
-            'body' => 'required|string|max:1000',
-            'reply_to_message_id' => 'nullable|exists:messages,id'
-        ]);
-
-        $message = Message::create([
-            'from_user_id' => Auth::id(),
-            'to_user_id' => $request->get('to_user_id'),
-            'body' => $request->get('body'),
-            'reply_to_message_id' => $request->get('reply_to_message_id'),
-            'message_type' => 'text'
-        ]);
-
-        // Broadcast to recipient
-        $message->load(['fromUser:id,name', 'toUser:id,name', 'replyTo']);
-        MessageSent::dispatch($message);
-
-        // Mark as delivered
-        $message->markAsDelivered();
-        MessageDelivered::dispatch($message);
-
-        return response()->json(['success' => true, 'message' => $message]);
-    }
-
-    // Forward message
-    public function forward(Request $request)
-    {
-        $request->validate([
-            'message_id' => 'required|exists:messages,id',
-            'to_user_id' => 'required|exists:users,id'
-        ]);
-
-        $originalMessage = Message::findOrFail($request->get('message_id'));
-
-        // Check if user can forward this message (either sender or recipient)
-        if ($originalMessage->from_user_id !== Auth::id() && $originalMessage->to_user_id !== Auth::id()) {
-            return response()->json(['success' => false, 'error' => 'Unauthorized'], 403);
-        }
-
-        $message = Message::create([
-            'from_user_id' => Auth::id(),
-            'to_user_id' => $request->get('to_user_id'),
-            'body' => $originalMessage->body,
-            'forwarded_from_user_id' => $originalMessage->from_user_id,
-            'message_type' => $originalMessage->message_type,
-            'attachment_path' => $originalMessage->attachment_path,
-            'attachment_name' => $originalMessage->attachment_name,
-            'attachment_size' => $originalMessage->attachment_size
-        ]);
-
-        // Broadcast to recipient
-        $message->load(['fromUser:id,name', 'toUser:id,name', 'forwardedFromUser:id,name']);
-        MessageSent::dispatch($message);
-
-        // Mark as delivered
-        $message->markAsDelivered();
-        MessageDelivered::dispatch($message);
-
-        return response()->json(['success' => true, 'message' => $message]);
-    }
-
-    // Add reaction to message
-    public function addReaction(Request $request, Message $message)
-    {
-        // Only allow participants to react
-        if ($message->from_user_id !== Auth::id() && $message->to_user_id !== Auth::id()) {
-            return response()->json(['success' => false, 'error' => 'Unauthorized'], 403);
-        }
-
-        $request->validate([
-            'reaction' => 'required|string|max:10'
-        ]);
-
-        $message->addReaction($request->get('reaction'));
-
-        return response()->json(['success' => true, 'reaction' => $message->reaction]);
-    }
-
-    // Remove reaction from message
-    public function removeReaction(Message $message)
-    {
-        // Only allow participants to remove reactions
-        if ($message->from_user_id !== Auth::id() && $message->to_user_id !== Auth::id()) {
-            return response()->json(['success' => false, 'error' => 'Unauthorized'], 403);
-        }
-
-        $message->removeReaction();
+            $request->recipient_id,
+            $request->is_typing
+        ))->toOthers();
 
         return response()->json(['success' => true]);
-    }
-
-    // Get conversation list with unread counts
-    public function conversations()
-    {
-        $conversations = Message::recentConversations(Auth::id())->get();
-
-        $conversationData = [];
-        foreach ($conversations as $conv) {
-            $otherUser = User::find($conv->other_user_id);
-            if ($otherUser) {
-                $conversationData[] = [
-                    'user' => [
-                        'id' => $otherUser->id,
-                        'name' => $otherUser->name,
-                        'role' => $otherUser->hasRole('super_admin') ? 'Super Admin' : 'User'
-                    ],
-                    'last_message_at' => $conv->last_message_at,
-                    'message_count' => $conv->message_count,
-                    'unread_count' => $conv->unread_count
-                ];
-            }
-        }
-
-        return response()->json(['conversations' => $conversationData]);
-    }
-
-    // Upload attachment
-    public function uploadAttachment(Request $request)
-    {
-        $request->validate([
-            'file' => 'required|file|max:10240', // 10MB max
-            'to_user_id' => 'required|exists:users,id'
-        ]);
-
-        $file = $request->file('file');
-        $path = $file->store('attachments', 'public');
-
-        $message = Message::create([
-            'from_user_id' => Auth::id(),
-            'to_user_id' => $request->get('to_user_id'),
-            'body' => 'File: ' . $file->getClientOriginalName(),
-            'message_type' => 'file',
-            'attachment_path' => $path,
-            'attachment_name' => $file->getClientOriginalName(),
-            'attachment_size' => $file->getSize()
-        ]);
-
-        // Broadcast to recipient
-        $message->load(['fromUser:id,name', 'toUser:id,name']);
-        MessageSent::dispatch($message);
-
-        // Mark as delivered
-        $message->markAsDelivered();
-        MessageDelivered::dispatch($message);
-
-        return response()->json(['success' => true, 'message' => $message]);
-    }
-
-    // Delete attachment
-    public function deleteAttachment(Request $request)
-    {
-        $request->validate([
-            'path' => 'required|string'
-        ]);
-
-        $path = $request->get('path');
-
-        if (Storage::disk('public')->exists($path)) {
-            Storage::disk('public')->delete($path);
-            return response()->json(['success' => true]);
-        }
-
-        return response()->json(['success' => false, 'error' => 'File not found']);
-    }
-
-    // Get message status (for real-time updates)
-    public function getMessageStatus(Request $request)
-    {
-        $request->validate([
-            'message_ids' => 'required|array',
-            'message_ids.*' => 'exists:messages,id'
-        ]);
-
-        $messages = Message::whereIn('id', $request->get('message_ids'))
-                          ->where('from_user_id', Auth::id())
-                          ->get(['id', 'read_at', 'delivered_at']);
-
-        $statuses = [];
-        foreach ($messages as $message) {
-            $statuses[$message->id] = [
-                'status' => $message->status,
-                'read_at' => $message->read_at,
-                'delivered_at' => $message->delivered_at
-            ];
-        }
-
-        return response()->json(['statuses' => $statuses]);
     }
 }

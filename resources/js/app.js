@@ -304,4 +304,70 @@ document.addEventListener('DOMContentLoaded', function() {
             }
         }
     });
+
+    // Conversation selection
+    const conversationItems = document.querySelectorAll('.conversation-item');
+    const chatArea = document.querySelector('.chat-area');
+
+    conversationItems.forEach(item => {
+        item.addEventListener('click', function() {
+            // Remove active class from all items
+            conversationItems.forEach(i => i.classList.remove('active'));
+
+            // Add active class to clicked item
+            this.classList.add('active');
+
+            // Show chat area on mobile
+            if (chatArea) {
+                chatArea.classList.add('active');
+            }
+        });
+    });
+
+    // Back button for mobile
+    const backButton = document.querySelector('.back-button');
+    if (backButton && chatArea) {
+        backButton.addEventListener('click', function() {
+            chatArea.classList.remove('active');
+        });
+    }
+
+    // Message sending
+    const messageForm = document.querySelector('.message-form');
+    const messageInput = document.querySelector('.message-input');
+
+    if (messageForm && messageInput) {
+        messageForm.addEventListener('submit', function(e) {
+            e.preventDefault();
+
+            const message = messageInput.value.trim();
+            if (message) {
+                // In a real app, you would send the message via AJAX
+                // For now, we'll just clear the input
+                messageInput.value = '';
+                messageInput.focus();
+            }
+        });
+    }
+
+    // Auto-scroll to bottom of messages container
+    const messagesContainer = document.querySelector('.messages-container');
+    if (messagesContainer) {
+        messagesContainer.scrollTop = messagesContainer.scrollHeight;
+    }
+
+    // Typing indicator
+    if (messageInput) {
+        let typingTimer;
+        const typingDelay = 1000;
+
+        messageInput.addEventListener('input', function() {
+            // Show typing indicator (in a real app, you would send a typing event)
+
+            clearTimeout(typingTimer);
+            typingTimer = setTimeout(function() {
+                // Hide typing indicator after delay
+            }, typingDelay);
+        });
+    }
 });

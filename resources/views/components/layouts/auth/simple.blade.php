@@ -11,7 +11,7 @@
                     <a href="{{ route('home') }}" class="flex flex-col items-center gap-2 font-medium mb-6" wire:navigate>
                         <span class="sr-only">PT. Kilang Pertamina - Refinery Unit VI Balongan</span>
                     </a>
-                    <div class="flex flex-col gap-6">
+                    <div class="flex flex-col gap-6 relative z-10">
                         {{ $slot }}
                     </div>
                 </div>

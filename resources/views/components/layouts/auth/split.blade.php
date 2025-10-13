@@ -30,7 +30,9 @@
                             <a href="{{ route('home') }}" class="z-20 flex flex-col items-center gap-2 font-medium lg:hidden" wire:navigate>
                                 <span class="sr-only">PT. Kilang Pertamina - Refinery Unit VI Balongan</span>
                             </a>
-                            {{ $slot }}
+                            <div class="relative z-10">
+                                {{ $slot }}
+                            </div>
                         </div>
                     </div>
                 </div>

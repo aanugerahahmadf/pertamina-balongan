@@ -20,6 +20,15 @@ Route::middleware('guest')->group(function () {
     Volt::route('otp-verify', 'otp-verify')
         ->name('otp.verify');
 
+    Volt::route('sms-whatsapp-otp-verify', 'sms-whatsapp-otp-verify')
+        ->name('sms.whatsapp.otp.verify');
+
+    Volt::route('whatsapp-otp-verify', 'whatsapp-otp-verify')
+        ->name('whatsapp.otp.verify');
+
+    Volt::route('email-otp-verify', 'email-otp-verify')
+        ->name('email.otp.verify');
+
     Volt::route('otp-challenge', 'otp-challenge')
         ->name('otp.challenge');
 
