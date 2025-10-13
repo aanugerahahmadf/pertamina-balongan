@@ -54,7 +54,7 @@
     <!-- Desktop User Menu -->
     <flux:dropdown position="top" align="end">
         <flux:profile
-            class="cursor-pointer"
+            class="cursor-pointer border-2 border-zinc-300 dark:border-zinc-600 rounded-lg p-1 transition-all duration-200 hover:border-zinc-400 dark:hover:border-zinc-400 hover:shadow-sm"
             :initials="auth()->user()->initials()"
         />
 

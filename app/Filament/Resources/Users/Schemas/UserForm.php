@@ -36,7 +36,15 @@ class UserForm
                     ->label('Tanggal Lahir')
                     ->native(false)
                     ->displayFormat('d/m/Y')
-                    ->closeOnDateSelection(),
+                    ->closeOnDateSelection()
+                    ->firstDayOfWeek(1)
+                    ->weekStartsOnMonday()
+                    ->maxDate(now()->subYears(18))
+                    ->minDate(now()->subYears(100))
+                    ->placeholder('Select birth date')
+                    ->hint('Must be at least 18 years old')
+                    ->hintIcon('heroicon-o-information-circle')
+                    ->required(),
                 TextInput::make('phone_number')
                     ->label('No. Handphone / WhatsApp')
                     ->tel()

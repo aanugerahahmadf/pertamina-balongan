@@ -5,6 +5,7 @@ namespace App\Filament\Resources\Buildings\Tables;
 use App\Exports\BuildingExport;
 use Filament\Actions\Action;
 use Filament\Actions\BulkActionGroup;
+use Filament\Actions\DeleteAction;
 use Filament\Actions\DeleteBulkAction;
 use Filament\Actions\EditAction;
 use Filament\Actions\ViewAction;
@@ -49,6 +50,10 @@ class BuildingsTable
                 EditAction::make()
                     ->iconButton()
                     ->color('warning')
+                    ->size('lg'),
+                DeleteAction::make()
+                    ->iconButton()
+                    ->color('danger')
                     ->size('lg'),
             ])
             ->toolbarActions([

@@ -5,6 +5,7 @@ namespace App\Filament\Resources\Rooms\Tables;
 use App\Exports\RoomExport;
 use Filament\Actions\Action;
 use Filament\Actions\BulkActionGroup;
+use Filament\Actions\DeleteAction;
 use Filament\Actions\DeleteBulkAction;
 use Filament\Actions\EditAction;
 use Filament\Actions\ViewAction;
@@ -55,6 +56,10 @@ class RoomsTable
                 EditAction::make()
                     ->iconButton()
                     ->color('warning')
+                    ->size('lg'),
+                DeleteAction::make()
+                    ->iconButton()
+                    ->color('danger')
                     ->size('lg'),
             ])
             ->toolbarActions([

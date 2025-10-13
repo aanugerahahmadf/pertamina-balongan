@@ -6,6 +6,7 @@ use App\Exports\UserExport;
 use App\Models\User;
 use Filament\Actions\Action as HeaderAction;
 use Filament\Actions\BulkActionGroup;
+use Filament\Actions\DeleteAction;
 use Filament\Actions\DeleteBulkAction;
 use Filament\Actions\EditAction;
 use Filament\Actions\ViewAction;
@@ -90,6 +91,10 @@ class UsersTable
                 EditAction::make()
                     ->iconButton()
                     ->color('warning')
+                    ->size('lg'),
+                DeleteAction::make()
+                    ->iconButton()
+                    ->color('danger')
                     ->size('lg'),
                 HeaderAction::make('verifyPhone')
                     ->label('Verify Phone')

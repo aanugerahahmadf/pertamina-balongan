@@ -3,6 +3,7 @@
 namespace App\Filament\Resources\Messages\Tables;
 
 use Filament\Actions\BulkActionGroup;
+use Filament\Actions\DeleteAction;
 use Filament\Actions\DeleteBulkAction;
 use Filament\Actions\EditAction;
 use Filament\Actions\ViewAction;
@@ -10,6 +11,7 @@ use Filament\Tables\Columns\TextColumn;
 use Filament\Tables\Table;
 use Filament\Tables\Filters\SelectFilter;
 use Filament\Tables\Columns\IconColumn;
+use Filament\Actions\Action;
 
 class MessagesTable
 {
@@ -98,6 +100,17 @@ class MessagesTable
                     ->iconButton()
                     ->color('warning')
                     ->size('lg'),
+                DeleteAction::make()
+                    ->iconButton()
+                    ->color('danger')
+                    ->size('lg'),
+                Action::make('chatInterface')
+                    ->label('Chat')
+                    ->icon('heroicon-o-chat-bubble-left-right')
+                    ->color('success')
+                    ->size('lg')
+                    ->iconButton()
+                    ->url(fn ($record) => route('messages.conversation', $record->id)),
             ])
             ->bulkActions([
                 BulkActionGroup::make([

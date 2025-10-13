@@ -5,6 +5,7 @@ namespace App\Filament\Resources\Contacts\Tables;
 use App\Exports\ContactExport;
 use Filament\Actions\Action;
 use Filament\Actions\BulkActionGroup;
+use Filament\Actions\DeleteAction;
 use Filament\Actions\DeleteBulkAction;
 use Filament\Actions\EditAction;
 use Filament\Actions\ViewAction;
@@ -59,6 +60,10 @@ class ContactsTable
                 EditAction::make()
                     ->iconButton()
                     ->color('warning')
+                    ->size('lg'),
+                DeleteAction::make()
+                    ->iconButton()
+                    ->color('danger')
                     ->size('lg'),
             ])
             ->toolbarActions([

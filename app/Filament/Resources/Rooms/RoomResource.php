@@ -15,6 +15,7 @@ use Filament\Resources\Resource;
 use Filament\Schemas\Schema;
 use Filament\Tables\Table;
 use UnitEnum;
+use Illuminate\Contracts\Support\Htmlable;
 
 class RoomResource extends Resource
 {
@@ -31,8 +32,6 @@ class RoomResource extends Resource
     protected static ?string $pluralModelLabel = 'Room';
 
     protected static ?int $navigationSort = 2;
-
-    protected static ?string $navigationBadgeTooltip = ' ';
 
     public static function form(Schema $schema): Schema
     {

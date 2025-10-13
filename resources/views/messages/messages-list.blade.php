@@ -8,13 +8,14 @@
 
         <!-- Main messaging container -->
         <div class="flex flex-1 overflow-hidden rounded-xl border border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-800 shadow-sm">
+
             <!-- Conversations sidebar -->
-            <div class="w-full md:w-96 lg:w-[32rem] flex flex-col border-r border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-800">
+            <div class="w-full md:w-[32rem] lg:w-[40rem] xl:w-[48rem] flex flex-col border-r border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-800">
                 <!-- Search bar -->
                 <div class="p-4 border-b border-gray-200 dark:border-gray-700">
                     <div class="relative">
                         <div class="absolute inset-y-0 left-0 flex items-center pl-3 pointer-events-none">
-                            <x-bxs-search class="w-5 h-5 text-gray-400" />
+                            <x-vaadin-search class="w-5 h-5 text-gray-400" />
                         </div>
                         <input type="text" id="search-users" class="block w-full p-2 pl-10 text-sm text-gray-900 border border-gray-300 rounded-lg bg-gray-50 focus:ring-blue-500 focus:border-blue-500 dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-400 dark:text-white dark:focus:ring-blue-500 dark:focus:border-blue-500" placeholder="{{ __('Search users...') }}">
                     </div>

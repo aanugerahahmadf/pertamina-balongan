@@ -5,6 +5,7 @@ namespace App\Filament\Resources\Cctvs\Tables;
 use App\Exports\CctvExport;
 use Filament\Actions\Action;
 use Filament\Actions\BulkActionGroup;
+use Filament\Actions\DeleteAction;
 use Filament\Actions\DeleteBulkAction;
 use Filament\Actions\EditAction;
 use Filament\Actions\ViewAction;
@@ -81,6 +82,13 @@ class CctvsTable
                 EditAction::make()
                     ->iconButton()
                     ->color('warning')
+                    ->size('xl')
+                    ->extraAttributes([
+                        'class' => 'shadow-lg',
+                    ]),
+                DeleteAction::make()
+                    ->iconButton()
+                    ->color('danger')
                     ->size('xl')
                     ->extraAttributes([
                         'class' => 'shadow-lg',
